@@ -1,0 +1,47 @@
+import { editorial, templates } from '../data/copy'
+import type { CaseMatch, CopyEntry, Lang, Product } from './types'
+
+export interface ResolvedCopy {
+  headline: string
+  body: string
+  cta: string
+  source: 'claude' | 'template' | 'human' | 'editorial'
+  variantId: string
+}
+
+const fill = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '')
+
+/**
+ * Pick reviewed copy for a match. Only `approved` variants are eligible;
+ * anything else falls back to the deterministic template.
+ */
+export function resolveCopy(
+  match: CaseMatch | null,
+  product: Product | undefined,
+  anchor: Product | undefined,
+  lang: Lang,
+  library: CopyEntry[],
+  preferVariant = 'a',
+): ResolvedCopy {
+  if (!match || !product) return { ...editorial[lang], source: 'editorial', variantId: 'editorial' }
+
+  const entry = library.find((e) => e.key === `${match.caseId}:${match.productId}`)
+  const approved = entry?.variants.filter((v) => v.lang === lang && v.status === 'approved') ?? []
+  const pick = approved.find((v) => v.id === preferVariant) ?? approved[0]
+  if (pick) return { headline: pick.headline, body: pick.body, cta: pick.cta, source: pick.source, variantId: pick.id }
+
+  const t = templates[match.caseId][lang]
+  const vars = {
+    title: product.title,
+    shade: product.shade.name,
+    claim: (lang === 'tr' ? product.claimsTr : product.claims)[0] ?? '',
+    anchor: anchor?.title ?? '',
+  }
+  return {
+    headline: fill(t.headline, vars),
+    body: fill(t.body, vars),
+    cta: t.cta,
+    source: 'template',
+    variantId: 'template',
+  }
+}
