@@ -10,7 +10,7 @@ Most e-commerce sites show one hero banner per category. This prototype shows ev
 
 A **rule engine** decides the moment, the **product feed** supplies the packshot, price and claims, **Claude** writes the copy, and **guardrails** stop the copy from inventing discounts or sounding like surveillance. Everything on screen is built from one **design system** in which every value is a token.
 
-![Storefront: the home hero picked for Emma, with the decision trace chip in the top bar](docs/screenshots/storefront.png)
+![Storefront: the home hero picked for Emma, with the decision trace open: five cases in priority order, the winner marked](docs/screenshots/storefront.png)
 
 > Mavera Cosmetics is a fictional brand. All products, shoppers and metrics are made up for this demo.
 
