@@ -43,6 +43,11 @@ export function bannerPalette(product: Product) {
   // Accent: the shade itself if it reads on the background, otherwise darken it.
   let accent = product.shade.hex
   if (contrast(accent, background) < 3) accent = mix(base, INK, 0.45)
-  const onAccent = contrast('#FFFFFF', accent) >= 4.5 ? '#FFFFFF' : INK
+  // Button text must reach WCAG AA. Prefer white; darken the accent until it does.
+  let onAccent = '#FFFFFF'
+  if (contrast(onAccent, accent) < 4.5) {
+    if (contrast(INK, accent) >= 7) onAccent = INK
+    else for (let t = 0.1; contrast('#FFFFFF', accent) < 4.5 && t <= 1; t += 0.1) accent = mix(base, INK, Math.max(0.45, t))
+  }
   return { background, surface, accent, onAccent, ink: INK, swatch: product.shade.hex }
 }

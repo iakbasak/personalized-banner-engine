@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" role="img" aria-label="Velvet Matte Lipstick 012 Rosewood">
+    <rect x="88" y="188" width="64" height="112" rx="5" fill="#2A2233"/>
+    <rect x="94" y="192" width="8" height="104" rx="4" fill="#fff" opacity=".18"/>
+    <rect x="88" y="178" width="64" height="12" fill="#C9A96E"/>
+    <rect x="96" y="128" width="48" height="52" fill="#E3C994"/>
+    <rect x="96" y="128" width="10" height="52" fill="#fff" opacity=".25"/>
+    <path d="M101 132 V84 L139 56 V132 Z" fill="#9C4F56"/>
+    <path d="M101 132 V84 L110 77 V132 Z" fill="#fff" opacity=".22"/>
+    <text x="120" y="262" font-family="Georgia, serif" font-size="11" letter-spacing="1.5" fill="#C9A96E" text-anchor="middle" transform="rotate(-90 120 262)">mavera</text></svg>

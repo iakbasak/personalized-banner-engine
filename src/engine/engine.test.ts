@@ -57,7 +57,8 @@ describe('case selection', () => {
     const s = { ...shopper('zeynep') }
     s.orders = [...s.orders, { id: 'X', placedDaysAgo: 200, deliveredDaysAgo: 198, items: ['eye-liner-ink'] }]
     const d = evaluate(s, 'eyes', defaultRules, products)
-    expect(d.match?.productId).toBe('eye-pencil-brown')
+    const complement = d.trace.find((t) => t.caseId === 'post_delivery_complement')
+    expect(complement?.match?.productId).toBe('eye-pencil-brown')
   })
 })
 
@@ -95,5 +96,12 @@ describe('copy', () => {
     )
     expect(c.source).toBe('template')
     expect(c.headline).toContain('W230')
+  })
+})
+
+describe('case overlap', () => {
+  it('skincare pairings go to the routine case, not the complement case', () => {
+    const d = run('elif', 'home')
+    expect(d.match?.caseId).toBe('routine_gap')
   })
 })

@@ -62,6 +62,8 @@ const finders: Record<CaseType, Finder> = {
     for (const order of recent) {
       for (const itemId of order.items) {
         const item = catalog.get(itemId)
+        // Skincare pairings belong to the routine case; keep the two from competing.
+        if (item?.routineStep) continue
         const pick = item?.complements.find((c) => !everOwned(s, c))
         if (item && pick) {
           return {
@@ -89,7 +91,18 @@ const finders: Record<CaseType, Finder> = {
     if (!anchors.length) return `No skincare delivered between ${min} and ${max} days ago`
 
     for (const { order, product } of anchors) {
-      // Walk backwards from the owned step: the step right before it matters most.
+      // Merchandiser-defined pairing wins (cream → toner), then walk back through the steps.
+      const paired = product!.complements
+        .map((id) => catalog.get(id))
+        .find((p) => p?.routineStep && !ownedSteps.has(p.routineStep))
+      if (paired) {
+        return {
+          caseId: 'routine_gap',
+          productId: paired.id,
+          anchorProductId: product!.id,
+          facts: { anchor: product!.title, missingStep: paired.shade.name, deliveredDaysAgo: order.deliveredDaysAgo ?? 0 },
+        }
+      }
       for (let step = product!.routineStep! - 1; step >= 1; step--) {
         if (ownedSteps.has(step)) continue
         const missing = steps.find((p) => p.routineStep === step)

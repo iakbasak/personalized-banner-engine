@@ -58,8 +58,8 @@ export const copyLibrary: CopyEntry[] = [
     variants: [
       v('a', 'tr', 'Petal, yanaklara bahar', 'Soft Cheek Blush: ipeksi pudra doku, katmanlanabilir renk.', 'Allığı incele'),
       v('a', 'en', 'Petal, spring for your cheeks', 'Soft Cheek Blush: silky powder texture, buildable colour.', 'View the blush'),
-      // Kept as a review example: fails three guardrails and stays out of the storefront.
-      v('c', 'tr', 'Sepetinde unuttuğun allık %20 indirimde!', '4 kez baktığın Petal seni bekliyor, kaçırma.', 'Hemen al', 'pending'),
+      // A hand-written draft kept as a review example: it fails the guardrails and stays out of the storefront.
+      v('c', 'tr', 'Sepetinde unuttuğun allık %20 indirimde!', '4 kez baktığın Petal seni bekliyor, kaçırma.', 'Hemen al', 'pending', 'human'),
     ],
   },
 ]

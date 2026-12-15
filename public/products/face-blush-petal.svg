@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" role="img" aria-label="Soft Cheek Blush Petal">
+    <circle cx="120" cy="160" r="96" fill="#2A2233"/>
+    <circle cx="120" cy="160" r="96" fill="none" stroke="#C9A96E" stroke-width="3"/>
+    <circle cx="120" cy="160" r="72" fill="#E58A8F"/>
+    <ellipse cx="150" cy="160" rx="20" ry="11" transform="rotate(0 150 160)" fill="#fff" opacity=".16"/><ellipse cx="129.27050983124843" cy="188.5316954888546" rx="20" ry="11" transform="rotate(72 129.27050983124843 188.5316954888546)" fill="#fff" opacity=".16"/><ellipse cx="95.72949016875158" cy="177.6335575687742" rx="20" ry="11" transform="rotate(144 95.72949016875158 177.6335575687742)" fill="#fff" opacity=".16"/><ellipse cx="95.72949016875157" cy="142.3664424312258" rx="20" ry="11" transform="rotate(216 95.72949016875157 142.3664424312258)" fill="#fff" opacity=".16"/><ellipse cx="129.2705098312484" cy="131.4683045111454" rx="20" ry="11" transform="rotate(288 129.2705098312484 131.4683045111454)" fill="#fff" opacity=".16"/>
+    <circle cx="120" cy="160" r="9" fill="#fff" opacity=".2"/></svg>
