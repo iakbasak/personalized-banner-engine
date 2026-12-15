@@ -13,6 +13,8 @@ export interface Product {
   /** Optional banner colour for near-black shades (mascara, liner). */
   mood?: string
   price: number
+  /** Price before a reduction; shown struck through. Comes from the price feed, never from banner copy. */
+  compareAt?: number
   lifespanDays: number
   claims: string[]
   claimsTr: string[]

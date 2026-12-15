@@ -2,9 +2,11 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { StoreProvider } from './state/store'
-import '@fontsource-variable/bodoni-moda/opsz.css'
-import '@fontsource-variable/schibsted-grotesk/index.css'
-import './styles.css'
+import '@fontsource/young-serif/400.css'
+import '@fontsource-variable/dm-sans/index.css'
+// The Mavera design system: tokens first, then the component stylesheet.
+import './ds/tokens.css'
+import './ds/mavera.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

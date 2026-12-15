@@ -10,11 +10,13 @@
     "preview": "vite preview",
     "test": "vitest run",
     "copy:generate": "tsx scripts/generate-copy.ts",
-    "products:render": "node scripts/render-products.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "lint:tokens": "node scripts/check-tokens.mjs",
+    "prebuild": "npm run tokens && npm run lint:tokens"
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "^5.3.1",
-    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

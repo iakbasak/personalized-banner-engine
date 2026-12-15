@@ -17,10 +17,10 @@ interface Route {
 const PAGES: PageContext[] = ['home', 'lips', 'eyes', 'face', 'skincare']
 const TABS: AdminTab[] = ['overview', 'cases', 'copy', 'preview']
 
-/** #/store/ayse/lips  ·  #/admin/cases */
+/** #/store/emma/lips  ·  #/admin/cases */
 function parseHash(): Route {
   const [view, a, b] = location.hash.replace(/^#\/?/, '').split('/')
-  const base: Route = { view: 'store', shopperId: 'ayse', page: 'lips', tab: 'overview' }
+  const base: Route = { view: 'store', shopperId: 'emma', page: 'lips', tab: 'overview' }
   if (view === 'admin') return { ...base, view: 'admin', tab: TABS.includes(a as AdminTab) ? (a as AdminTab) : 'overview' }
   return {
     ...base,
@@ -66,11 +66,13 @@ const Ctx = createContext<Store | null>(null)
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [route, setRoute] = useState<Route>(parseHash)
-  const [lang, setLang] = useState<Lang>(() => load('mv.lang', 'tr'))
+  // The demo runs in English only; the engine and copy still carry Turkish.
+  const lang: Lang = 'en'
+  const setLang = (_l: Lang) => {}
   const [rules, setRules] = useState<CaseRule[]>(() => load('mv.rules', defaultRules))
   const [copy, setCopy] = useState<CopyEntry[]>(() => load('mv.copy', defaultCopy))
   const [consent, setConsentMap] = useState<Record<string, boolean>>(() => load('mv.consent', {}))
-  const [showTrace, setShowTrace] = useState(() => load('mv.trace', true))
+  const [showTrace, setShowTrace] = useState(() => load('mv.trace.open', false))
 
   useEffect(() => {
     const onHash = () => setRoute(parseHash())
@@ -78,11 +80,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return () => removeEventListener('hashchange', onHash)
   }, [])
 
-  useEffect(() => save('mv.lang', lang), [lang])
   useEffect(() => save('mv.rules', rules), [rules])
   useEffect(() => save('mv.copy', copy), [copy])
   useEffect(() => save('mv.consent', consent), [consent])
-  useEffect(() => save('mv.trace', showTrace), [showTrace])
+  useEffect(() => save('mv.trace.open', showTrace), [showTrace])
 
   const go = useCallback(
     (patch: Partial<Route>) => {
@@ -135,6 +136,6 @@ export const pageLabels: Record<PageContext, Record<Lang, string>> = {
   lips: { tr: 'Dudak', en: 'Lips' },
   eyes: { tr: 'Göz', en: 'Eyes' },
   face: { tr: 'Yüz', en: 'Face' },
-  skincare: { tr: 'Cilt bakımı', en: 'Skincare' },
+  skincare: { tr: 'Hazırlık & sabitleme', en: 'Prep & set' },
 }
 export { PAGES }

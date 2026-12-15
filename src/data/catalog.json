@@ -4,42 +4,76 @@
     {
       "id": "lip-velvet-007",
       "handle": "velvet-matte-lipstick-007",
-      "title": "Velvet Matte Lipstick",
+      "title": "Velvet Matte Black Suede Lipstick",
       "category": "lips",
       "kind": "lipstick",
-      "shade": { "name": "007 Bold Red", "hex": "#B3122E" },
-      "price": 449,
+      "shade": {
+        "name": "007 Bold Red",
+        "hex": "#8E1B33"
+      },
+      "price": 10,
       "lifespanDays": 120,
-      "claims": ["velvet matte finish", "up to 12 hours of wear", "intense pigment in one coat", "non-drying formula"],
-      "claimsTr": ["kadifemsi mat bitiş", "12 saate kadar kalıcılık", "tek katta yoğun pigment", "kurutmayan formül"],
-      "complements": ["lip-liner-07"],
-      "tryOn": true
+      "claims": [
+        "velvet matte finish",
+        "up to 12 hours of wear",
+        "intense pigment in one coat",
+        "non-drying formula"
+      ],
+      "claimsTr": [
+        "kadifemsi mat bitiş",
+        "12 saate kadar kalıcılık",
+        "tek katta yoğun pigment",
+        "kurutmayan formül"
+      ],
+      "complements": [
+        "lip-liner-07"
+      ],
+      "tryOn": true,
+      "compareAt": 12
     },
     {
       "id": "lip-velvet-012",
       "handle": "velvet-matte-lipstick-012",
-      "title": "Velvet Matte Lipstick",
+      "title": "Velvet Matte Gold Lipstick",
       "category": "lips",
       "kind": "lipstick",
-      "shade": { "name": "012 Rosewood", "hex": "#9C4F56" },
-      "price": 449,
+      "shade": {
+        "name": "012 Rosewood",
+        "hex": "#9E4F57"
+      },
+      "price": 26,
       "lifespanDays": 120,
-      "claims": ["velvet matte finish", "up to 12 hours of wear"],
-      "claimsTr": ["kadifemsi mat bitiş", "12 saate kadar kalıcılık"],
+      "claims": [
+        "velvet matte finish",
+        "up to 12 hours of wear"
+      ],
+      "claimsTr": [
+        "kadifemsi mat bitiş",
+        "12 saate kadar kalıcılık"
+      ],
       "complements": [],
       "tryOn": true
     },
     {
       "id": "lip-velvet-021",
       "handle": "velvet-matte-lipstick-021",
-      "title": "Velvet Matte Lipstick",
+      "title": "Velvet Matte Slim Lipstick",
       "category": "lips",
       "kind": "lipstick",
-      "shade": { "name": "021 Nude Silk", "hex": "#C48E7E" },
-      "price": 449,
+      "shade": {
+        "name": "021 Nude Silk",
+        "hex": "#B26F5C"
+      },
+      "price": 22,
       "lifespanDays": 120,
-      "claims": ["velvet matte finish", "up to 12 hours of wear"],
-      "claimsTr": ["kadifemsi mat bitiş", "12 saate kadar kalıcılık"],
+      "claims": [
+        "velvet matte finish",
+        "up to 12 hours of wear"
+      ],
+      "claimsTr": [
+        "kadifemsi mat bitiş",
+        "12 saate kadar kalıcılık"
+      ],
       "complements": [],
       "tryOn": true
     },
@@ -49,71 +83,125 @@
       "title": "Precision Lip Liner",
       "category": "lips",
       "kind": "lipliner",
-      "shade": { "name": "07 Bold Red", "hex": "#A3162C" },
-      "price": 279,
+      "shade": {
+        "name": "07 Bold Red",
+        "hex": "#8C2A3B"
+      },
+      "price": 14,
       "lifespanDays": 180,
-      "claims": ["creamy glide", "stops feathering"],
-      "claimsTr": ["kremsi kayganlık", "rujun dağılmasını önler"],
-      "complements": ["lip-velvet-007"],
+      "claims": [
+        "creamy glide",
+        "stops feathering"
+      ],
+      "claimsTr": [
+        "kremsi kayganlık",
+        "rujun dağılmasını önler"
+      ],
+      "complements": [
+        "lip-velvet-007"
+      ],
       "tryOn": false
     },
     {
       "id": "lip-gloss-03",
-      "handle": "glass-shine-gloss-03",
-      "title": "Glass Shine Gloss",
+      "handle": "high-shine-gloss-03",
+      "title": "High Shine Gloss",
       "category": "lips",
       "kind": "gloss",
-      "shade": { "name": "03 Clear Rose", "hex": "#E8A3AE" },
-      "price": 329,
+      "shade": {
+        "name": "03 Clear Rose",
+        "hex": "#D98C97"
+      },
+      "price": 18,
       "lifespanDays": 120,
-      "claims": ["glass-like shine", "non-sticky"],
-      "claimsTr": ["cam gibi parlaklık", "yapışkan olmayan doku"],
+      "claims": [
+        "glass-like shine",
+        "non-sticky"
+      ],
+      "claimsTr": [
+        "cam gibi parlaklık",
+        "yapışkan olmayan doku"
+      ],
       "complements": [],
       "tryOn": true
     },
     {
       "id": "eye-mascara-vol",
-      "handle": "volume-rise-mascara",
-      "title": "Volume Rise Mascara",
+      "handle": "volume-mascara",
+      "title": "Volume Mascara",
       "category": "eyes",
       "kind": "mascara",
-      "shade": { "name": "Black", "hex": "#151217" },
+      "shade": {
+        "name": "Black",
+        "hex": "#151217"
+      },
       "mood": "#6F6A8F",
-      "price": 389,
+      "price": 19,
       "lifespanDays": 90,
-      "claims": ["volume from root to tip", "smudge-resistant"],
-      "claimsTr": ["dipten uca hacim", "bulaşmaya dirençli"],
-      "complements": ["eye-liner-ink", "eye-pencil-brown"],
+      "claims": [
+        "volume from root to tip",
+        "smudge-resistant"
+      ],
+      "claimsTr": [
+        "dipten uca hacim",
+        "bulaşmaya dirençli"
+      ],
+      "complements": [
+        "eye-palette-dusk"
+      ],
       "tryOn": false
     },
     {
-      "id": "eye-liner-ink",
-      "handle": "ink-line-eyeliner",
-      "title": "Ink Line Eyeliner",
+      "id": "eye-mascara-lift",
+      "handle": "lash-lift-mascara",
+      "title": "Lash Lift Mascara",
       "category": "eyes",
-      "kind": "eyeliner",
-      "shade": { "name": "Deep Black", "hex": "#120F14" },
-      "mood": "#5B5A86",
-      "price": 359,
-      "lifespanDays": 120,
-      "claims": ["precise felt tip", "waterproof", "all-day wear"],
-      "claimsTr": ["hassas keçe uç", "suya dayanıklı", "gün boyu kalıcı"],
-      "complements": ["eye-mascara-vol"],
-      "tryOn": true
+      "kind": "mascara",
+      "shade": {
+        "name": "Brown Black",
+        "hex": "#2B2122"
+      },
+      "mood": "#7A6A70",
+      "price": 21,
+      "lifespanDays": 90,
+      "claims": [
+        "lifts and holds the curl",
+        "smudge-resistant"
+      ],
+      "claimsTr": [
+        "kıvrımı kaldırır ve korur",
+        "bulaşmaya dirençli"
+      ],
+      "complements": [
+        "eye-palette-dusk"
+      ],
+      "tryOn": false
     },
     {
-      "id": "eye-pencil-brown",
-      "handle": "soft-kohl-pencil-espresso",
-      "title": "Soft Kohl Pencil",
+      "id": "eye-mascara-curl",
+      "handle": "length-curl-mascara",
+      "title": "Length & Curl Mascara",
       "category": "eyes",
-      "kind": "pencil",
-      "shade": { "name": "Espresso", "hex": "#4A3026" },
-      "price": 249,
-      "lifespanDays": 180,
-      "claims": ["soft, blendable texture"],
-      "claimsTr": ["yumuşak, dağılabilir doku"],
-      "complements": ["eye-mascara-vol"],
-      "tryOn": true
+      "kind": "mascara",
+      "shade": {
+        "name": "Black",
+        "hex": "#141114"
+      },
+      "mood": "#8A6E72",
+      "price": 18,
+      "lifespanDays": 90,
+      "claims": [
+        "lengthens and curls",
+        "flake-free wear"
+      ],
+      "claimsTr": [
+        "uzatır ve kıvırır",
+        "dökülmeyen kalıcılık"
+      ],
+      "complements": [
+        "eye-palette-dusk"
+      ],
+      "tryOn": false
     },
     {
       "id": "eye-palette-dusk",
@@ -121,39 +209,70 @@
       "title": "Dusk Eyeshadow Palette",
       "category": "eyes",
       "kind": "palette",
-      "shade": { "name": "Dusk", "hex": "#7A4E5D" },
-      "price": 649,
+      "shade": {
+        "name": "Dusk",
+        "hex": "#9A6B57"
+      },
+      "price": 34,
       "lifespanDays": 365,
-      "claims": ["nine matte and shimmer shades"],
-      "claimsTr": ["dokuz mat ve simli ton"],
-      "complements": [],
+      "claims": [
+        "nine matte and shimmer shades",
+        "blendable, buildable colour"
+      ],
+      "claimsTr": [
+        "dokuz mat ve simli ton",
+        "kolay dağılan, katmanlanabilir renk"
+      ],
+      "complements": [
+        "eye-mascara-vol"
+      ],
       "tryOn": true
     },
     {
       "id": "face-found-n120",
-      "handle": "second-skin-foundation-n120",
-      "title": "Second Skin Foundation",
+      "handle": "serum-foundation-n120",
+      "title": "Serum Foundation",
       "category": "face",
       "kind": "foundation",
-      "shade": { "name": "N120 Light Neutral", "hex": "#E2BFA3" },
-      "price": 599,
+      "shade": {
+        "name": "N120 Light Neutral",
+        "hex": "#D9A878"
+      },
+      "price": 32,
       "lifespanDays": 150,
-      "claims": ["medium, buildable coverage", "natural finish"],
-      "claimsTr": ["orta, katmanlanabilir kapatıcılık", "doğal bitiş"],
-      "complements": ["face-concealer-n120"],
+      "claims": [
+        "medium, buildable coverage",
+        "natural finish"
+      ],
+      "claimsTr": [
+        "orta, katmanlanabilir kapatıcılık",
+        "doğal bitiş"
+      ],
+      "complements": [
+        "face-concealer-n120"
+      ],
       "tryOn": true
     },
     {
       "id": "face-found-w230",
-      "handle": "second-skin-foundation-w230",
-      "title": "Second Skin Foundation",
+      "handle": "serum-foundation-w230",
+      "title": "Luminous Serum Foundation",
       "category": "face",
       "kind": "foundation",
-      "shade": { "name": "W230 Warm Beige", "hex": "#CFA07C" },
-      "price": 599,
+      "shade": {
+        "name": "W230 Warm Beige",
+        "hex": "#C98F5E"
+      },
+      "price": 34,
       "lifespanDays": 150,
-      "claims": ["medium, buildable coverage", "natural finish"],
-      "claimsTr": ["orta, katmanlanabilir kapatıcılık", "doğal bitiş"],
+      "claims": [
+        "medium, buildable coverage",
+        "natural finish"
+      ],
+      "claimsTr": [
+        "orta, katmanlanabilir kapatıcılık",
+        "doğal bitiş"
+      ],
       "complements": [],
       "tryOn": true
     },
@@ -163,12 +282,21 @@
       "title": "Cover Up Concealer",
       "category": "face",
       "kind": "concealer",
-      "shade": { "name": "N120 Light Neutral", "hex": "#E6C6AB" },
-      "price": 379,
+      "shade": {
+        "name": "N120 Light Neutral",
+        "hex": "#DDB08A"
+      },
+      "price": 20,
       "lifespanDays": 180,
-      "claims": ["creaseless finish"],
-      "claimsTr": ["kırışmayan bitiş"],
-      "complements": ["face-found-n120"],
+      "claims": [
+        "creaseless finish"
+      ],
+      "claimsTr": [
+        "kırışmayan bitiş"
+      ],
+      "complements": [
+        "face-found-n120"
+      ],
       "tryOn": true
     },
     {
@@ -177,72 +305,167 @@
       "title": "Soft Cheek Blush",
       "category": "face",
       "kind": "blush",
-      "shade": { "name": "Petal", "hex": "#E58A8F" },
-      "price": 349,
+      "shade": {
+        "name": "Petal",
+        "hex": "#C4686E"
+      },
+      "price": 18,
       "lifespanDays": 365,
-      "claims": ["silky powder texture", "buildable colour"],
-      "claimsTr": ["ipeksi pudra doku", "katmanlanabilir renk"],
+      "claims": [
+        "silky powder texture",
+        "buildable colour"
+      ],
+      "claimsTr": [
+        "ipeksi pudra doku",
+        "katmanlanabilir renk"
+      ],
       "complements": [],
       "tryOn": true
     },
     {
-      "id": "skin-cleanser-gel",
-      "handle": "gentle-gel-cleanser",
-      "title": "Gentle Gel Cleanser",
+      "id": "face-blush-baked",
+      "handle": "baked-glow-blush-rose",
+      "title": "Baked Glow Blush",
+      "category": "face",
+      "kind": "blush",
+      "shade": {
+        "name": "Rose Glow",
+        "hex": "#D88C9A"
+      },
+      "price": 20,
+      "lifespanDays": 365,
+      "claims": [
+        "soft-focus glow",
+        "baked powder texture"
+      ],
+      "claimsTr": [
+        "yumuşak ışıltı",
+        "fırınlanmış pudra doku"
+      ],
+      "complements": [],
+      "tryOn": true
+    },
+    {
+      "id": "face-blush-dewy",
+      "handle": "dewy-liquid-blush",
+      "title": "Dewy Blush",
+      "category": "face",
+      "kind": "liquidblush",
+      "shade": {
+        "name": "Pink Dew",
+        "hex": "#E0959A"
+      },
+      "price": 19,
+      "lifespanDays": 240,
+      "claims": [
+        "dewy finish",
+        "a drop is enough"
+      ],
+      "claimsTr": [
+        "nemli bitiş",
+        "bir damla yeterli"
+      ],
+      "complements": [],
+      "tryOn": true
+    },
+    {
+      "id": "face-palette-cheek",
+      "handle": "cheek-palette-nude",
+      "title": "Cheek Palette",
+      "category": "face",
+      "kind": "cheekpalette",
+      "shade": {
+        "name": "Nude Bloom",
+        "hex": "#D99A86"
+      },
+      "price": 29,
+      "lifespanDays": 365,
+      "claims": [
+        "six blush and highlight shades"
+      ],
+      "claimsTr": [
+        "altı allık ve aydınlatıcı ton"
+      ],
+      "complements": [],
+      "tryOn": true
+    },
+    {
+      "id": "prep-primer",
+      "handle": "face-primer",
+      "title": "Face Primer",
       "category": "skincare",
-      "kind": "cleanser",
+      "kind": "primer",
       "routineStep": 1,
-      "shade": { "name": "Cleanse", "hex": "#9FC6D6" },
-      "price": 299,
-      "lifespanDays": 75,
-      "claims": ["soap-free", "for daily use"],
-      "claimsTr": ["sabun içermez", "günlük kullanıma uygun"],
-      "complements": [],
+      "shade": {
+        "name": "Prep",
+        "hex": "#C9C2BE"
+      },
+      "mood": "#A79A93",
+      "price": 24,
+      "lifespanDays": 90,
+      "claims": [
+        "smooths the skin's surface",
+        "helps make-up last"
+      ],
+      "claimsTr": [
+        "cilt yüzeyini pürüzsüzleştirir",
+        "makyajın kalıcılığına yardımcı olur"
+      ],
+      "complements": [
+        "prep-spray"
+      ],
       "tryOn": false
     },
     {
-      "id": "skin-toner-rose",
-      "handle": "rose-water-toner",
-      "title": "Rose Water Toner",
+      "id": "prep-powder",
+      "handle": "translucent-powder",
+      "title": "Translucent Powder",
       "category": "skincare",
-      "kind": "toner",
+      "kind": "powder",
       "routineStep": 2,
-      "shade": { "name": "Tone", "hex": "#E9A7B2" },
-      "price": 319,
-      "lifespanDays": 75,
-      "claims": ["alcohol-free", "suitable for sensitive skin", "preps skin for moisturiser"],
-      "claimsTr": ["alkolsüz", "hassas ciltlere uygun", "cildi nemlendiriciye hazırlar"],
+      "shade": {
+        "name": "Set",
+        "hex": "#E3D3BE"
+      },
+      "mood": "#B39C83",
+      "price": 26,
+      "lifespanDays": 180,
+      "claims": [
+        "sets without adding colour",
+        "soft matte finish"
+      ],
+      "claimsTr": [
+        "renk katmadan sabitler",
+        "yumuşak mat bitiş"
+      ],
       "complements": [],
       "tryOn": false
     },
     {
-      "id": "skin-serum-c",
-      "handle": "vitamin-c-glow-serum",
-      "title": "Vitamin C Glow Serum",
+      "id": "prep-spray",
+      "handle": "hydrating-setting-spray",
+      "title": "Hydrating Setting Spray",
       "category": "skincare",
-      "kind": "serum",
+      "kind": "spray",
       "routineStep": 3,
-      "shade": { "name": "Treat", "hex": "#E8A93C" },
-      "price": 549,
-      "lifespanDays": 60,
-      "claims": ["brightening", "lightweight texture"],
-      "claimsTr": ["aydınlatıcı etki", "hafif doku"],
+      "shade": {
+        "name": "Refresh",
+        "hex": "#C7CED1"
+      },
+      "mood": "#8E9EA6",
+      "price": 22,
+      "lifespanDays": 75,
+      "claims": [
+        "fine, even mist",
+        "keeps make-up in place",
+        "hydrating"
+      ],
+      "claimsTr": [
+        "ince, eşit sis",
+        "makyajı yerinde tutar",
+        "nemlendirici"
+      ],
       "complements": [],
-      "tryOn": false
-    },
-    {
-      "id": "skin-cream-hydra",
-      "handle": "hydra-balance-day-cream",
-      "title": "Hydra Balance Day Cream",
-      "category": "skincare",
-      "kind": "cream",
-      "routineStep": 4,
-      "shade": { "name": "Moisturise", "hex": "#8CBFB2" },
-      "price": 489,
-      "lifespanDays": 60,
-      "claims": ["24-hour hydration", "non-greasy"],
-      "claimsTr": ["24 saat nem", "yağlı his bırakmaz"],
-      "complements": ["skin-toner-rose"],
       "tryOn": false
     }
   ]

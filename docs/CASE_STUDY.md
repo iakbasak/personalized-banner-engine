@@ -18,7 +18,13 @@ Category pages on a cosmetics site show the same hero banner to everyone. A shop
 
 **4. Guardrails are product decisions written as code.** No invented discounts, no absolute claims, no "we noticed you looked at this 4 times". They run while the marketer edits, and a failing draft cannot be approved.
 
-**5. Explainability first.** The engine returns a trace for every decision. The same trace powers the internal debug view, the admin "who gets it" list and the shopper-facing explanation.
+**5. Explainability first.** The engine returns a trace for every decision. The same trace powers the internal decision trace, the admin "who gets it" list and the shopper-facing *Why am I seeing this?* popover, which names the signal, its timing and what happens next.
+
+**6. The banner fits the page it's on.** The home page gets a hero slider; a category page gets no slider and no header block, but a vertical banner as the first cell of the grid, and the product in it is left out of the grid so it never appears twice.
+
+**7. One design system, enforced in the build.** Storefront and admin share 234 tokens and 26 documented components. The stylesheet the app loads is the design system's own, and the build fails if it contains a single raw colour, size, weight, duration or angle. Design and code can't drift, because there is nothing to drift.
+
+**8. An admin built around three questions.** *Is it working? Does anything need me? Which case is strong?* Hence a date range that scopes every number, uplift against a holdout rather than raw clicks, a *Too early* label where data is thin, a *Needs attention* list with one action per item, and a Preview table that shows every shopper on every page with the real components.
 
 ## What I'd test first
 
@@ -31,7 +37,7 @@ Category pages on a cosmetics site show the same hero banner to everyone. A shop
 [Describe your own workflow here. Suggested points:]
 
 - [How you framed the brief and cases, and what you decided yourself versus delegated]
-- [Where AI sped things up: data model, rule engine, tests, product illustrations, admin UI]
+- [Where AI sped things up: data model, rule engine, tests, the design system and its token check, storefront and admin UI]
 - [Where you overrode it: design direction, copy tone, the guardrail list, the overlap between "complete the look" and "routine gap" that the preview matrix exposed]
 - [Time spent, compared with what you'd expect from a traditional handoff]
 
@@ -39,4 +45,5 @@ Category pages on a cosmetics site show the same hero banner to everyone. A shop
 
 - Metrics are simulated.
 - Shoppers and events are mock data with relative dates.
-- Product images are generated SVGs standing in for transparent PNG packshots.
+- Daily figures are simulated from 28-day totals, seeded by date so a day always shows the same numbers.
+- The catalogue has 19 products, so a few cases share products across demo shoppers.

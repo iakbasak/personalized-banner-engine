@@ -7,8 +7,8 @@ import type { Shopper } from '../engine/types'
  */
 export const shoppers: Shopper[] = [
   {
-    id: 'ayse',
-    name: 'Ayşe',
+    id: 'emma',
+    name: 'Emma',
     summary: 'Tried 007 Bold Red in virtual try-on twice, did not buy',
     consent: true,
     orders: [{ id: 'MV-10311', placedDaysAgo: 64, deliveredDaysAgo: 61, items: ['lip-gloss-03'] }],
@@ -20,8 +20,8 @@ export const shoppers: Shopper[] = [
     ],
   },
   {
-    id: 'zeynep',
-    name: 'Zeynep',
+    id: 'olivia',
+    name: 'Olivia',
     summary: 'Order with mascara delivered a week ago',
     consent: true,
     orders: [
@@ -35,16 +35,16 @@ export const shoppers: Shopper[] = [
     events: [{ type: 'view', productId: 'eye-mascara-vol', daysAgo: 11 }],
   },
   {
-    id: 'elif',
-    name: 'Elif',
-    summary: 'Bought a day cream three weeks ago, no toner in her routine',
+    id: 'sophia',
+    name: 'Sophia',
+    summary: 'Bought a face primer three weeks ago, nothing to set her make-up',
     consent: true,
-    orders: [{ id: 'MV-10405', placedDaysAgo: 24, deliveredDaysAgo: 21, items: ['skin-cream-hydra'] }],
-    events: [{ type: 'view', productId: 'skin-cream-hydra', daysAgo: 25 }],
+    orders: [{ id: 'MV-10405', placedDaysAgo: 24, deliveredDaysAgo: 21, items: ['prep-primer'] }],
+    events: [{ type: 'view', productId: 'prep-primer', daysAgo: 25 }],
   },
   {
-    id: 'derya',
-    name: 'Derya',
+    id: 'emily',
+    name: 'Emily',
     summary: 'Last foundation order was six months ago',
     consent: true,
     orders: [{ id: 'MV-09120', placedDaysAgo: 186, deliveredDaysAgo: 183, items: ['face-found-n120'] }],
@@ -52,8 +52,8 @@ export const shoppers: Shopper[] = [
     impressions: [{ caseId: 'replenishment', daysAgo: 12 }],
   },
   {
-    id: 'selin',
-    name: 'Selin',
+    id: 'mia',
+    name: 'Mia',
     summary: 'Looked at Petal blush four times this week, removed it from the bag',
     consent: true,
     orders: [],
@@ -67,8 +67,8 @@ export const shoppers: Shopper[] = [
     ],
   },
   {
-    id: 'merve',
-    name: 'Merve',
+    id: 'ava',
+    name: 'Ava',
     summary: 'Rich history, but personalisation is switched off',
     consent: false,
     orders: [{ id: 'MV-10150', placedDaysAgo: 30, deliveredDaysAgo: 27, items: ['eye-mascara-vol'] }],

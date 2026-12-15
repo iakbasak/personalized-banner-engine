@@ -1,0 +1,14 @@
+# WhyPopover
+
+The *Why am I seeing this?* link under every personalised banner, and the small popover it opens. It tells the shopper plainly why they see this banner and lets them switch personalisation off.
+
+- **Trigger:** a muted, underlined `text-xs` link (`text-2xs` in on-inverse at `opacity-soft` on a vertical banner card). It opens on click and closes on Escape, a click outside, or *Got it*.
+- **Panel:** `popover-width`, `surface`, `radius-md`, `shadow-popover`, with a `caret` arrow turned `turn-caret`, `popover-offset` from the link; enters over `duration-enter` with `ease-out`. It opens below the hero slider (right-aligned) and above a vertical banner card (left-aligned).
+- **Content, in order:**
+  1. Title: *Why you're seeing this* (`text-md`, weight-medium).
+  2. **Reason:** one sentence naming the signal with its timing, e.g. "You tried 007 Bold Red in virtual try-on 3 days ago and haven't added it to your bag yet."
+  3. **Detail:** one or two sentences saying why that leads to this suggestion and what happens next, e.g. "Once you buy it, this banner goes away."
+  4. **Footer:** `text-sm` ink-muted text above a `line` hairline: what data is used ("only what you do on Mavera: orders, try-ons and the products you view; camera images from try-on aren't used") and the case's cooldown in days.
+  5. **Actions:** an underlined *Turn off personalisation* (or *Turn on…*) link, and a small primary *Got it* pill.
+- **Tone:** factual and calm. This is the only place the signal is named; banner copy itself never mentions it.
+- **States:** a case matched; personalisation off (reason only, explains the effect of turning it on); and nothing fits the page (says the banner is the same for everyone).

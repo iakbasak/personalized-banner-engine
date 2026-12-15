@@ -4,6 +4,15 @@ import { Cases } from './views/admin/Cases'
 import { Copy } from './views/admin/Copy'
 import { Overview } from './views/admin/Overview'
 import { Preview } from './views/admin/Preview'
+import { productById, products } from './data/catalog'
+import { evaluate } from './engine/evaluate'
+import type { CaseRule, PageContext, Shopper } from './engine/types'
+
+/** Switching shopper opens the category where their strongest suggestion lives (Emma → lips, Olivia → eyes). No suggestion → home. */
+function landingPage(shopper: Shopper, rules: CaseRule[]): PageContext {
+  const m = evaluate(shopper, 'home', rules, products).match
+  return (m && productById.get(m.productId)?.category) || 'home'
+}
 
 const tabs: { id: AdminTab; label: string }[] = [
   { id: 'overview', label: 'Overview' },
@@ -22,12 +31,8 @@ export default function App() {
         Skip to content
       </a>
       <header className="demobar">
-        <div className="demobar__brand">
-          <strong>Banner engine</strong>
-          <span>Mavera is a fictional brand</span>
-        </div>
-
-        <nav className="seg" aria-label="View">
+        <span className="demobar__label" id="view-label">View by:</span>
+        <nav className="seg" aria-labelledby="view-label">
           <button className={s.view === 'store' ? 'is-active' : ''} onClick={() => s.go({ view: 'store' })}>
             Storefront
           </button>
@@ -40,7 +45,7 @@ export default function App() {
           <nav className="shoppers" aria-label="Shopping as">
             <span className="shoppers__label">Shopping as</span>
             {s.shoppers.map((p) => (
-              <button key={p.id} title={p.summary} className={p.id === s.shopperId ? 'is-active' : ''} aria-current={p.id === s.shopperId} onClick={() => s.go({ shopperId: p.id })}>
+              <button key={p.id} title={p.summary} className={p.id === s.shopperId ? 'is-active' : ''} aria-current={p.id === s.shopperId} onClick={() => s.go({ shopperId: p.id, page: landingPage(p, s.rules) })}>
                 {p.name}
                 {!p.consent && <span className="shoppers__flag" aria-label="personalisation off" />}
               </button>
@@ -49,19 +54,6 @@ export default function App() {
         )}
 
         <div className="demobar__tools">
-          <div className="seg seg--small" role="group" aria-label="Banner language">
-            {(['tr', 'en'] as const).map((l) => (
-              <button key={l} className={s.lang === l ? 'is-active' : ''} aria-pressed={s.lang === l} onClick={() => s.setLang(l)}>
-                {l.toUpperCase()}
-              </button>
-            ))}
-          </div>
-          {s.view === 'store' && (
-            <label className="toggle">
-              <input type="checkbox" checked={s.showTrace} onChange={(e) => s.setShowTrace(e.target.checked)} />
-              Decision trace
-            </label>
-          )}
           {s.isDirty && (
             <button className="btn btn--quiet btn--small" onClick={s.resetAll}>
               Reset demo
@@ -76,8 +68,10 @@ export default function App() {
         ) : (
           <div className="admin">
             <nav className="admin__nav" aria-label="Admin">
+              <span className="admin__nav-title">Banner engine</span>
               {tabs.map((t) => (
                 <button key={t.id} className={s.tab === t.id ? 'is-active' : ''} aria-current={s.tab === t.id ? 'page' : undefined} onClick={() => s.go({ view: 'admin', tab: t.id })}>
+                  <NavIcon id={t.id} />
                   {t.label}
                   {t.id === 'copy' && pendingCopy > 0 && <span className="pill pill--warn">{pendingCopy}</span>}
                 </button>
@@ -91,5 +85,20 @@ export default function App() {
         )}
       </main>
     </>
+  )
+}
+
+/** Line icons for the admin navigation, drawn on a 24px grid with a 1.5px stroke. */
+function NavIcon({ id }: { id: string }) {
+  const d: Record<string, string> = {
+    overview: 'M4 19V11M10 19V5M16 19v-6M22 19H2',
+    cases: 'M4 6h16M4 12h10M4 18h6M18 15l3 3-3 3',
+    copy: 'M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4',
+    preview: 'M3 4h18v16H3zM3 10h18M9 10v10',
+  }
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d[id]} />
+    </svg>
   )
 }

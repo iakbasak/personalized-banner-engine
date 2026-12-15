@@ -1,0 +1,11 @@
+# DecisionTrace
+
+The engine explaining itself: which case won for this shopper on this page, and why the others didn't. Internal; never shown to shoppers.
+
+- **Folded** (default): a pill chip in the app bar, `surface-inverse` with `shadow-trace-chip` (a `system-on-inverse` ring and glow): avatar, "Emma: Tried on, didn't buy" with a `positive-on-inverse` dot, and *See why*. It pulses twice on load (`shadow-nudge`, `duration-nudge`, after `delay-nudge`) and then stays still. With no room in the bar it docks bottom-left.
+- **Open:** `trace-width` panel on `surface-inverse-raised`, `radius-lg`, `shadow-trace`, `blur-glass`, entering over `duration-enter`. Click the chip again or press Escape to fold it.
+- **Tabs:** Cases (default), Shopper, Copy, on an `inverse-ghost` track.
+- **Cases:** numbered by priority. The winner: `surface-inverse-hover` with a `system-on-inverse` ring and filled rank and pill. Matched but outranked: outlined pill. Off or no consent: `opacity-disabled`.
+- **Shopper:** a timeline on a `line-inverse` rail; try-ons marked in `system-on-inverse`, orders in `positive-on-inverse`.
+- **Copy:** the headline and CTA, then two asset tiles, Image and Background, each tagged **Auto** (`positive-on-inverse`): picked by the engine, not by hand. Then the facts the copy rests on.
+- Text is `text-sm`/`leading-sm`; secondary text `on-inverse-muted`; dividers `line-inverse`.

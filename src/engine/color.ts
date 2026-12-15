@@ -1,6 +1,5 @@
 import type { Product } from './types'
 
-const PAPER = '#FBF7F8'
 const INK = '#221B2E'
 
 function toRgb(hex: string): [number, number, number] {
@@ -33,21 +32,15 @@ export function contrast(a: string, b: string) {
 
 /**
  * Banner palette derived from the product's own shade.
- * Near-black shades (mascara, liner) use the product's `mood` colour so the
- * banner doesn't turn into a grey slab.
+ * `deep` is the band behind the headline: the shade, darkened until white text
+ * passes WCAG AA. `tint` is the light card the packshot sits on.
+ * Near-black shades (mascara, liner) use the product's `mood` colour instead.
  */
 export function bannerPalette(product: Product) {
   const base = product.mood ?? product.shade.hex
-  const background = mix(base, PAPER, 0.84)
-  const surface = mix(base, PAPER, 0.68)
-  // Accent: the shade itself if it reads on the background, otherwise darken it.
-  let accent = product.shade.hex
-  if (contrast(accent, background) < 3) accent = mix(base, INK, 0.45)
-  // Button text must reach WCAG AA. Prefer white; darken the accent until it does.
-  let onAccent = '#FFFFFF'
-  if (contrast(onAccent, accent) < 4.5) {
-    if (contrast(INK, accent) >= 7) onAccent = INK
-    else for (let t = 0.1; contrast('#FFFFFF', accent) < 4.5 && t <= 1; t += 0.1) accent = mix(base, INK, Math.max(0.45, t))
-  }
-  return { background, surface, accent, onAccent, ink: INK, swatch: product.shade.hex }
+  let deep = mix(base, INK, 0.25)
+  for (let t = 0.3; contrast('#FFFFFF', deep) < 4.8 && t <= 1; t += 0.05) deep = mix(base, INK, t)
+  const glow = mix(deep, base, 0.45)
+  const tint = mix(base, '#FFFFFF', 0.86)
+  return { deep, glow, tint, swatch: product.shade.hex }
 }

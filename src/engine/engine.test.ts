@@ -14,11 +14,11 @@ const run = (id: string, page: Parameters<typeof evaluate>[1] = 'home', rules: C
 
 describe('case selection', () => {
   it.each([
-    ['ayse', 'lips', 'tried_not_bought', 'lip-velvet-007'],
-    ['zeynep', 'eyes', 'post_delivery_complement', 'eye-liner-ink'],
-    ['elif', 'skincare', 'routine_gap', 'skin-toner-rose'],
-    ['derya', 'face', 'replenishment', 'face-found-n120'],
-    ['selin', 'face', 'browse_abandon', 'face-blush-petal'],
+    ['emma', 'lips', 'tried_not_bought', 'lip-velvet-007'],
+    ['olivia', 'eyes', 'post_delivery_complement', 'eye-palette-dusk'],
+    ['sophia', 'skincare', 'routine_gap', 'prep-spray'],
+    ['emily', 'face', 'replenishment', 'face-found-n120'],
+    ['mia', 'face', 'browse_abandon', 'face-blush-petal'],
   ] as const)('%s on %s gets %s', (id, page, caseId, productId) => {
     const d = run(id, page)
     expect(d.match?.caseId).toBe(caseId)
@@ -26,7 +26,7 @@ describe('case selection', () => {
   })
 
   it('falls back when the shopper has not consented', () => {
-    const d = run('merve')
+    const d = run('ava')
     expect(d.match).toBeNull()
     expect(d.trace.every((t) => t.status === 'no-consent')).toBe(true)
   })
@@ -36,29 +36,29 @@ describe('case selection', () => {
   })
 
   it('does not show a lipstick on the eyes page', () => {
-    const d = run('ayse', 'eyes')
+    const d = run('emma', 'eyes')
     expect(d.match).toBeNull()
     expect(d.trace.find((t) => t.caseId === 'tried_not_bought')?.status).toBe('not-on-this-page')
   })
 
   it('respects cooldowns', () => {
     const rules = defaultRules.map((r) => (r.id === 'replenishment' ? { ...r, cooldownDays: 14 } : r))
-    const d = run('derya', 'face', rules)
+    const d = run('emily', 'face', rules)
     expect(d.match).toBeNull()
     expect(d.trace.find((t) => t.caseId === 'replenishment')?.status).toBe('cooling-down')
   })
 
   it('respects disabled cases', () => {
     const rules = defaultRules.map((r) => (r.id === 'tried_not_bought' ? { ...r, enabled: false } : r))
-    expect(run('ayse', 'lips', rules).match).toBeNull()
+    expect(run('emma', 'lips', rules).match).toBeNull()
   })
 
   it('does not suggest a complement the shopper already owns', () => {
-    const s = { ...shopper('zeynep') }
-    s.orders = [...s.orders, { id: 'X', placedDaysAgo: 200, deliveredDaysAgo: 198, items: ['eye-liner-ink'] }]
+    const s = { ...shopper('olivia') }
+    s.orders = [...s.orders, { id: 'X', placedDaysAgo: 400, deliveredDaysAgo: 398, items: ['eye-palette-dusk'] }]
     const d = evaluate(s, 'eyes', defaultRules, products)
     const complement = d.trace.find((t) => t.caseId === 'post_delivery_complement')
-    expect(complement?.match?.productId).toBe('eye-pencil-brown')
+    expect(complement?.status).toBe('no-signal')
   })
 })
 
@@ -81,7 +81,7 @@ describe('copy', () => {
   })
 
   it('never serves a pending variant', () => {
-    const d = run('selin', 'face')
+    const d = run('mia', 'face')
     const c = resolveCopy(d.match, productById.get(d.match!.productId), undefined, 'tr', copyLibrary, 'c')
     expect(c.variantId).toBe('a')
   })
@@ -100,8 +100,8 @@ describe('copy', () => {
 })
 
 describe('case overlap', () => {
-  it('skincare pairings go to the routine case, not the complement case', () => {
-    const d = run('elif', 'home')
+  it('routine pairings go to the routine case, not the complement case', () => {
+    const d = run('sophia', 'home')
     expect(d.match?.caseId).toBe('routine_gap')
   })
 })

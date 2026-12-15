@@ -27,30 +27,30 @@ export const copyLibrary: CopyEntry[] = [
     ],
   },
   {
-    key: 'post_delivery_complement:eye-liner-ink',
+    key: 'post_delivery_complement:eye-palette-dusk',
     variants: [
-      v('a', 'tr', 'Maskaranın tamamlayıcısı', 'Ink Line Eyeliner, Volume Rise ile aynı derin siyah. Hassas keçe uç, suya dayanıklı.', 'Eyeliner’ı keşfet'),
-      v('a', 'en', 'Your mascara’s other half', 'Ink Line Eyeliner matches Volume Rise’s deep black. Precise felt tip, waterproof.', 'Shop the eyeliner'),
-      v('b', 'tr', 'Tek çizgiyle tamamla', 'Ink Line Deep Black gün boyu kalıcı. Volume Rise kirpiklerin yanında daha net bir bakış.', 'Eyeliner’ı keşfet'),
-      v('b', 'en', 'Finish it with one line', 'Ink Line Deep Black stays put all day, and frames Volume Rise lashes.', 'Shop the eyeliner'),
+      v('a', 'tr', 'Maskaranın tamamlayıcısı', 'Dusk Eyeshadow Palette: dokuz mat ve simli ton, Volume Mascara kirpiklerine çerçeve.', 'Paleti keşfet'),
+      v('a', 'en', 'Your mascara’s other half', 'Dusk Eyeshadow Palette: nine matte and shimmer shades to frame Volume Mascara lashes.', 'Shop the palette'),
+      v('b', 'tr', 'Bakışı Dusk ile tamamla', 'Tek palette dokuz mat ve simli ton; kolay dağılan, katmanlanabilir renk.', 'Paleti keşfet'),
+      v('b', 'en', 'Finish the look with Dusk', 'Nine matte and shimmer shades in one palette. Blendable, buildable colour.', 'Shop the palette'),
     ],
   },
   {
-    key: 'routine_gap:skin-toner-rose',
+    key: 'routine_gap:prep-spray',
     variants: [
-      v('a', 'tr', 'Kreminden önceki adım', 'Rose Water Toner cildi nemlendiriciye hazırlar. Alkolsüz, hassas ciltlere uygun.', 'Toniği incele'),
-      v('a', 'en', 'The step before your cream', 'Rose Water Toner preps skin for moisturiser. Alcohol-free, suitable for sensitive skin.', 'View the toner'),
-      v('b', 'tr', 'Hydra Balance’a bir eş', 'Rose Water Toner ile rutinine ikinci adımı ekle. Alkolsüz formül.', 'Rutine ekle'),
-      v('b', 'en', 'A partner for Hydra Balance', 'Add Rose Water Toner as step two of your routine. Alcohol-free formula.', 'Add to routine'),
+      v('a', 'tr', 'Makyajını sabitle', 'Hydrating Setting Spray: ince, eşit bir sis. Makyajı yerinde tutar.', 'Spreyi incele'),
+      v('a', 'en', 'Lock in your base', 'Hydrating Setting Spray: a fine, even mist that keeps make-up in place.', 'View the spray'),
+      v('b', 'tr', 'Primer’dan sonraki son adım', 'Hydrating Setting Spray, Face Primer’ın başladığını tamamlar. Nemlendirici, ince sis.', 'Rutine ekle'),
+      v('b', 'en', 'The last step after primer', 'Hydrating Setting Spray finishes what Face Primer starts. A hydrating, fine mist.', 'Add to routine'),
     ],
   },
   {
     key: 'replenishment:face-found-n120',
     variants: [
-      v('a', 'tr', 'N120 tonun azalmış olabilir', 'Second Skin Foundation N120 Light Neutral. Aynı ton, aynı doğal bitiş; aramana gerek yok.', 'Yeniden sipariş ver'),
-      v('a', 'en', 'Running low on N120?', 'Second Skin Foundation in N120 Light Neutral. Same shade, same natural finish, no searching.', 'Reorder'),
-      v('b', 'tr', 'Tonun hazır', 'Second Skin N120 Light Neutral: orta, katmanlanabilir kapatıcılık. Tek dokunuşla yenile.', 'Yeniden sipariş ver'),
-      v('b', 'en', 'Your shade, ready', 'Second Skin N120 Light Neutral: medium, buildable coverage. Restock in one tap.', 'Reorder'),
+      v('a', 'tr', 'N120 tonun azalmış olabilir', 'Serum Foundation N120 Light Neutral. Aynı ton, aynı doğal bitiş; aramana gerek yok.', 'Yeniden sipariş ver'),
+      v('a', 'en', 'Running low on N120?', 'Serum Foundation in N120 Light Neutral. Same shade, same natural finish, no searching.', 'Reorder'),
+      v('b', 'tr', 'Tonun hazır', 'Serum Foundation N120: orta, katmanlanabilir kapatıcılık. Tek dokunuşla yenile.', 'Yeniden sipariş ver'),
+      v('b', 'en', 'Your shade, ready', 'Serum Foundation N120: medium, buildable coverage. Restock in one tap.', 'Reorder'),
     ],
   },
   {
@@ -102,5 +102,19 @@ export const editorial = {
     headline: 'The Velvet Matte collection',
     body: 'Twenty-four shades, one velvet finish. Find your red.',
     cta: 'See the collection',
+  },
+}
+
+/** Second editorial slide, used to fill the hero slider. */
+export const editorialRoutine = {
+  tr: {
+    headline: 'Gün boyu kalan bir baz',
+    body: 'Hazırla, sabitle, tazele. Makyajını yerinde tutan üç adım.',
+    cta: 'Rutini keşfet',
+  },
+  en: {
+    headline: 'A base that lasts all day',
+    body: 'Prime, set, refresh. Three steps that keep your make-up in place.',
+    cta: 'Explore the routine',
   },
 }
