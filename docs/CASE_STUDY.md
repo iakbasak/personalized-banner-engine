@@ -1,7 +1,5 @@
 # Case study: personalised banners for a cosmetics storefront
 
-> Draft structure. Replace the bracketed notes with your own words before sharing.
-
 ## The problem
 
 Category pages on a cosmetics site show the same hero banner to everyone. A shopper who tried a red lipstick yesterday sees the same banner as someone who has never visited. Yet the store already knows a lot about her moment: what she tried on, what arrived at her door, what is about to run out.
@@ -36,12 +34,35 @@ Category pages on a cosmetics site show the same hero banner to everyone. A shop
 
 ## How AI was used
 
-[Describe your own workflow here. Suggested points:]
+I worked with Claude as a hands-on engineering partner. I owned the product direction, the UX rules and the final QA; Claude wrote the implementation, the scaffolding and the automated checks. Nothing went into the repo before I had reviewed the actual screen and how it behaved.
 
-- [How you framed the brief and cases, and what you decided yourself versus delegated]
-- [Where AI sped things up: data model, rule engine, tests, the design system and its token check, storefront and admin UI]
-- [Where you overrode it: design direction, copy tone, the guardrail list, the overlap between "complete the look" and "routine gap" that the preview matrix exposed]
-- [Time spent, compared with what you'd expect from a traditional handoff]
+### What I decided myself
+
+- **The problem and the rules.** The concept came from real merchandising bottlenecks on a Shopify cosmetics storefront. Instead of static segment banners, I built the engine around behavioural moments (tried on, delivered, running low) and defined the five cases, their priority order and their trigger windows.
+- **Visual direction and transparency.** I shaped the storefront to feel calm and conversion-focused, created a fictional brand so the project could stay public, and separated where explanations live: the decision trace for the internal team, *Why am I seeing this?* for the shopper.
+- **Safety and data integrity.** I set hard boundaries early and held them throughout: no generated copy goes live without human review, live copy can't be overwritten by accident, personal shopper data never reaches the model, and a case with low volume shows *Too early* instead of a misleading uplift.
+- **The design system as a contract.** My rule was simple: every visual change starts in the design system, and no raw colour, spacing or size gets into the CSS. That made the token check a build requirement, not a nice-to-have.
+- **A design system written for people and for AI.** I designed Mavera so a model could build from it without guessing. Every token has a usage note that says where it belongs and, for text colours, its contrast; every component has a guideline with its parts, tokens, states and don'ts; and the token check doesn't just fail, it says what to do instead. With the rule that every change starts in the design system, Claude wrote the guideline before the code, and because the documentation previews use the app's own stylesheet, what it built couldn't drift from what was documented.
+
+### Where AI sped up the work
+
+- **Engine and data:** the mock catalogue, the rule engine and its tests.
+- **Design system scaffolding:** turning decisions into 241 documented tokens, 30 component guidelines with live previews, and the scripts that keep the documentation and the code in sync.
+- **UI in code:** the storefront and four admin views, including the decision trace, the preview matrix and the copy library, built as working software instead of static mockups.
+- **Drafting and auditing:** first drafts of banner copy per case × product within the guardrails, and checks I'd normally do by hand: contrast ratios, overflow at 390px, unused tokens and screen-reader markup.
+
+### Where I pushed back
+
+- **From a form to a workflow.** The first copy editor was a form: writers could edit live copy directly, and nothing showed which banners needed review. I turned it into a library of every banner the engine can serve, tagged *Review*, *Live* or *Auto*. Live copy became read-only, edits became drafts, and the live banner in both languages sits at the top, so you see what you're changing.
+- **Designing for real scale.** With 58 copy sets the page ran 4,000px long and stopped being usable. I asked for search, a status filter and a list that scrolls in its own column, so merchandisers keep their place.
+- **Component consistency.** I caught the same control behaving differently across admin views and set a strict rule: one shared component, documented once, used everywhere.
+- **Fixing mobile at the root.** When the admin broke on phones, we fixed the layout rules in the design system instead of patching page by page.
+
+### What this changed
+
+In total this took **three days** of focused building, on top of a concept I had already explored at work. In a traditional design, handoff, front-end and back-end cycle, reaching a working prototype with a token-enforced design system and realistic data would take several weeks across several roles.
+
+After 20+ years in product design and leading teams, the biggest change for me is the feedback loop. When a working prototype is cheap, you spend less time debating static mockups and writing handoff specs, and more time testing real data, edge cases and team decisions. The design system becomes the brief: the better it is written, the less anyone, human or AI, has to guess. That's the way of working I want to bring to the teams I lead.
 
 ## Limits of the prototype
 
