@@ -1,4 +1,4 @@
-import { useStore, type AdminTab } from './state/store'
+import { useStore, type AdminTab } from './state/useStore'
 import { Storefront } from './views/Storefront'
 import { Cases } from './views/admin/Cases'
 import { Copy } from './views/admin/Copy'
@@ -31,7 +31,9 @@ export default function App() {
         Skip to content
       </a>
       <header className="demobar">
-        <span className="demobar__label" id="view-label">View by:</span>
+        <span className="demobar__label" id="view-label">
+          View by:
+        </span>
         <nav className="seg" aria-labelledby="view-label">
           <button className={s.view === 'store' ? 'is-active' : ''} onClick={() => s.go({ view: 'store' })}>
             Storefront
@@ -45,7 +47,13 @@ export default function App() {
           <nav className="shoppers" aria-label="Shopping as">
             <span className="shoppers__label">Shopping as</span>
             {s.shoppers.map((p) => (
-              <button key={p.id} title={p.summary} className={p.id === s.shopperId ? 'is-active' : ''} aria-current={p.id === s.shopperId} onClick={() => s.go({ shopperId: p.id, page: landingPage(p, s.rules) })}>
+              <button
+                key={p.id}
+                title={p.summary}
+                className={p.id === s.shopperId ? 'is-active' : ''}
+                aria-current={p.id === s.shopperId}
+                onClick={() => s.go({ shopperId: p.id, page: landingPage(p, s.rules) })}
+              >
                 {p.name}
                 {!p.consent && <span className="shoppers__flag" aria-label="personalisation off" />}
               </button>

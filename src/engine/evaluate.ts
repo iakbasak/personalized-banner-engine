@@ -1,13 +1,4 @@
-import type {
-  CaseMatch,
-  CaseRule,
-  CaseType,
-  Decision,
-  PageContext,
-  Product,
-  Shopper,
-  TraceEntry,
-} from './types'
+import type { CaseMatch, CaseRule, CaseType, Decision, PageContext, Product, Shopper, TraceEntry } from './types'
 
 type Catalog = Map<string, Product>
 type Finder = (s: Shopper, rule: CaseRule, catalog: Catalog) => CaseMatch | string
@@ -26,17 +17,13 @@ function everOwned(s: Shopper, productId: string) {
 const finders: Record<CaseType, Finder> = {
   tried_not_bought(s, rule, catalog) {
     const { minDays, maxDays } = rule.params
-    const tries = s.events.filter(
-      (e) => e.type === 'try_on' && e.daysAgo >= minDays && e.daysAgo <= maxDays,
-    )
+    const tries = s.events.filter((e) => e.type === 'try_on' && e.daysAgo >= minDays && e.daysAgo <= maxDays)
     if (!tries.length) return `No try-on between ${minDays} and ${maxDays} days ago`
 
     const byProduct = new Map<string, number[]>()
     for (const t of tries) byProduct.set(t.productId, [...(byProduct.get(t.productId) ?? []), t.daysAgo])
 
-    const candidates = [...byProduct.entries()]
-      .filter(([id, days]) => !boughtSince(s, id, Math.max(...days)))
-      .sort((a, b) => b[1].length - a[1].length || Math.min(...a[1]) - Math.min(...b[1]))
+    const candidates = [...byProduct.entries()].filter(([id, days]) => !boughtSince(s, id, Math.max(...days))).sort((a, b) => b[1].length - a[1].length || Math.min(...a[1]) - Math.min(...b[1]))
     if (!candidates.length) return 'Every shade they tried was bought afterwards'
 
     const [productId, days] = candidates[0]
@@ -54,9 +41,7 @@ const finders: Record<CaseType, Finder> = {
 
   post_delivery_complement(s, rule, catalog) {
     const { minDaysAfterDelivery: min, maxDaysAfterDelivery: max } = rule.params
-    const recent = s.orders.filter(
-      (o) => o.deliveredDaysAgo !== null && o.deliveredDaysAgo >= min && o.deliveredDaysAgo <= max,
-    )
+    const recent = s.orders.filter((o) => o.deliveredDaysAgo !== null && o.deliveredDaysAgo >= min && o.deliveredDaysAgo <= max)
     if (!recent.length) return `No order delivered between ${min} and ${max} days ago`
 
     for (const order of recent) {
@@ -92,9 +77,7 @@ const finders: Record<CaseType, Finder> = {
 
     for (const { order, product } of anchors) {
       // Merchandiser-defined pairing wins (cream → toner), then walk back through the steps.
-      const paired = product!.complements
-        .map((id) => catalog.get(id))
-        .find((p) => p?.routineStep && !ownedSteps.has(p.routineStep))
+      const paired = product!.complements.map((id) => catalog.get(id)).find((p) => p?.routineStep && !ownedSteps.has(p.routineStep))
       if (paired) {
         return {
           caseId: 'routine_gap',
@@ -126,17 +109,14 @@ const finders: Record<CaseType, Finder> = {
   replenishment(s, rule, catalog) {
     const { lifespanShare, maxOverdueDays } = rule.params
     const latest = new Map<string, number>()
-    for (const o of s.orders)
-      for (const id of o.items) latest.set(id, Math.min(latest.get(id) ?? Infinity, o.placedDaysAgo))
+    for (const o of s.orders) for (const id of o.items) latest.set(id, Math.min(latest.get(id) ?? Infinity, o.placedDaysAgo))
     if (!latest.size) return 'No past orders'
 
     const due = [...latest.entries()]
       .map(([id, days]) => ({ p: catalog.get(id)!, days }))
       .filter(({ p }) => p)
       .map((x) => ({ ...x, share: x.days / x.p.lifespanDays }))
-      .filter(
-        (x) => x.share * 100 >= lifespanShare && x.days <= x.p.lifespanDays + maxOverdueDays,
-      )
+      .filter((x) => x.share * 100 >= lifespanShare && x.days <= x.p.lifespanDays + maxOverdueDays)
       .sort((a, b) => b.share - a.share)
     if (!due.length) return `Nothing has reached ${lifespanShare}% of its typical lifespan`
 
@@ -151,12 +131,9 @@ const finders: Record<CaseType, Finder> = {
   browse_abandon(s, rule) {
     const { minViews, windowDays } = rule.params
     const counts = new Map<string, number>()
-    for (const e of s.events)
-      if (e.type === 'view' && e.daysAgo <= windowDays) counts.set(e.productId, (counts.get(e.productId) ?? 0) + 1)
+    for (const e of s.events) if (e.type === 'view' && e.daysAgo <= windowDays) counts.set(e.productId, (counts.get(e.productId) ?? 0) + 1)
 
-    const hit = [...counts.entries()]
-      .filter(([id, n]) => n >= minViews && !boughtSince(s, id, windowDays))
-      .sort((a, b) => b[1] - a[1])[0]
+    const hit = [...counts.entries()].filter(([id, n]) => n >= minViews && !boughtSince(s, id, windowDays)).sort((a, b) => b[1] - a[1])[0]
     if (!hit) return `No product viewed ${minViews}+ times in ${windowDays} days`
 
     const removed = s.events.some((e) => e.type === 'remove_from_cart' && e.productId === hit[0])
@@ -173,12 +150,7 @@ const finders: Record<CaseType, Finder> = {
  * Pure function: same inputs, same decision. Every case leaves a trace entry
  * so the admin and the "Why am I seeing this?" panel can explain the result.
  */
-export function evaluate(
-  shopper: Shopper,
-  page: PageContext,
-  rules: CaseRule[],
-  products: Product[],
-): Decision {
+export function evaluate(shopper: Shopper, page: PageContext, rules: CaseRule[], products: Product[]): Decision {
   const catalog: Catalog = new Map(products.map((p) => [p.id, p]))
   const sorted = [...rules].sort((a, b) => b.priority - a.priority)
 

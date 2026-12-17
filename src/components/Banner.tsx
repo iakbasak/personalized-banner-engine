@@ -68,11 +68,7 @@ export function Banner({ match, layout, copy, lang, editorial = 'collection', in
     chipTitle = product.title
     thumb = product.id
     chipSub =
-      layout === 'pair' && anchor
-        ? `${t.goesWith[lang]} ${anchor.title}`
-        : layout === 'refill'
-          ? `${t.sameShade[lang]}: ${product.shade.name}`
-          : `${product.shade.name}, ${price(product.price)}`
+      layout === 'pair' && anchor ? `${t.goesWith[lang]} ${anchor.title}` : layout === 'refill' ? `${t.sameShade[lang]}: ${product.shade.name}` : `${product.shade.name}, ${price(product.price)}`
     images = [{ id: product.id, cls: 'slide__product' }]
     if (layout === 'pair' && anchor) images.unshift({ id: anchor.id, cls: 'slide__anchor' })
   } else if (editorial === 'routine') {

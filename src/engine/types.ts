@@ -47,12 +47,7 @@ export interface Shopper {
   impressions?: { caseId: CaseType; daysAgo: number }[]
 }
 
-export type CaseType =
-  | 'tried_not_bought'
-  | 'post_delivery_complement'
-  | 'routine_gap'
-  | 'replenishment'
-  | 'browse_abandon'
+export type CaseType = 'tried_not_bought' | 'post_delivery_complement' | 'routine_gap' | 'replenishment' | 'browse_abandon'
 
 export type BannerLayout = 'spotlight' | 'pair' | 'refill'
 
@@ -80,14 +75,7 @@ export interface CaseMatch {
   facts: Record<string, string | number>
 }
 
-export type TraceStatus =
-  | 'selected'
-  | 'matched'
-  | 'no-signal'
-  | 'not-on-this-page'
-  | 'cooling-down'
-  | 'disabled'
-  | 'no-consent'
+export type TraceStatus = 'selected' | 'matched' | 'no-signal' | 'not-on-this-page' | 'cooling-down' | 'disabled' | 'no-consent'
 
 export interface TraceEntry {
   caseId: CaseType
@@ -108,7 +96,8 @@ export interface CopyVariant {
   headline: string
   body: string
   cta: string
-  status: 'approved' | 'pending' | 'rejected'
+  /** approved = live. paused = was live, taken offline by a person; can go live again. */
+  status: 'approved' | 'pending' | 'paused' | 'rejected'
   source: 'claude' | 'template' | 'human'
 }
 

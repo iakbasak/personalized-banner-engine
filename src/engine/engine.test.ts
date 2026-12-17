@@ -9,8 +9,7 @@ import { checkCopy, passes } from './guardrails'
 import type { CaseRule } from './types'
 
 const shopper = (id: string) => shoppers.find((s) => s.id === id)!
-const run = (id: string, page: Parameters<typeof evaluate>[1] = 'home', rules: CaseRule[] = defaultRules) =>
-  evaluate(shopper(id), page, rules, products)
+const run = (id: string, page: Parameters<typeof evaluate>[1] = 'home', rules: CaseRule[] = defaultRules) => evaluate(shopper(id), page, rules, products)
 
 describe('case selection', () => {
   it.each([
@@ -75,7 +74,9 @@ describe('copy', () => {
 
   it('catches invented discounts and surveillance tone', () => {
     const bad = copyLibrary.find((e) => e.key.startsWith('browse_abandon'))!.variants.find((v) => v.id === 'c')!
-    const failed = checkCopy(bad, productById.get('face-blush-petal')!).filter((r) => !r.ok).map((r) => r.rule)
+    const failed = checkCopy(bad, productById.get('face-blush-petal')!)
+      .filter((r) => !r.ok)
+      .map((r) => r.rule)
     expect(failed).toContain('no-invented-offers')
     expect(failed).toContain('no-surveillance-tone')
   })
@@ -87,13 +88,7 @@ describe('copy', () => {
   })
 
   it('uses a template when no reviewed copy exists', () => {
-    const c = resolveCopy(
-      { caseId: 'replenishment', productId: 'face-found-w230', facts: {} },
-      productById.get('face-found-w230'),
-      undefined,
-      'en',
-      copyLibrary,
-    )
+    const c = resolveCopy({ caseId: 'replenishment', productId: 'face-found-w230', facts: {} }, productById.get('face-found-w230'), undefined, 'en', copyLibrary)
     expect(c.source).toBe('template')
     expect(c.headline).toContain('W230')
   })

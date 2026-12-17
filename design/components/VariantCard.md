@@ -1,9 +1,14 @@
 # VariantCard
 
-One headline, body and button variant, its automatic copy checks and the decision on it.
+One headline, body and button variant of a copy set: a one-line summary that opens into its fields, checks and actions.
 
-- `surface`, `radius-md`, `shadow-raised`, `space-4` × `space-5` padding. Pending variants carry a `warning-line` ring; live ones a `positive` inner edge; rejected ones sit at `opacity-dim`.
-- Head: variant and language, who wrote it (*Written by Claude*, *Edited by a person*), and a StatusPill on the right.
-- Fields are FormFields with length counters. Editing a live variant sends it back to review.
-- Checks list each guardrail with ✓ in `positive` or ✕ in `negative` and the reason, so the result never relies on colour alone.
-- *Approve* is disabled until every check passes, with the reason beside it. Nothing reaches the storefront without approval.
+- **Summary row** (`variant__summary`, `control-2xl` tall, the whole row toggles, `aria-expanded`): a text icon (`icon-md`, ink-muted; lines of copy, the same for every variant, since the language is in the group heading), *Variant A* (weight-semibold), the headline clipped to one line, who wrote it (*Written by Claude*, *Edited by a person*, *From the template*), a StatusPill and a chevron that turns `turn-flip` when open.
+- **Open by default:** variants that need review. Live, paused and rejected ones stay folded until opened.
+- **Card:** `surface`, `radius-md`, `shadow-raised`; a pending variant carries a `warning-line` ring. Rejected and paused summaries are ink-muted; a rejected headline is struck through.
+- **Statuses and actions** (the only way status changes; typing never changes it):
+  - *Needs review*: fields editable. **Approve and go live** (disabled until every check passes, with the reason beside it) and **Reject**.
+  - *Live*: fields read-only (`surface-subtle`, `line` border). **Edit as a new draft** copies it into a new variant in review, leaving the live one untouched; **Take offline** pauses it.
+  - *Paused*: **Go live again** or **Edit as a new draft**.
+  - *Rejected*: **Move back to review**.
+- **Checks** list each guardrail with ✓ in `positive` or ✕ in `negative` and the reason, so the result never relies on colour alone.
+- Variants are grouped by language under a heading with the LanguageFlag, the language and a count.

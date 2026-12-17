@@ -1,3 +1,4 @@
+import { SortTh } from '../../components/SortTh'
 import { useMemo, useState } from 'react'
 import { TrendChart } from '../../components/TrendChart'
 import { products } from '../../data/catalog'
@@ -5,7 +6,8 @@ import { allCases, pct, previousRange, rangeDates, ranges, series, sum, type Ran
 import { editorialBaseline } from '../../data/metrics'
 import { evaluate } from '../../engine/evaluate'
 import type { CaseType } from '../../engine/types'
-import { PAGES, useStore } from '../../state/store'
+import { useStore } from '../../state/useStore'
+import { PAGES } from '../../state/pages'
 
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US')
 const money = (n: number) => (n >= 10000 ? `$${(n / 1000).toFixed(1)}k` : `$${fmt(n)}`)
@@ -17,15 +19,48 @@ type SortKey = 'priority' | 'impressions' | 'ctr' | 'uplift' | 'revenue'
 
 function Delta({ now, before, suffix = '%', points = false }: { now: number; before: number; suffix?: string; points?: boolean }) {
   const d = points ? now - before : before ? ((now - before) / before) * 100 : 0
-  if (!isFinite(d) || Math.abs(d) < 0.05) return <span className="delta">No change</span>
+  if (!isFinite(d) || Math.abs(d) < 0.05)
+    return (
+      <span className="delta">
+        <span className="delta__chip">No change</span>
+        <span className="delta__vs">vs previous period</span>
+      </span>
+    )
   const up = d > 0
   return (
     <span className={`delta ${up ? 'is-up' : 'is-down'}`}>
-      <span aria-hidden="true">{up ? '▲' : '▼'}</span> {Math.abs(d).toFixed(1)}
-      {points ? ' pts' : suffix} <span className="delta__vs">vs previous period</span>
+      <span className="delta__chip">
+        <span aria-hidden="true">{up ? '▲' : '▼'}</span>
+        {Math.abs(d).toFixed(1)}
+        {points ? ' pts' : suffix}
+      </span>
+      <span className="delta__vs">vs previous period</span>
     </span>
   )
 }
+
+const icon = (d: string) => (
+  <span className="kpi__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  </span>
+)
+const icons = {
+  click: 'M9 9l10.5 4.2-4.4 1.9-1.9 4.4L9 9zM4.5 4.5l2 2M9.5 2.5v2.5M2.5 9.5H5',
+  uplift: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+  views: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z',
+  revenue: 'M5 7h14l-1 12H6L5 7zM9 7a3 3 0 0 1 6 0',
+}
+const Kpi = ({ label, ic, children }: { label: string; ic: keyof typeof icons; children: React.ReactNode }) => (
+  <div className="kpi">
+    <span className="kpi__head">
+      <span className="kpi__label">{label}</span>
+      {icon(icons[ic])}
+    </span>
+    {children}
+  </div>
+)
 
 export function Overview() {
   const { rules, shoppers, copy, go } = useStore()
@@ -36,16 +71,19 @@ export function Overview() {
   const prev = previousRange(r)
   const live = rules.filter((x) => x.enabled).map((x) => x.id as CaseType)
 
+  // Simulated totals only change with the range and the set of live cases.
+  const liveKey = live.join()
   const { now, before, trend, perCase } = useMemo(() => {
-    const ids = live.length ? live : allCases
+    const ids = liveKey ? (liveKey.split(',') as CaseType[]) : allCases
+    const cur = rangeDates(range)
+    const last = previousRange(cur)
     return {
-      now: sum(ids, r),
-      before: sum(ids, prev),
-      trend: series(ids, r),
-      perCase: Object.fromEntries(allCases.map((c) => [c, sum([c], r)])) as Record<CaseType, Totals>,
+      now: sum(ids, cur),
+      before: sum(ids, last),
+      trend: series(ids, cur),
+      perCase: Object.fromEntries(allCases.map((c) => [c, sum([c], cur)])) as Record<CaseType, Totals>,
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [range, live.join()])
+  }, [range, liveKey])
 
   const ctr = pct(now.clicks, now.impressions)
   const hCtr = pct(now.holdoutClicks, now.holdoutImpressions)
@@ -67,8 +105,16 @@ export function Overview() {
   const thin = rules.filter((x) => x.enabled && perCase[x.id as CaseType].impressions < MIN_IMPRESSIONS)
   const attention = [
     pendingCopy > 0 && { text: `${pendingCopy} copy draft${pendingCopy > 1 ? 's' : ''} waiting for review. Nothing goes live until someone approves it.`, action: 'Review copy', to: 'copy' as const },
-    off.length > 0 && { text: `${off.map((x) => x.name).join(', ')} ${off.length > 1 ? 'are' : 'is'} switched off, so those shoppers see the editorial banner.`, action: 'Open cases', to: 'cases' as const },
-    thin.length > 0 && { text: `Not enough data yet for ${thin.map((x) => x.name).join(', ')} in this range (under ${fmt(MIN_IMPRESSIONS)} impressions). Read its uplift over a longer range.`, action: 'Last 28 days', to: 'range' as const },
+    off.length > 0 && {
+      text: `${off.map((x) => x.name).join(', ')} ${off.length > 1 ? 'are' : 'is'} switched off, so those shoppers see the editorial banner.`,
+      action: 'Open cases',
+      to: 'cases' as const,
+    },
+    thin.length > 0 && {
+      text: `Not enough data yet for ${thin.map((x) => x.name).join(', ')} in this range (under ${fmt(MIN_IMPRESSIONS)} impressions). Read its uplift over a longer range.`,
+      action: 'Last 28 days',
+      to: 'range' as const,
+    },
   ].filter(Boolean) as { text: string; action: string; to: 'copy' | 'cases' | 'range' }[]
 
   const rows = rules
@@ -79,19 +125,11 @@ export function Overview() {
       return { rule, t, ctr: c, holdout: h, uplift: h ? ((c - h) / h) * 100 : 0, conv: pct(t.orders, t.impressions), hConv: pct(t.holdoutOrders, t.holdoutImpressions) }
     })
     .sort((a, b) => {
-      const v = (x: typeof a) => (sort.key === 'priority' ? x.rule.priority : sort.key === 'impressions' ? x.t.impressions : sort.key === 'ctr' ? x.ctr : sort.key === 'uplift' ? x.uplift : x.t.revenue)
+      const v = (x: typeof a) =>
+        sort.key === 'priority' ? x.rule.priority : sort.key === 'impressions' ? x.t.impressions : sort.key === 'ctr' ? x.ctr : sort.key === 'uplift' ? x.uplift : x.t.revenue
       return (v(a) - v(b)) * (sort.desc ? -1 : 1)
     })
   const maxCtr = Math.max(...rows.map((x) => Math.max(x.ctr, x.holdout)))
-
-  const SortTh = ({ k, children, num = true }: { k: SortKey; children: React.ReactNode; num?: boolean }) => (
-    <th scope="col" className={num ? 'num' : ''} aria-sort={sort.key === k ? (sort.desc ? 'descending' : 'ascending') : 'none'}>
-      <button className="th-sort" onClick={() => setSort((s) => ({ key: k, desc: s.key === k ? !s.desc : true }))}>
-        {children}
-        <span aria-hidden="true">{sort.key === k ? (sort.desc ? '↓' : '↑') : ''}</span>
-      </button>
-    </th>
-  )
 
   return (
     <div className="admin-page">
@@ -137,30 +175,28 @@ export function Overview() {
       )}
 
       <section className="kpis" aria-label="Summary">
-        <div className="kpi">
-          <span className="kpi__label">Click-through</span>
+        <Kpi label="Click-through" ic="click">
           <span className="kpi__value">{ctr.toFixed(1)}%</span>
-          <span className="kpi__sub">Holdout {hCtr.toFixed(1)}%, editorial banner {editorialBaseline.ctr}%</span>
+          <span className="kpi__sub">
+            Holdout {hCtr.toFixed(1)}%, editorial banner {editorialBaseline.ctr}%
+          </span>
           <Delta now={ctr} before={prevCtr} points />
-        </div>
-        <div className="kpi">
-          <span className="kpi__label">Uplift over holdout</span>
+        </Kpi>
+        <Kpi label="Uplift over holdout" ic="uplift">
           <span className="kpi__value">+{uplift.toFixed(0)}%</span>
           <span className="kpi__sub">More clicks than the same shoppers would give the editorial banner</span>
           <Delta now={uplift} before={prevUplift} points />
-        </div>
-        <div className="kpi">
-          <span className="kpi__label">Personalised impressions</span>
+        </Kpi>
+        <Kpi label="Personalised impressions" ic="views">
           <span className="kpi__value">{fmt(now.impressions)}</span>
           <span className="kpi__sub">{fmt(now.impressions / r.days)} a day</span>
           <Delta now={now.impressions} before={before.impressions} />
-        </div>
-        <div className="kpi">
-          <span className="kpi__label">Attributed revenue</span>
+        </Kpi>
+        <Kpi label="Attributed revenue" ic="revenue">
           <span className="kpi__value">{money(now.revenue)}</span>
           <span className="kpi__sub">Orders that started on a personalised banner</span>
           <Delta now={now.revenue} before={before.revenue} />
-        </div>
+        </Kpi>
       </section>
 
       <section className="panel" aria-labelledby="trend-title">
@@ -175,8 +211,12 @@ export function Overview() {
             <thead>
               <tr>
                 <th scope="col">Day</th>
-                <th scope="col" className="num">Personalised</th>
-                <th scope="col" className="num">Holdout</th>
+                <th scope="col" className="num">
+                  Personalised
+                </th>
+                <th scope="col" className="num">
+                  Holdout
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -200,18 +240,24 @@ export function Overview() {
         <table className="table">
           <thead>
             <tr>
-              <SortTh k="priority" num={false}>
+              <SortTh k="priority" sort={sort} onSort={setSort}>
                 Case
               </SortTh>
-              <SortTh k="impressions">Impressions</SortTh>
-              <SortTh k="ctr" num={false}>
+              <SortTh k="impressions" sort={sort} onSort={setSort} className="num">
+                Impressions
+              </SortTh>
+              <SortTh k="ctr" sort={sort} onSort={setSort}>
                 Click-through vs holdout
               </SortTh>
-              <SortTh k="uplift">Uplift</SortTh>
+              <SortTh k="uplift" sort={sort} onSort={setSort} className="num">
+                Uplift
+              </SortTh>
               <th scope="col" className="num">
                 Conversion
               </th>
-              <SortTh k="revenue">Revenue</SortTh>
+              <SortTh k="revenue" sort={sort} onSort={setSort} className="num">
+                Revenue
+              </SortTh>
               <th scope="col" className="num" title="Demo shoppers × pages where this case wins right now">
                 Live slots
               </th>
@@ -231,12 +277,38 @@ export function Overview() {
                   </th>
                   <td className="num">{fmt(t.impressions)}</td>
                   <td>
-                    <div className="bars" aria-label={`${c.toFixed(1)}% against ${h.toFixed(1)}% holdout`}>
+                    <div className="bars" tabIndex={0} aria-label={`${rule.name}: ${c.toFixed(1)}% click-through against ${h.toFixed(1)}% holdout`}>
                       <span className="bars__bar" style={{ width: `${(c / maxCtr) * 100}%` }}>
                         {c.toFixed(1)}%
                       </span>
                       <span className="bars__bar bars__bar--holdout" style={{ width: `${(h / maxCtr) * 100}%` }}>
                         {h.toFixed(1)}%
+                      </span>
+                      <span className="bars__tip" role="tooltip">
+                        <span className="bars__tip-title">{rule.name}</span>
+                        <span className="bars__tip-row">
+                          <i className="bars__key" />
+                          Personalised <strong>{c.toFixed(1)}%</strong>
+                          <small>
+                            {fmt(t.clicks)} clicks from {fmt(t.impressions)} views
+                          </small>
+                        </span>
+                        <span className="bars__tip-row">
+                          <i className="bars__key bars__key--holdout" />
+                          Holdout <strong>{h.toFixed(1)}%</strong>
+                          <small>
+                            {fmt(t.holdoutClicks)} clicks from {fmt(t.holdoutImpressions)} views
+                          </small>
+                        </span>
+                        <span className="bars__tip-foot">
+                          {thinData ? (
+                            'Too early to call: fewer than ' + fmt(MIN_IMPRESSIONS) + ' views.'
+                          ) : (
+                            <>
+                              <strong>{h ? (c / h).toFixed(1) : '–'}×</strong> the holdout’s click-through
+                            </>
+                          )}
+                        </span>
                       </span>
                     </div>
                   </td>

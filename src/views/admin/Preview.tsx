@@ -3,9 +3,11 @@ import { Banner } from '../../components/Banner'
 import { products } from '../../data/catalog'
 import { evaluate } from '../../engine/evaluate'
 import type { PageContext, Shopper } from '../../engine/types'
-import { PAGES, pageLabels, useStore } from '../../state/store'
+import { useStore } from '../../state/useStore'
+import { PAGES, pageLabels } from '../../state/pages'
 import { useBanner } from '../../state/useBanner'
 import { ProductGrid, PromoCard } from '../Storefront'
+import { ChoiceChips } from '../../components/ChoiceChips'
 
 type BannerType = 'all' | 'slider' | 'vertical'
 const typeOf = (p: PageContext): Exclude<BannerType, 'all'> => (p === 'home' ? 'slider' : 'vertical')
@@ -22,7 +24,6 @@ export function Preview() {
   const [onlyPersonal, setOnlyPersonal] = useState(false)
 
   const cols = PAGES.filter((p) => (pages.length === 0 || pages.includes(p)) && (type === 'all' || typeOf(p) === type))
-  const togglePage = (p: PageContext) => setPages((cur) => (cur.includes(p) ? cur.filter((x) => x !== p) : [...cur, p]))
 
   const counts = useMemo(() => {
     let personal = 0
@@ -42,21 +43,18 @@ export function Preview() {
       <div className="filter-row" role="group" aria-label="Filters">
         <div className="filter-row__group">
           <span className="filter-row__label">Page</span>
-          <div className="fseg">
-            <button aria-pressed={pages.length === 0} onClick={() => setPages([])}>
-              All
-            </button>
-            {PAGES.map((p) => (
-              <button key={p} aria-pressed={pages.includes(p)} onClick={() => togglePage(p)}>
-                {pageLabels[p].en}
-              </button>
-            ))}
-          </div>
+          <ChoiceChips label="Pages" allLabel="All" options={PAGES.map((p) => ({ id: p, label: pageLabels[p].en }))} value={pages} onChange={setPages} />
         </div>
         <div className="filter-row__group">
           <span className="filter-row__label">Banner</span>
           <div className="fseg">
-            {([['all', 'All'], ['slider', 'Home slider'], ['vertical', 'Category banner']] as const).map(([id, label]) => (
+            {(
+              [
+                ['all', 'All'],
+                ['slider', 'Home slider'],
+                ['vertical', 'Category banner'],
+              ] as const
+            ).map(([id, label]) => (
               <button key={id} aria-pressed={type === id} onClick={() => setType(id)}>
                 {label}
               </button>
@@ -79,7 +77,9 @@ export function Preview() {
           <table className="ptable" style={{ ['--cols' as string]: cols.length }}>
             <thead>
               <tr>
-                <th scope="col" className="ptable__corner">Shopper</th>
+                <th scope="col" className="ptable__corner">
+                  Shopper
+                </th>
                 {cols.map((p) => (
                   <th key={p} scope="col">
                     {pageLabels[p].en}
@@ -165,7 +165,21 @@ function CategoryRow({ shopper, page }: { shopper: Shopper; page: PageContext })
         <ProductGrid
           list={list}
           lang={lang}
-          promo={decision.match ? <PromoCard slide={slides[0]} lang={lang} why={<span className="why-pop why-pop--on-colour"><span className="why-pop__trigger">Why am I seeing this?</span></span>} /> : null}
+          interactive={false}
+          promo={
+            decision.match ? (
+              <PromoCard
+                slide={slides[0]}
+                lang={lang}
+                interactive={false}
+                why={
+                  <span className="why-pop why-pop--on-colour">
+                    <span className="why-pop__trigger">Why am I seeing this?</span>
+                  </span>
+                }
+              />
+            ) : null
+          }
         />
       </span>
     </span>

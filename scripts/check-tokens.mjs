@@ -41,8 +41,10 @@ for (const f of files) {
     }
     // conditions and data URIs are not design values
     line = line.replace(/@(media|container)[^{]*\{/g, '{').replace(/url\([^)]*\)/g, 'url()')
+    // token names can contain colour words (--flag-gb-red): judge what is left outside var()
+    const bare = line.replace(/var\(--[\w-]+\)/g, 'var()')
     for (const [re, what] of rules) {
-      const m = re.exec(line)
+      const m = re.exec(bare)
       if (m) {
         problems++
         console.log(`${f}:${i + 1}: ${what}: ${m[0].trim()}\n    ${raw.trim()}`)

@@ -31,9 +31,13 @@ export function HeroSlider({ slides, lang }: { slides: Slide[]; lang: Lang }) {
 
   // A new shopper or page starts on the personalised slide.
   const first = slides[0]?.key
+  const [shownFirst, setShownFirst] = useState(first)
+  if (first !== shownFirst) {
+    setShownFirst(first)
+    setActive(0)
+  }
   useEffect(() => {
     track.current?.scrollTo({ left: 0 })
-    setActive(0)
   }, [first])
 
   const go = (i: number) => {

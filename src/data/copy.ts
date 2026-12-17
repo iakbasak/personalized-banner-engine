@@ -6,15 +6,15 @@ import type { CaseType, CopyEntry, CopyVariant, Lang } from '../engine/types'
  * reviewed in Admin → Copy. Generating ahead of time means no model call on page
  * load: zero latency, predictable cost, and nothing unreviewed reaches shoppers.
  */
-const v = (
-  id: string,
-  lang: Lang,
-  headline: string,
-  body: string,
-  cta: string,
-  status: CopyVariant['status'] = 'approved',
-  source: CopyVariant['source'] = 'claude',
-): CopyVariant => ({ id, lang, headline, body, cta, status, source })
+const v = (id: string, lang: Lang, headline: string, body: string, cta: string, status: CopyVariant['status'] = 'approved', source: CopyVariant['source'] = 'claude'): CopyVariant => ({
+  id,
+  lang,
+  headline,
+  body,
+  cta,
+  status,
+  source,
+})
 
 export const copyLibrary: CopyEntry[] = [
   {

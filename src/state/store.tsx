@@ -1,20 +1,11 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { copyLibrary as defaultCopy } from '../data/copy'
 import { defaultRules } from '../data/rules'
 import { shoppers as defaultShoppers } from '../data/shoppers'
-import type { CaseRule, CopyEntry, Lang, PageContext, Shopper } from '../engine/types'
+import type { CaseRule, CopyEntry, Lang, PageContext } from '../engine/types'
+import { PAGES } from './pages'
+import { Ctx, type AdminTab, type Route, type Store } from './useStore'
 
-export type View = 'store' | 'admin'
-export type AdminTab = 'overview' | 'cases' | 'copy' | 'preview'
-
-interface Route {
-  view: View
-  shopperId: string
-  page: PageContext
-  tab: AdminTab
-}
-
-const PAGES: PageContext[] = ['home', 'lips', 'eyes', 'face', 'skincare']
 const TABS: AdminTab[] = ['overview', 'cases', 'copy', 'preview']
 
 /** #/store/emma/lips  ·  #/admin/cases */
@@ -46,24 +37,6 @@ function save(key: string, value: unknown) {
   }
 }
 
-interface Store extends Route {
-  go: (r: Partial<Route>) => void
-  lang: Lang
-  setLang: (l: Lang) => void
-  rules: CaseRule[]
-  updateRule: (id: CaseRule['id'], patch: Partial<CaseRule>) => void
-  copy: CopyEntry[]
-  setCopy: (next: CopyEntry[]) => void
-  shoppers: Shopper[]
-  setConsent: (shopperId: string, consent: boolean) => void
-  showTrace: boolean
-  setShowTrace: (v: boolean) => void
-  resetAll: () => void
-  isDirty: boolean
-}
-
-const Ctx = createContext<Store | null>(null)
-
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [route, setRoute] = useState<Route>(parseHash)
   // The demo runs in English only; the engine and copy still carry Turkish.
@@ -93,10 +66,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [route],
   )
 
-  const shoppers = useMemo(
-    () => defaultShoppers.map((s) => (s.id in consent ? { ...s, consent: consent[s.id] } : s)),
-    [consent],
-  )
+  const shoppers = useMemo(() => defaultShoppers.map((s) => (s.id in consent ? { ...s, consent: consent[s.id] } : s)), [consent])
 
   const value: Store = {
     ...route,
@@ -116,26 +86,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setCopy(defaultCopy)
       setConsentMap({})
     },
-    isDirty:
-      JSON.stringify(rules) !== JSON.stringify(defaultRules) ||
-      JSON.stringify(copy) !== JSON.stringify(defaultCopy) ||
-      Object.keys(consent).length > 0,
+    isDirty: JSON.stringify(rules) !== JSON.stringify(defaultRules) || JSON.stringify(copy) !== JSON.stringify(defaultCopy) || Object.keys(consent).length > 0,
   }
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
-
-export function useStore() {
-  const s = useContext(Ctx)
-  if (!s) throw new Error('useStore outside StoreProvider')
-  return s
-}
-
-export const pageLabels: Record<PageContext, Record<Lang, string>> = {
-  home: { tr: 'Anasayfa', en: 'Home' },
-  lips: { tr: 'Dudak', en: 'Lips' },
-  eyes: { tr: 'Göz', en: 'Eyes' },
-  face: { tr: 'Yüz', en: 'Face' },
-  skincare: { tr: 'Hazırlık & sabitleme', en: 'Prep & set' },
-}
-export { PAGES }

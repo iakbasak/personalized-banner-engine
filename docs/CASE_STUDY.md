@@ -22,9 +22,11 @@ Category pages on a cosmetics site show the same hero banner to everyone. A shop
 
 **6. The banner fits the page it's on.** The home page gets a hero slider; a category page gets no slider and no header block, but a vertical banner as the first cell of the grid, and the product in it is left out of the grid so it never appears twice.
 
-**7. One design system, enforced in the build.** Storefront and admin share 234 tokens and 26 documented components. The stylesheet the app loads is the design system's own, and the build fails if it contains a single raw colour, size, weight, duration or angle. Design and code can't drift, because there is nothing to drift.
+**7. One design system, enforced in the build.** Storefront and admin share 241 tokens and 30 documented components. The stylesheet the app loads is the design system's own, and the build fails if it contains a single raw colour, size, weight, duration or angle. Design and code can't drift, because there is nothing to drift.
 
-**8. An admin built around three questions.** *Is it working? Does anything need me? Which case is strong?* Hence a date range that scopes every number, uplift against a holdout rather than raw clicks, a *Too early* label where data is thin, a *Needs attention* list with one action per item, and a Preview table that shows every shopper on every page with the real components.
+**8. Copy is a library, not a form.** Every case × product the engine can serve is listed, but only some need a writer: the rest are written by the system from a safe template and marked *Auto*. Live copy can't be changed by typing; a change is a new draft that goes through review, so a writer can't take a banner live by accident.
+
+**9. An admin built around three questions.** *Is it working? Does anything need me? Which case is strong?* Hence a date range that scopes every number, uplift against a holdout rather than raw clicks, a *Too early* label where data is thin, a *Needs attention* list with one action per item, and a Preview table that shows every shopper on every page with the real components.
 
 ## What I'd test first
 

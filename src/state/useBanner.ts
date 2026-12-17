@@ -4,7 +4,7 @@ import { productById, products } from '../data/catalog'
 import { resolveCopy } from '../engine/copy'
 import { evaluate } from '../engine/evaluate'
 import type { CaseMatch, PageContext, Shopper } from '../engine/types'
-import { useStore } from './store'
+import { useStore } from './useStore'
 
 /**
  * Everything a banner slot needs: the decision, its copy, and the slides
@@ -15,8 +15,7 @@ export function useBanner(shopper: Shopper, page: PageContext) {
   const { rules, copy, lang } = useStore()
   return useMemo(() => {
     const decision = evaluate(shopper, page, rules, products)
-    const copyFor = (m: CaseMatch | null) =>
-      resolveCopy(m, m ? productById.get(m.productId) : undefined, m?.anchorProductId ? productById.get(m.anchorProductId) : undefined, lang, copy)
+    const copyFor = (m: CaseMatch | null) => resolveCopy(m, m ? productById.get(m.productId) : undefined, m?.anchorProductId ? productById.get(m.anchorProductId) : undefined, lang, copy)
     const product = decision.match ? productById.get(decision.match.productId) : undefined
     const resolved = copyFor(decision.match)
 

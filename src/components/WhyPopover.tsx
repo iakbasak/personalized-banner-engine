@@ -55,11 +55,7 @@ export function WhyPopover({
     }
   }, [open])
 
-  const body = !shopper.consent
-    ? { reason: t.off[lang], detail: '' }
-    : decision.match
-      ? explain(decision.match, lang)
-      : { reason: t.generic[lang], detail: '' }
+  const body = !shopper.consent ? { reason: t.off[lang], detail: '' } : decision.match ? explain(decision.match, lang) : { reason: t.generic[lang], detail: '' }
 
   return (
     <span className={`why-pop why-pop--${tone}`} ref={root}>

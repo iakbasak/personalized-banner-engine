@@ -16,8 +16,18 @@ const ABSOLUTE = [/%\s?100|100\s?%/, /garanti/i, /guarantee/i, /\bnever\b/i, /as
 
 /** Phrases that tell the shopper they are being watched. */
 const SURVEILLANCE = [
-  /gördük/i, /fark ettik/i, /takip/i, /sepetinde unuttu/i, /sepetinden çıkar/i, /baktığın/i, /\bkez\b.*\b(baktın|inceledin)/i,
-  /we noticed/i, /we saw/i, /you (looked|viewed|browsed)/i, /left in your (bag|cart)/i, /\btimes\b/i,
+  /gördük/i,
+  /fark ettik/i,
+  /takip/i,
+  /sepetinde unuttu/i,
+  /sepetinden çıkar/i,
+  /baktığın/i,
+  /\bkez\b.*\b(baktın|inceledin)/i,
+  /we noticed/i,
+  /we saw/i,
+  /you (looked|viewed|browsed)/i,
+  /left in your (bag|cart)/i,
+  /\btimes\b/i,
 ]
 
 /**
@@ -60,9 +70,7 @@ export function checkCopy(v: Pick<CopyVariant, 'headline' | 'body' | 'cta' | 'la
   })
 
   const shadeWord = product.shade.name.split(' ').slice(-1)[0].toLowerCase()
-  const named =
-    text.toLowerCase().includes(product.title.split(' ')[0].toLowerCase()) ||
-    text.toLowerCase().includes(shadeWord)
+  const named = text.toLowerCase().includes(product.title.split(' ')[0].toLowerCase()) || text.toLowerCase().includes(shadeWord)
   results.push({
     rule: 'names-the-product',
     ok: named,

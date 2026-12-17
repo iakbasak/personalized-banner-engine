@@ -1,0 +1,37 @@
+import { createContext, useContext } from 'react'
+import type { CaseRule, CopyEntry, Lang, PageContext, Shopper } from '../engine/types'
+
+export type View = 'store' | 'admin'
+export type AdminTab = 'overview' | 'cases' | 'copy' | 'preview'
+
+export interface Route {
+  view: View
+  shopperId: string
+  page: PageContext
+  tab: AdminTab
+}
+
+export interface Store extends Route {
+  go: (r: Partial<Route>) => void
+  lang: Lang
+  setLang: (l: Lang) => void
+  rules: CaseRule[]
+  updateRule: (id: CaseRule['id'], patch: Partial<CaseRule>) => void
+  copy: CopyEntry[]
+  setCopy: (next: CopyEntry[]) => void
+  shoppers: Shopper[]
+  setConsent: (shopperId: string, consent: boolean) => void
+  showTrace: boolean
+  setShowTrace: (v: boolean) => void
+  resetAll: () => void
+  isDirty: boolean
+}
+
+export const Ctx = createContext<Store | null>(null)
+
+/** The demo's state: route, rules, copy library and shoppers. Use inside StoreProvider. */
+export function useStore() {
+  const s = useContext(Ctx)
+  if (!s) throw new Error('useStore outside StoreProvider')
+  return s
+}

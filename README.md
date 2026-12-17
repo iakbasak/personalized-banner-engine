@@ -51,8 +51,8 @@ Built for a merchandiser who opens it with three questions: *Is it working? Does
 
 - **Overview:** date range (last 7 days, last 28 days, this month, last 90 days) against the previous period; *Needs attention* (copy waiting for review, switched-off cases, too little data); click-through, uplift over a 10% holdout, impressions and revenue, each with its change; a daily chart of personalised against holdout click-through; a sortable table by case that says *Too early* when a case has too little data to read. Metrics are simulated.
 - **Preview:** every shopper on every page in one table, rendered with the real components, filterable by page and banner type, with a *Personalised only* switch and a live count.
-- **Cases:** priority, windows, cooldown, layout and pages per case, with who it reaches right now and a live preview.
-- **Copy:** every variant with its automatic checks; a failing variant can't be approved. *Draft with Claude* writes new variants (bring your own API key).
+- **Cases:** priority, windows, cooldown, layout and pages per case in two compact rows; below, *Who gets it right now* (shopper, reason, product, date; sortable and filterable) with the selected shopper's banner beside it.
+- **Copy:** the copy library: every case × product the engine can serve, filtered by *Review*, *Live* and *Auto* (written by the system from a safe template), with search to find a product or case; the list scrolls in its own column. Each set opens on its live banner in English and Turkish side by side, then its variants by language, folded until opened. Live copy is read-only: edits become a new draft, and only *Approve and go live* or *Take offline* change what's live. *Draft a variant with Claude* writes new ones (bring your own API key).
 
 | | |
 |---|---|
@@ -61,7 +61,7 @@ Built for a merchandiser who opens it with three questions: *Is it working? Does
 
 ## Design system
 
-Storefront and admin share one design system, **Mavera**: 234 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 26 documented components. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
+Storefront and admin share one design system, **Mavera**: 241 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 30 documented components. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
 
 ## How it works
 
@@ -98,15 +98,45 @@ ANTHROPIC_API_KEY=sk-ant-... npm run copy:generate   # drafts → drafts/copy-dr
 
 ## Run locally
 
+Requires Node 22 (`.nvmrc`; 20.19 or later also works). No accounts, keys or backend needed.
+
 ```bash
-npm install
+git clone https://github.com/iakbasak/personalized-banner-engine.git
+cd personalized-banner-engine
+nvm use
+npm ci
 npm run dev          # http://localhost:5173
-npm test             # engine, guardrail and copy tests
-npm run lint:tokens  # design-system token check
-npm run build        # compiles tokens, checks them, type-checks and builds
 ```
 
-Stack: React 19, TypeScript, Vite and Vitest, DM Sans and Young Serif self-hosted. No backend: the demo is static and deploys to GitHub Pages through `.github/workflows/deploy.yml`.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Dev server with hot reload |
+| `npm run check` | Everything CI runs: lint, formatting, tests, token check, type-check and build |
+| `npm test` | Engine, guardrail and copy tests (Vitest) |
+| `npm run build` | Compiles the tokens, checks them, type-checks and builds to `dist/` |
+| `npm run preview` | Serves the production build |
+| `npm run lint:tokens` | Fails on any raw colour, size, weight, duration or angle in the stylesheet |
+| `npm run format` | Formats the code with Prettier |
+| `ANTHROPIC_API_KEY=sk-ant-... npm run copy:generate` | Optional: drafts banner copy with Claude into `drafts/copy-drafts.json` |
+
+The demo keeps edits (rules, copy, consent) in the browser's local storage. Once something changes, *Reset demo* appears in the top bar and puts everything back.
+
+### Project structure
+
+```text
+design/                 design system: tokens.json, brand book, component guidelines
+src/
+  ds/                   tokens.css (generated) and mavera.css (component styles, tokens only)
+  engine/               rule engine, copy resolution, guardrails, prompt, colour (pure, tested)
+  data/                 catalogue, shoppers, rules, copy library, simulated metrics
+  state/                store (route, rules, copy, consent) and hooks
+  components/           banner, decision trace, popovers, chart, shared admin parts
+  views/                storefront and the four admin pages
+scripts/                token compiler, token check, copy generator
+docs/                   case study and screenshots
+```
+
+Stack: React 19, TypeScript, Vite and Vitest, oxlint and Prettier; DM Sans and Young Serif self-hosted. The demo is static and deploys to GitHub Pages through `.github/workflows/deploy.yml`, which runs `npm run check` first.
 
 ## Taking it to production on Shopify
 

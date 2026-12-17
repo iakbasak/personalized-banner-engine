@@ -3,7 +3,7 @@ import { productById, productImage } from '../data/catalog'
 import { bannerPalette } from '../engine/color'
 import type { ResolvedCopy } from '../engine/copy'
 import type { Decision, Shopper, TraceStatus } from '../engine/types'
-import { useStore } from '../state/store'
+import { useStore } from '../state/useStore'
 
 const statusLabel: Record<TraceStatus, string> = {
   selected: 'Shown',
@@ -92,7 +92,9 @@ export function DecisionTrace({ shopper, decision, copy, open, onOpenChange }: {
   return (
     <aside ref={ref} className={`trace ${open ? '' : 'is-folded'} ${place}`} aria-label="Decision trace">
       <button className="trace__head" aria-expanded={open} onClick={() => onOpenChange(!open)}>
-        <span className="trace__avatar" aria-hidden="true">{shopper.name[0]}</span>
+        <span className="trace__avatar" aria-hidden="true">
+          {shopper.name[0]}
+        </span>
         <span className="trace__who">
           <span className="trace__eyebrow">Decision trace</span>
           <span className={`trace__result ${winner ? 'is-on' : ''}`}>
@@ -103,13 +105,21 @@ export function DecisionTrace({ shopper, decision, copy, open, onOpenChange }: {
           </span>
         </span>
         <span className="trace__more">{open ? 'Hide' : 'See why'}</span>
-        <svg className="trace__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        <svg className="trace__chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
       </button>
 
       {open && (
         <>
           <div className="trace__tabs" role="tablist">
-            {([['cases', 'Cases'], ['shopper', 'Shopper'], ['copy', 'Copy']] as const).map(([id, label]) => (
+            {(
+              [
+                ['cases', 'Cases'],
+                ['shopper', 'Shopper'],
+                ['copy', 'Copy'],
+              ] as const
+            ).map(([id, label]) => (
               <button key={id} role="tab" aria-selected={tab === id} className={tab === id ? 'is-active' : ''} onClick={() => setTab(id)}>
                 {label}
               </button>
@@ -174,16 +184,28 @@ export function DecisionTrace({ shopper, decision, copy, open, onOpenChange }: {
                         <img src={productImage(product.id)} alt={`${product.title}, ${product.shade.name}`} />
                       </span>
                       <figcaption>
-                        <span className="trace__asset-head">Image <span className="trace__auto" title="Picked by the engine from the catalogue, not by hand">Auto</span></span>
+                        <span className="trace__asset-head">
+                          Image{' '}
+                          <span className="trace__auto" title="Picked by the engine from the catalogue, not by hand">
+                            Auto
+                          </span>
+                        </span>
                         <span className="trace__asset-meta">{product.id}.png</span>
                       </figcaption>
                     </figure>
                     <figure className="trace__asset">
                       <span className="trace__thumb" style={{ '--bn-deep': pal.deep, '--bn-glow': pal.glow } as CSSProperties} />
                       <figcaption>
-                        <span className="trace__asset-head">Background <span className="trace__auto" title="Built from the shade colour, darkened until white text passes 4.8:1">Auto</span></span>
+                        <span className="trace__asset-head">
+                          Background{' '}
+                          <span className="trace__auto" title="Built from the shade colour, darkened until white text passes 4.8:1">
+                            Auto
+                          </span>
+                        </span>
                         <span className="trace__asset-meta">
-                          <i style={{ background: pal.deep }} />{pal.deep.toUpperCase()} <i style={{ background: pal.glow }} />{pal.glow.toUpperCase()}
+                          <i style={{ background: pal.deep }} />
+                          {pal.deep.toUpperCase()} <i style={{ background: pal.glow }} />
+                          {pal.glow.toUpperCase()}
                         </span>
                       </figcaption>
                     </figure>

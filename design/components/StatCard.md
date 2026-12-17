@@ -3,6 +3,7 @@
 One number that answers one question, with its context and its change against the previous period.
 
 - `surface`, `radius-md`, `shadow-raised` on `surface-canvas`; four in a row (two under 1100px), `space-3` apart.
-- Label `text-sm` ink-muted; value `text-4xl`/`leading-4xl`, weight-semibold, tracking-tighter, tabular figures (`type-ui-metric`); one line of context in `text-xs`.
-- **Delta** at the bottom: ▲ in `positive` or ▼ in `negative` with the size of the change and "vs previous period" in ink-muted. Rates change in points (pts), counts and money in percent. An arrow always comes with the colour, so it never relies on colour alone. Below 0.05 it says *No change*.
+- **Head:** label `text-sm` ink-muted on the left; on the right a `control-sm` icon tile (`radius-sm`, `system-tint` with a `system-soft` hairline, the icon `icon-sm` in `system`): a pointer for click-through, a rising line for uplift, an eye for impressions, a bag for revenue. Every card gets the same quiet tile; colour belongs to the delta, not the icon.
+- Value `text-4xl`/`leading-4xl`, weight-semibold, tracking-tighter, tabular figures (`type-ui-metric`); one line of context in `text-xs`.
+- **Delta** at the bottom: the change in a small pill (`delta__chip`, `radius-pill`): ▲ on `positive-soft`/`positive`, ▼ on `negative-soft`/`negative`, *No change* on `surface-muted`/ink-2; then "vs previous period" in ink-muted. Rates change in points (pts), counts and money in percent. An arrow always comes with the colour, so it never relies on colour alone. Below 0.05 it says *No change*.
 - Lead with the rate that proves the feature works (click-through against the holdout), then volume, then money.

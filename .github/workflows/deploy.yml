@@ -25,8 +25,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: npm run build
+      # Lint, formatting, tests, token check, type-check and build: the same gate as `npm run check` locally
+      - run: npm run check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

@@ -5,8 +5,7 @@ export const defaultRules: CaseRule[] = [
   {
     id: 'tried_not_bought',
     name: 'Tried on, didn’t buy',
-    description:
-      'Shopper used virtual try-on for a shade and has not bought it. Bring the exact shade back when they return to the category.',
+    description: 'Shopper used virtual try-on for a shade and has not bought it. Bring the exact shade back when they return to the category.',
     enabled: true,
     priority: 90,
     placements: ['home', 'lips', 'eyes', 'face'],
@@ -17,8 +16,7 @@ export const defaultRules: CaseRule[] = [
   {
     id: 'post_delivery_complement',
     name: 'Complete the look',
-    description:
-      'An order was delivered recently. Suggest the product that pairs with something in it, e.g. mascara → eyeliner.',
+    description: 'An order was delivered recently. Suggest the product that pairs with something in it, e.g. mascara → eyeliner.',
     enabled: true,
     priority: 70,
     placements: ['home', 'lips', 'eyes', 'face'],
@@ -29,8 +27,7 @@ export const defaultRules: CaseRule[] = [
   {
     id: 'routine_gap',
     name: 'Next step in the routine',
-    description:
-      'Shopper owns one skincare step but is missing the step before it, e.g. day cream without toner.',
+    description: 'Shopper owns one skincare step but is missing the step before it, e.g. day cream without toner.',
     enabled: true,
     priority: 60,
     placements: ['home', 'skincare'],
@@ -41,8 +38,7 @@ export const defaultRules: CaseRule[] = [
   {
     id: 'replenishment',
     name: 'Running low',
-    description:
-      'Time since purchase is close to the product’s typical lifespan. Offer the same shade again so they don’t have to search.',
+    description: 'Time since purchase is close to the product’s typical lifespan. Offer the same shade again so they don’t have to search.',
     enabled: true,
     priority: 80,
     placements: ['home', 'face', 'skincare', 'eyes', 'lips'],
@@ -53,8 +49,7 @@ export const defaultRules: CaseRule[] = [
   {
     id: 'browse_abandon',
     name: 'Keeps coming back to it',
-    description:
-      'Shopper viewed the same product several times in a short window without buying.',
+    description: 'Shopper viewed the same product several times in a short window without buying.',
     enabled: true,
     priority: 50,
     placements: ['home', 'lips', 'eyes', 'face', 'skincare'],
@@ -70,8 +65,8 @@ export const paramLabels: Record<string, { label: string; unit: string }> = {
   maxDays: { label: 'Latest after try-on', unit: 'days' },
   minDaysAfterDelivery: { label: 'Earliest after delivery', unit: 'days' },
   maxDaysAfterDelivery: { label: 'Latest after delivery', unit: 'days' },
-  lifespanShare: { label: 'Show when this much of lifespan has passed', unit: '%' },
-  maxOverdueDays: { label: 'Stop after lifespan is exceeded by', unit: 'days' },
-  minViews: { label: 'Minimum product views', unit: 'views' },
+  lifespanShare: { label: 'Show at lifespan', unit: '%' },
+  maxOverdueDays: { label: 'Stop when overdue by', unit: 'days' },
+  minViews: { label: 'Minimum views', unit: 'views' },
   windowDays: { label: 'Within the last', unit: 'days' },
 }

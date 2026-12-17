@@ -1,8 +1,20 @@
 # CaseList
 
-The master list beside an editor (Cases, Copy): ordered, with the current item raised.
+The master list beside an editor: cases in Cases, copy sets in Copy. Ordered, with the current item raised.
 
-- Items are `control-lg` tall, `radius-sm`, `text-ui`; a tabular priority in ink-muted on the left, an optional second line in `text-xs` ink-muted, and a StatusPill on the right (*Off*, a review count).
+- Items are `control-lg` tall, `radius-sm`, `text-ui`; an optional second line in `text-xs` ink-muted, and a StatusPill on the right.
 - Hover: `surface-muted`. Current: lifts onto `surface` with `shadow-raised` and weight-medium, with `aria-current`.
-- `list-width` wide and sticky under the app bar; it stacks above the editor under 820px.
-- The editor beside it is a `surface` card (`radius-md`, `shadow-raised`, `space-6` padding) with a head (title `text-2xl`, weight-semibold), FormFields and a **ReachList**: one row per demo shopper, the ones the case wins for on `system-soft`.
+- Stacks above the editor under 820px.
+
+## Cases
+
+- `list-width` wide. **Priority chip** (`case-list__prio`): the case's priority as a small pill on the left: `surface` with a `line` ring, `text-xs`, weight-medium, tabular figures, `control-sm` minimum width. On the current item it turns `system-soft` with `system` text. *Off* pill on switched-off cases.
+- **Page layout:** two columns. The list runs down the left. On the right, everything starts on the same left edge: the editor card (`surface`, `radius-md`, `shadow-raised`, `space-6` padding; a head with title `text-2xl`, weight-semibold, description and the on/off Switch; then the rule in two compact FormField rows), and under it, `space-4` apart, a SplitView: the reach table and a PreviewPane.
+
+## Copy library
+
+- `list-width-wide`. Lists **every copy set the engine can serve**, one per case × product: the ones people reviewed and the ones the system writes from the template. Nobody has to write copy for all of them.
+- **Long lists** (`case-list--scroll`): the list never grows the page. A SearchField filters by product, shade or case; a count under the filter says how many match ("9 of 58 copy sets"), with a plain empty state when nothing does. The column is sticky and its list scrolls inside it (to the viewport's height on desktop, half the screen on phones).
+- The standard SegmentedControl, unchanged (each segment as wide as its label), filters by status with counts: All, Review, Live, Auto. Sorted Review first, then Live, then Auto, and within each, sets a demo shopper gets now first.
+- Each row: product (one line), case (one line), and its status on the right: a `pill--pending` with the number waiting for review, a `positive` status dot for **Live**, or an `info` status dot for **Auto** (`dot-sm`, labelled for screen readers). A legend under the filter explains the dots.
+- **Page layout:** the editor shows the product and case (full-width description), a NowPreview, then variants grouped by language as VariantCards. A set with no custom copy shows the template it uses and one action, **Write custom copy**. *Draft a variant with Claude* sits folded at the bottom.

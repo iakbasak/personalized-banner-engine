@@ -29,8 +29,7 @@ const VARIANTS_PER_LANG = 2
 const matches = new Map<string, CaseMatch>()
 for (const s of shoppers)
   for (const page of ['home', 'lips', 'eyes', 'face', 'skincare'] as const)
-    for (const t of evaluate(s, page, defaultRules, products).trace)
-      if (t.match) matches.set(`${t.match.caseId}:${t.match.productId}`, t.match)
+    for (const t of evaluate(s, page, defaultRules, products).trace) if (t.match) matches.set(`${t.match.caseId}:${t.match.productId}`, t.match)
 
 const drafts = []
 for (const [key, match] of matches) {

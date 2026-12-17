@@ -5,7 +5,8 @@ import { HeroSlider, type Slide } from '../components/HeroSlider'
 import { productById, productImage, products } from '../data/catalog'
 import { bannerPalette } from '../engine/color'
 import type { Lang, PageContext, Product, Shopper } from '../engine/types'
-import { PAGES, pageLabels, useStore } from '../state/store'
+import { useStore } from '../state/useStore'
+import { PAGES, pageLabels } from '../state/pages'
 import { useBanner } from '../state/useBanner'
 
 const t = {
@@ -56,7 +57,6 @@ const t = {
   next: { tr: 'Sonraki', en: 'Next' },
   footer: { tr: 'Mavera kurgusal bir markadır. Bu sayfa bir portföy demosudur.', en: 'Mavera is a fictional brand. This page is a portfolio demo.' },
 }
-
 
 const kindLabel: Record<string, { tr: string; en: string }> = {
   lipstick: { tr: 'Ruj', en: 'Lipstick' },
@@ -153,10 +153,7 @@ export function Storefront() {
     const ids = [p.id, ...p.complements, ...products.filter((x) => x.category === p.category).map((x) => x.id), ...BEST_SELLERS]
     return [...new Set(ids)].filter((id) => id !== m.anchorProductId)
   })()
-  const homeList = (homeTab === 'picked' ? picked : homeTab === 'best' ? BEST_SELLERS : products.filter((p) => p.tryOn).map((p) => p.id))
-    .slice(0, 8)
-    .map((id) => productById.get(id)!)
-
+  const homeList = (homeTab === 'picked' ? picked : homeTab === 'best' ? BEST_SELLERS : products.filter((p) => p.tryOn).map((p) => p.id)).slice(0, 8).map((id) => productById.get(id)!)
 
   return (
     <div className="store-layout">
@@ -272,7 +269,11 @@ export function Storefront() {
               lang={lang}
               promo={
                 decision.match ? (
-                  <PromoCard slide={slides[0]} lang={lang} why={<WhyPopover decision={decision} shopper={shopper} lang={lang} onConsent={(v) => setConsent(shopper.id, v)} placement="above" align="start" tone="on-colour" />} />
+                  <PromoCard
+                    slide={slides[0]}
+                    lang={lang}
+                    why={<WhyPopover decision={decision} shopper={shopper} lang={lang} onConsent={(v) => setConsent(shopper.id, v)} placement="above" align="start" tone="on-colour" />}
+                  />
                 ) : null
               }
             />
@@ -308,7 +309,8 @@ export function Storefront() {
   )
 }
 
-export function ProductGrid({ list, lang, promo = null }: { list: Product[]; lang: Lang; promo?: ReactNode }) {
+/** `interactive={false}` renders the same grid with no controls, for admin thumbnails that sit inside a button. */
+export function ProductGrid({ list, lang, promo = null, interactive = true }: { list: Product[]; lang: Lang; promo?: ReactNode; interactive?: boolean }) {
   return (
     <ul className="wrap grid">
       {promo && <li className="promo-cell">{promo}</li>}
@@ -318,12 +320,14 @@ export function ProductGrid({ list, lang, promo = null }: { list: Product[]; lan
           <li key={p.id} className="card">
             <div className="card__media">
               <img src={productImage(p.id)} alt="" loading="lazy" />
-              <button className="card__add">{siblings.length > 1 ? t.chooseShade[lang] : t.addToBag[lang]}</button>
+              {interactive && <button className="card__add">{siblings.length > 1 ? t.chooseShade[lang] : t.addToBag[lang]}</button>}
             </div>
             <div className="card__text">
               <p className="card__cat">{kindLabel[p.kind]?.[lang] ?? p.kind}</p>
               <h2 className="card__title">{p.title}</h2>
-              <p className="card__price"><Price p={p} /></p>
+              <p className="card__price">
+                <Price p={p} />
+              </p>
               <div className="card__swatches" aria-label={p.shade.name} title={p.shade.name}>
                 {siblings
                   .sort((a, b) => Number(b.id === p.id) - Number(a.id === p.id))
@@ -449,10 +453,18 @@ function MegaMenu({ lang, onPick, onClose }: { lang: Lang; onPick: (c: PageConte
     <div className="mega" id="mega-menu" role="region" aria-label={t.shop[lang]}>
       <div className="wrap mega__inner">
         <ul className="mega__big">
-          <li><button onClick={() => onPick('home')}>{t.newIn[lang]}</button></li>
-          <li><button onClick={() => onPick('home')}>{t.best[lang]}</button></li>
-          <li><button onClick={() => onPick('lips')}>{t.tryOnTab[lang]}</button></li>
-          <li><button onClick={() => onPick('skincare')}>{t.routines[lang]}</button></li>
+          <li>
+            <button onClick={() => onPick('home')}>{t.newIn[lang]}</button>
+          </li>
+          <li>
+            <button onClick={() => onPick('home')}>{t.best[lang]}</button>
+          </li>
+          <li>
+            <button onClick={() => onPick('lips')}>{t.tryOnTab[lang]}</button>
+          </li>
+          <li>
+            <button onClick={() => onPick('skincare')}>{t.routines[lang]}</button>
+          </li>
         </ul>
         <div className="mega__col">
           <h3>{t.makeup[lang]}</h3>
@@ -500,7 +512,7 @@ function MegaMenu({ lang, onPick, onClose }: { lang: Lang; onPick: (c: PageConte
               <li key={p.id}>
                 <button className="mega__card" onClick={() => onPick(p.category, p.kind)}>
                   <span className="mega__media">
-                          <img src={productImage(p.id)} alt="" />
+                    <img src={productImage(p.id)} alt="" />
                   </span>
                   <span className="mega__text">
                     <small>{kindLabel[p.kind]?.[lang] ?? p.kind}</small>
@@ -525,7 +537,7 @@ function MegaMenu({ lang, onPick, onClose }: { lang: Lang; onPick: (c: PageConte
 /** Slim packshots (lipstick, mascara…) are sized up so they hold the card like the round ones do. */
 const TALL = new Set(['lipstick', 'lipliner', 'gloss', 'mascara'])
 
-export function PromoCard({ slide, lang, why }: { slide: Slide; lang: Lang; why: ReactNode }) {
+export function PromoCard({ slide, lang, why, interactive = true }: { slide: Slide; lang: Lang; why: ReactNode; interactive?: boolean }) {
   const m = slide.match!
   const p = productById.get(m.productId)!
   const anchor = m.anchorProductId ? productById.get(m.anchorProductId) : undefined
@@ -544,9 +556,13 @@ export function PromoCard({ slide, lang, why }: { slide: Slide; lang: Lang; why:
         <strong>{tl(p.price)}</strong>
       </p>
       <div className="promo__foot">
-        <a className="promo__cta" href="#/store" onClick={(e) => e.preventDefault()}>
-          {slide.copy.cta}
-        </a>
+        {interactive ? (
+          <a className="promo__cta" href="#/store" onClick={(e) => e.preventDefault()}>
+            {slide.copy.cta}
+          </a>
+        ) : (
+          <span className="promo__cta">{slide.copy.cta}</span>
+        )}
         {why}
       </div>
     </article>

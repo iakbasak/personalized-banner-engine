@@ -41,9 +41,9 @@ The system has two faces that share one set of tokens: the **storefront** shoppe
 - **Ink:** `ink` for text, `ink-2` for labels in the admin, `ink-muted` for helper text, `ink-subtle` only at 24px and above or for marks.
 - **Dark surfaces:** `surface-inverse` (app bar, primary storefront button, trace chip), `surface-inverse-raised` (open trace), `surface-inverse-hover`; text `on-inverse` and `on-inverse-muted`; rules `line-inverse`; quiet fills `inverse-ghost` and `inverse-ghost-strong`.
 - **On colour (banners):** `on-colour-line` for the tag outline, `on-colour-faint` for idle dots, `on-colour-ring` around a hovered button, `on-colour-halo` around routine spots.
-- **Brand chrome** stays black and white, with `brand` (Mavera red) as the default banner ground. Badges are the only other storefront colour: `badge-hot`, `badge-new`, and `badge-sale` only when pricing data says so; a reduced price as text uses `sale-ink`.
+- **Brand chrome** stays black and white, with `brand` (Mavera red) as the default banner ground. The only other storefront colour is price: a reduced price as text uses `sale-ink`. Product cards carry no merch badges.
 - **System:** `system` for selection, primary admin actions, the personalised chart series and the focus ring (`focus-ring`); `system-strong` on hover; `system-soft` for a selected item; `system-tint` for a Preview cell where a case fired; `system-line` around a selected card; `system-on-inverse` for the accent on dark.
-- **Status** words always come with their colour: `positive`/`positive-soft`, `negative`/`negative-soft`, `warning`/`warning-soft`/`warning-line`; `positive-on-inverse` on dark; `attention` only as a dot. Positive and negative also differ by an arrow (▲/▼) or a mark (✓/✕), never by hue alone.
+- **Status** words always come with their colour: `positive`/`positive-soft`, `negative`/`negative-soft`, `warning`/`warning-soft`/`warning-line`; `positive-on-inverse` on dark; `attention` only as a dot; `info`/`info-soft` only for **Auto**, copy the system writes itself (a blue pill, or a blue dot in the copy library next to a `positive` dot for Live). Status dots always sit beside a legend or carry the word as their label. Positive and negative also differ by an arrow (▲/▼) or a mark (✓/✕), never by hue alone.
 - **Charts:** `chart-primary` (system) for personalised, `chart-reference` dashed for the holdout, `chart-reference-fill` for holdout bars, `chart-grid` for rules. Two series on one axis, named at the line ends.
 
 ### Type
@@ -58,14 +58,14 @@ The system has two faces that share one set of tokens: the **storefront** shoppe
 - **Depth:** the storefront is flat; only the banner's product chip (`shadow-chip`) and the Add to bag button (`shadow-card-hover`) lift. Admin cards sit on `surface-canvas` with `shadow-raised` (a hairline ring and a 2px soft drop), popovers with `shadow-popover`, the menu with `shadow-menu`, the trace with `shadow-trace` and `shadow-trace-chip`. Packshots drop with `shadow-packshot*` inside `drop-shadow()`.
 - **Lines:** `stroke-hair` for rules and control borders, `stroke-regular` for underlines and the trace ring, `stroke-bold` for chart lines and the focus ring.
 - **Spacing:** a 4px base with half steps (`space-0-5`, `space-1-5`, `space-2-5`, `space-3-5`) for dense controls. Storefront gutter `gutter` (`gutter-sm` under 700px), `space-24` between storefront sections, `space-4` between cards. Admin pages: `space-8` × `space-10` padding, `space-4` between panels, `space-3` between stat cards.
-- **Sizes:** controls step `control-xs` 22 → `control-sm` 28 → `control-md` 34 → `control-lg` 40 → `control-xl` 44 → `control-2xl` 56. Icons `icon-sm` (admin, trace) and `icon-md` (header).
+- **Sizes:** controls step `control-xs` 22 → `control-sm` 28 → `control-md` 34 → `control-lg` 40 → `control-xl` 44 → `control-2xl` 56. Icons `icon-sm` (admin, trace) and `icon-md` (header). Fields take the width of their value: `field-number` for a number with its unit, `field-range` for a range.
 - **Width:** storefront content is capped at `container`; admin pages at `admin-max` (`admin-max-wide` for the Preview table).
 
 ### Motion and states
 
 - Colour changes over `duration-fast` with `ease-standard`; things appearing (Add to bag, chevrons) over `duration-base`; popovers and the trace enter over `duration-enter` with `ease-out`. The trace chip pulses twice on load, then stops. Everything stops under `prefers-reduced-motion`.
 - **Focus:** a `stroke-bold` solid `focus-ring` outline with a `stroke-bold` offset on every interactive element (7.3:1 on surface, 6.8:1 on surface-canvas).
-- **Hover** on light surfaces: `surface-muted` fill or ink text; on dark: on-inverse text. **Selected:** `system-soft` with `system` text in the admin; a raised surface pill in segmented controls. **Disabled:** `surface-muted` with ink-muted text and the reason beside it. **Off:** `opacity-disabled`; **not the point:** `opacity-faint`.
+- **Hover** on light surfaces: `surface-muted` fill or ink text; on dark: on-inverse text. **Selected:** `system-soft` with `system` text in the admin (a check mark too on ChoiceChips); a raised surface pill in segmented controls, which allow only one. **Disabled:** `surface-muted` with ink-muted text and the reason beside it. **Off:** `opacity-disabled`; **not the point:** `opacity-faint`.
 - **Z order:** `z-raised` < `z-content` < `z-dots` < `z-header` < `z-app-bar` < `z-skip` < `z-popover` < `z-trace`.
 
 ### Personalised banner colour
@@ -74,7 +74,7 @@ The banner is filled with the product's shade, darkened until white text passes 
 
 ## Iconography
 
-Line icons on a 24px grid with round caps and joins, drawn in the current text colour: 20px (`icon-md`) at a 1.4px stroke in the store header (search, account, bag, chevron, arrow); 16px (`icon-sm`) at 1.5px in the admin navigation (overview, cases, copy, preview) and the Needs attention callout. No filled or two-tone icons, no emoji. Status marks are text glyphs: ▲ ▼ ✓ ✕.
+Line icons on a 24px grid with round caps and joins, drawn in the current text colour: 20px (`icon-md`) at a 1.4px stroke in the store header (search, account, bag, chevron, arrow); 16px (`icon-sm`) at 1.5px in the admin navigation (overview, cases, copy, preview), the Needs attention callout and the StatCard icon tiles (pointer, rising line, eye, bag). No filled or two-tone icons, no emoji. Status marks are text glyphs: ▲ ▼ ✓ ✕. The one exception to line icons is the LanguageFlag: a 20 × 14 flag in its official colours (`flag-*` tokens), used only to mark a language: in NowPreview and on a copy set's language headings. Variants carry a text icon instead (`icon-md`, ink-muted), and SearchField leads with a search icon (`icon-sm`).
 
 ## Components
 
@@ -89,17 +89,21 @@ Line icons on a 24px grid with round caps and joins, drawn in the current text c
 - **ProductCard:** packshot on `surface-muted`, category, unique name, price (with a reduction when the feed has one) and shade.
 - **BundleSection:** *Shop the routine*: a hotspot image beside a numbered product list, with owned steps marked.
 - **QuizPanel:** editorial band on `surface-blush` with packshot tiles and a centred call to action.
-- **Button**, **Badge**.
+- **Button**.
+- **Badge:** removed; product cards carry no merch badges, so the component and its colours left the system.
 - **CollectionHeader**, **CategoryTile:** retired from category pages; kept in the design system's archive for reference.
 
 **System UI**
 
 - **AppBar:** the demo frame: *View by* switch, shopper picker, decision trace chip.
 - **DecisionTrace:** the engine explaining which case won and why, folded as a chip, open as a dark panel with Cases, Shopper and Copy (with the banner's **Auto** image and background).
-- **SideNav**, **PageHeader** (with the **FilterRow**), **SegmentedControl** (dark and light; date-range presets).
+- **SideNav**, **PageHeader** (with the **FilterRow**), **SegmentedControl** (one of many, dark and light; date-range presets), **ChoiceChips** (any number of many: pages a case shows on, Preview's page filter).
 - **AttentionCallout**, **StatCard** (with **Delta**), **Panel**, **TrendChart**, **DataTable** (with **ComparisonBars**), **StatusPill**.
 - **PreviewTable:** every shopper on every page, filterable by page and banner type.
-- **CaseList** (with the editor and **ReachList**), **FormField** (inputs, select, range, checkbox, switch), **VariantCard** (copy review with automatic checks).
+- **CaseList** (with the case editor), **FormField** (InputGroup with units and stepper, select, range, ChoiceChips, switch), **VariantCard** (a collapsible copy variant with its checks and the actions that change its status).
+- **NowPreview:** what shoppers see right now for a copy set: the banner itself, English and Turkish side by side on a `surface-muted` panel, each marked **Live** or **Auto** (the system's template). **LanguageFlag:** the flag that marks a language.
+- **SearchField:** a text input with a leading search icon, styled as a FormField input; filters a long list as you type, with a live count under it ("9 of 58 copy sets").
+- **PreviewPane:** the sticky column beside a selectable DataTable (a **SplitView**) that shows what the selected shopper sees.
 
 ## Page layouts
 
@@ -107,9 +111,10 @@ Line icons on a 24px grid with round caps and joins, drawn in the current text c
 - **Category:** SiteHeader, FilterBar, then the product grid (four columns on desktop, two on mobile) whose first cell is the vertical PersonalisedBanner for that category; the product it shows is left out of the grid. No slider, no page title band; the page has a visually hidden `h1`.
 - **Admin, every page:** AppBar, SideNav, then on `surface-canvas` a PageHeader, the FilterRow, an AttentionCallout when something needs a person, and the content in Panels.
 - **Overview:** date range (Last 7 days, Last 28 days, This month, Last 90 days) with the comparison period written out; Needs attention; four StatCards (click-through against holdout, uplift, impressions, revenue); TrendChart; DataTable by case.
-- **Cases:** CaseList beside the case editor (FormFields, who gets it now, a live preview).
-- **Copy:** copy sets beside their VariantCards and *Draft with Claude*.
-- **Preview:** PreviewTable with Page, Banner type and *Personalised only* filters and a live count.
+- **Cases:** the CaseList runs down the left, each case with its priority as a chip. On the right, aligned on one edge: the case editor (the rule in two compact FormField rows) and under it a SplitView: *Who gets it right now* (shopper, reason, product, date; sortable, filterable, selectable) and a PreviewPane with the selected shopper's banner.
+- **Copy:** the copy library (every case × product the engine can serve, filtered by Review, Live and Auto; a review count, a `positive` dot for Live, an `info` dot for Auto, searchable, scrolling inside its column) beside the selected set: a NowPreview, then VariantCards grouped by language, and *Draft a variant with Claude* folded at the bottom. Nobody has to write copy for every set: without reviewed copy the system writes it from the template, and the set says **Auto**.
+- **Under 820px (phones):** the admin is one column with the navigation as a scrolling row. Every grid track is `minmax(0, 1fr)` so nothing widens the page; tables scroll sideways inside their card; SegmentedControls stay on one line and scroll; StatCards stack; editor cards use `space-4` padding; a VariantCard summary keeps the variant, headline and status and drops the source and icon; a master list scrolls within half the screen.
+- **Preview:** PreviewTable with Page (ChoiceChips), Banner type (SegmentedControl) and *Personalised only* filters and a live count.
 
 ## Assets
 

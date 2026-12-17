@@ -1,0 +1,8 @@
+# NowPreview
+
+The answer to "what does a shopper see for this banner right now?", at the top of a copy set: the banner itself, not a description of it.
+
+- A `surface-muted` panel (`radius-md`, `space-4` padding) holding one column per language, side by side (`space-4` gap; stacked under 820px).
+- Each column: a head (LanguageFlag, the language in `text-sm` weight-medium, a StatusPill **Live** or **Auto**, and where the copy comes from on the right in ink-muted: *Variant A*, *Variant A and B, split*, or *From the template*), then the PersonalisedBanner rendered live at the column's width with the copy shoppers get in that language.
+- **Auto** (`info`) means no reviewed copy exists for that language: the system writes the banner from the case's template, which only ever states the product, the shade and a catalogue claim.
+- Under the panel, a full-width `editor__note` repeats the one rule people need: edits never change live copy.
