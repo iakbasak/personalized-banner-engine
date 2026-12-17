@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Grouped, so dependency updates arrive as one pull request a week, checked by CI
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dependencies:
+        patterns: ['*']
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

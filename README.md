@@ -1,6 +1,13 @@
 # Personalised Banner Engine
 
+[![Test and deploy](https://github.com/iakbasak/personalized-banner-engine/actions/workflows/deploy.yml/badge.svg)](https://github.com/iakbasak/personalized-banner-engine/actions/workflows/deploy.yml)
+[![Live demo](https://img.shields.io/badge/demo-live-3b3fd8)](https://iakbasak.github.io/personalized-banner-engine/)
+[![Design system](https://img.shields.io/badge/design%20system-241%20tokens-121212)](DESIGN.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+
 **Live demo: [iakbasak.github.io/personalized-banner-engine](https://iakbasak.github.io/personalized-banner-engine/)**
+
+![A shopper switch changes the banner; the decision trace and "Why am I seeing this?" explain it; switching a case off in the admin changes what every shopper sees](docs/demo.gif)
 
 Most e-commerce sites show one hero banner per category. This prototype shows every shopper a banner built for the moment they're in:
 
@@ -148,3 +155,7 @@ Stack: React 19, TypeScript, Vite and Vitest, oxlint and Prettier; DM Sans and Y
 ## Process
 
 The concept comes from work on a real Shopify cosmetics storefront and was rebuilt on a fictional brand so it could be public. Design and code were produced in an AI-assisted workflow with Claude: case definitions and data model, rule engine and tests, the design system and its token check, and the storefront and admin UI. See [docs/CASE_STUDY.md](docs/CASE_STUDY.md).
+
+## Licence
+
+[MIT](LICENSE). Mavera Cosmetics, its products and its shoppers are fictional.
