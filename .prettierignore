@@ -5,3 +5,5 @@ src/ds/tokens.css
 src/data/catalog.json
 docs/screenshots
 public
+playwright-report
+test-results

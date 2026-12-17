@@ -5,5 +5,6 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   base: './',
   plugins: [react()],
-  test: { environment: 'node' },
+  // Unit tests only; e2e/ runs in real browsers with Playwright
+  test: { environment: 'node', include: ['src/**/*.test.ts', 'tests/**/*.test.ts'] },
 } as never)

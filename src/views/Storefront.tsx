@@ -328,7 +328,7 @@ export function ProductGrid({ list, lang, promo = null, interactive = true }: { 
               <p className="card__price">
                 <Price p={p} />
               </p>
-              <div className="card__swatches" aria-label={p.shade.name} title={p.shade.name}>
+              <div className="card__swatches" role="img" aria-label={`${siblings.length > 1 ? 'Shades' : 'Shade'}: ${siblings.map((x) => x.shade.name).join(', ')}`} title={p.shade.name}>
                 {siblings
                   .sort((a, b) => Number(b.id === p.id) - Number(a.id === p.id))
                   .map((x) => (

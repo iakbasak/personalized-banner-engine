@@ -46,7 +46,7 @@ export function TrendChart({ data }: { data: TrendPoint[] }) {
 
   return (
     <div className="trend" ref={box}>
-      <svg width={w} height={H} role="img" aria-label={`Click-through per day, ${fmtDay(data[0].date)} to ${fmtDay(data[last].date)}`}>
+      <svg width={w} height={H} role="group" aria-label={`Click-through per day, ${fmtDay(data[0].date)} to ${fmtDay(data[last].date)}`}>
         {ticks.map((t) => (
           <g key={t}>
             <line className="trend__grid" x1={PAD.left} x2={PAD.left + iw} y1={y(t)} y2={y(t)} />
@@ -84,7 +84,12 @@ export function TrendChart({ data }: { data: TrendPoint[] }) {
           height={ih}
           fill="transparent"
           tabIndex={0}
-          aria-label="Move across the chart to read each day"
+          role="slider"
+          aria-label="Day"
+          aria-valuemin={0}
+          aria-valuemax={last}
+          aria-valuenow={hover ?? last}
+          aria-valuetext={`${fmtDay(data[hover ?? last].date)}: ${data[hover ?? last].ctr.toFixed(1)}% personalised, ${data[hover ?? last].holdoutCtr.toFixed(1)}% holdout`}
           onPointerMove={onMove}
           onPointerLeave={() => setHover(null)}
           onFocus={() => setHover(last)}

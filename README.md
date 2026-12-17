@@ -118,8 +118,9 @@ npm run dev          # http://localhost:5173
 | Script | What it does |
 |---|---|
 | `npm run dev` | Dev server with hot reload |
-| `npm run check` | Everything CI runs: lint, formatting, tests, token check, type-check and build |
-| `npm test` | Engine, guardrail and copy tests (Vitest) |
+| `npm run check` | Lint, formatting, unit tests, token check, type-check and build |
+| `npm test` | Unit tests: engine, guardrails, copy, colour and the design system itself (Vitest) |
+| `npm run test:e2e` | Storefront and admin flows, axe accessibility scan and overflow check on desktop and a 390px phone (Playwright). Run `npx playwright install chromium` once first |
 | `npm run build` | Compiles the tokens, checks them, type-checks and builds to `dist/` |
 | `npm run preview` | Serves the production build |
 | `npm run lint:tokens` | Fails on any raw colour, size, weight, duration or angle in the stylesheet |
@@ -139,11 +140,13 @@ src/
   state/                store (route, rules, copy, consent) and hooks
   components/           banner, decision trace, popovers, chart, shared admin parts
   views/                storefront and the four admin pages
+tests/                  design system tests: tokens, compiled CSS, token check, guidelines
+e2e/                    Playwright: storefront and admin flows, accessibility, overflow
 scripts/                token compiler, token check, copy generator
 docs/                   case study and screenshots
 ```
 
-Stack: React 19, TypeScript, Vite and Vitest, oxlint and Prettier; DM Sans and Young Serif self-hosted. The demo is static and deploys to GitHub Pages through `.github/workflows/deploy.yml`, which runs `npm run check` first.
+Stack: React 19, TypeScript, Vite, Vitest and Playwright with axe, oxlint and Prettier; DM Sans and Young Serif self-hosted. The demo is static and deploys to GitHub Pages through `.github/workflows/deploy.yml`, only after `npm run check` and the end-to-end suite pass.
 
 ## Taking it to production on Shopify
 

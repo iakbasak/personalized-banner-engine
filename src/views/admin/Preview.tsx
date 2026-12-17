@@ -116,11 +116,16 @@ function Cell({ shopper, page, onlyPersonal }: { shopper: Shopper; page: PageCon
   const label = decision.rule?.name ?? (page === 'home' ? 'Editorial slider' : 'No banner')
   return (
     <td className={`ptable__cell ${personal ? 'is-personal' : 'is-fallback'}`}>
-      <button className="ptable__btn" onClick={() => go({ view: 'store', shopperId: shopper.id, page })} aria-label={`Open ${shopper.name} on ${pageLabels[page].en}: ${label}`}>
+      <button className="ptable__btn" onClick={() => go({ view: 'store', shopperId: shopper.id, page })}>
+        <span className="sr-only">
+          Open {shopper.name} on {pageLabels[page].en}:{onlyPersonal && !personal ? ` ${label}` : ' '}
+        </span>
         {onlyPersonal && !personal ? (
-          <span className="ptable__blank">–</span>
+          <span className="ptable__blank" aria-hidden="true">
+            –
+          </span>
         ) : page === 'home' ? (
-          <span className="mini">
+          <span className="mini" aria-hidden="true">
             <Banner match={decision.match} layout={decision.rule?.layout ?? null} copy={copy} lang={lang} interactive={false} />
           </span>
         ) : (
