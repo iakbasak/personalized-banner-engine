@@ -12,8 +12,8 @@ const tokensCss = read('src/ds/tokens.css')
 const stylesheet = read('src/ds/mavera.css')
 const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '')
 
-/** Custom properties set at runtime from data, not tokens: the banner gradient. */
-const RUNTIME = ['bn-deep', 'bn-glow']
+/** Custom properties set inline at runtime, not tokens: the banner gradient and the style guide's swatch colour. */
+const RUNTIME = ['bn-deep', 'bn-glow', 'sg-colour']
 
 const checkTokens = (file: string) => {
   try {

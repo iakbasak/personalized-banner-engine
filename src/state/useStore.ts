@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 import type { CaseRule, CopyEntry, Lang, PageContext, Shopper } from '../engine/types'
 
-export type View = 'store' | 'admin'
+export type View = 'store' | 'admin' | 'system'
 export type AdminTab = 'overview' | 'cases' | 'copy' | 'preview'
 
 export interface Route {
