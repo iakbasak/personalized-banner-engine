@@ -4,6 +4,8 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-17
+
 The first release. Built between 15 and 17 December 2026.
 
 ### Engine
@@ -37,3 +39,6 @@ The first release. Built between 15 and 17 December 2026.
 
 - `npm run check` in CI before every deploy to GitHub Pages; MIT licence, Dependabot, editor and Node version files.
 - Tests: 100 unit tests (Vitest) and an end-to-end suite (Playwright) with an axe WCAG 2.1 AA scan of every page on desktop and a 390px phone.
+
+[Unreleased]: https://github.com/iakbasak/personalized-banner-engine/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/iakbasak/personalized-banner-engine/releases/tag/v1.0.0
