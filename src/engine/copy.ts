@@ -1,4 +1,5 @@
 import { editorial, templates } from '../data/copy'
+import { LIMITS } from './guardrails'
 import type { CaseMatch, CaseType, CopyEntry, Lang, Product } from './types'
 
 export interface ResolvedCopy {
@@ -29,11 +30,19 @@ export function resolveCopy(match: CaseMatch | null, product: Product | undefine
 /** The safe copy the system writes by itself when no reviewed copy exists. */
 export function templateCopy(caseId: CaseType, product: Product, anchor: Product | undefined, lang: Lang) {
   const t = templates[caseId][lang]
-  const vars = {
-    title: product.title,
-    shade: product.shade.name,
-    claim: (lang === 'tr' ? product.claimsTr : product.claims)[0] ?? '',
-    anchor: anchor?.title ?? '',
+  const write = (short: boolean) => {
+    // Long catalogue names ("Velvet Matte Black Suede Lipstick") can push a line past its limit;
+    // the short form keeps the first two words, which still name the product line.
+    const name = (s: string) => (short ? s.split(' ').slice(0, 2).join(' ') : s)
+    const vars = {
+      title: name(product.title),
+      shade: product.shade.name,
+      claim: (lang === 'tr' ? product.claimsTr : product.claims)[0] ?? '',
+      anchor: name(anchor?.title ?? ''),
+    }
+    return { headline: fill(t.headline, vars), body: fill(t.body, vars), cta: t.cta }
   }
-  return { headline: fill(t.headline, vars), body: fill(t.body, vars), cta: t.cta }
+  const full = write(false)
+  const fits = full.headline.length <= LIMITS.headline && full.body.length <= LIMITS.body
+  return fits ? full : write(true)
 }

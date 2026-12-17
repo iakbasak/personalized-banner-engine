@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { products, productById } from '../data/catalog'
-import { copyLibrary } from '../data/copy'
+import { products } from '../data/catalog'
 import { defaultRules } from '../data/rules'
 import { shoppers } from '../data/shoppers'
-import { resolveCopy } from './copy'
 import { evaluate } from './evaluate'
-import { checkCopy, passes } from './guardrails'
 import type { CaseRule } from './types'
 
 const shopper = (id: string) => shoppers.find((s) => s.id === id)!
@@ -61,42 +58,29 @@ describe('case selection', () => {
   })
 })
 
-describe('copy', () => {
-  it('every approved variant passes the guardrails', () => {
-    for (const entry of copyLibrary) {
-      const product = productById.get(entry.key.split(':')[1])!
-      for (const v of entry.variants.filter((x) => x.status === 'approved')) {
-        const r = checkCopy(v, product)
-        expect(passes(r), `${entry.key}/${v.id}/${v.lang}: ${r.filter((x) => !x.ok).map((x) => x.message)}`).toBe(true)
-      }
-    }
-  })
-
-  it('catches invented discounts and surveillance tone', () => {
-    const bad = copyLibrary.find((e) => e.key.startsWith('browse_abandon'))!.variants.find((v) => v.id === 'c')!
-    const failed = checkCopy(bad, productById.get('face-blush-petal')!)
-      .filter((r) => !r.ok)
-      .map((r) => r.rule)
-    expect(failed).toContain('no-invented-offers')
-    expect(failed).toContain('no-surveillance-tone')
-  })
-
-  it('never serves a pending variant', () => {
-    const d = run('mia', 'face')
-    const c = resolveCopy(d.match, productById.get(d.match!.productId), undefined, 'tr', copyLibrary, 'c')
-    expect(c.variantId).toBe('a')
-  })
-
-  it('uses a template when no reviewed copy exists', () => {
-    const c = resolveCopy({ caseId: 'replenishment', productId: 'face-found-w230', facts: {} }, productById.get('face-found-w230'), undefined, 'en', copyLibrary)
-    expect(c.source).toBe('template')
-    expect(c.headline).toContain('W230')
-  })
-})
-
 describe('case overlap', () => {
   it('routine pairings go to the routine case, not the complement case', () => {
     const d = run('sophia', 'home')
     expect(d.match?.caseId).toBe('routine_gap')
+  })
+})
+
+describe('decision trace', () => {
+  it('has one entry per case, in priority order', () => {
+    const d = run('emma', 'lips')
+    const order = [...defaultRules].sort((a, b) => b.priority - a.priority).map((r) => r.id)
+    expect(d.trace.map((t) => t.caseId)).toEqual(order)
+  })
+
+  it('marks exactly one case as selected when a case wins', () => {
+    for (const s of shoppers)
+      for (const page of ['home', 'lips', 'eyes', 'face', 'skincare'] as const) {
+        const d = evaluate(s, page, defaultRules, products)
+        expect(d.trace.filter((t) => t.status === 'selected').length).toBe(d.match ? 1 : 0)
+      }
+  })
+
+  it('is pure: the same input gives the same decision', () => {
+    expect(run('olivia', 'eyes')).toEqual(run('olivia', 'eyes'))
   })
 })

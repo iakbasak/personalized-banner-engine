@@ -29,7 +29,8 @@ Mavera is the design system behind both faces of this project: the storefront a 
 nvm use              # Node 22 (see .nvmrc); Node 20.19+ also works
 npm ci
 npm run dev          # http://localhost:5173
-npm run check        # lint, formatting, tests, token check, type-check and build: the same gate as CI
+npm run check        # lint, formatting, unit tests, token check, type-check and build
+npm run test:e2e     # storefront and admin flows plus accessibility, in a real browser
 ```
 
 Using a token in a component:
@@ -155,10 +156,11 @@ Data. A product's shade, the banner gradient computed from it (`--bn-deep`, `--b
 
 - **Contrast:** every text pair is at least 4.5:1, and the usage note on each text colour records it. Banner grounds are computed per product and darkened until white text passes 4.8:1.
 - **Never colour alone:** a status always has a word (*Live*, *Needs review*), an arrow (▲ ▼) or a mark (✓ ✕). Status dots in the copy library sit under a legend and carry their word as a label.
-- **Keyboard:** there is a skip link to the content. Every control is a real button, link or input. Sortable heads are buttons with `aria-sort`. Selectable table rows take focus and open with Enter. The trend chart moves day by day with the arrow keys. Comparison bars take focus and show their tooltip.
+- **Keyboard:** there is a skip link to the content. Every control is a real button, link or input. Sortable heads are buttons with `aria-sort`. Selectable table rows take focus and open with Enter. The trend chart is a slider that moves day by day with the arrow keys and reads out both values. Comparison bars take focus and show their tooltip.
 - **Focus:** a visible `focus-ring` (`system`) on every interactive element; inputs add a `system-soft` halo.
 - **Motion:** `prefers-reduced-motion` turns off every transition and animation, and the hero slider jumps instead of scrolling.
-- **Semantics:** disclosures use `aria-expanded`; popovers are dialogs; tooltips use `role="tooltip"`; flags are images labelled with their language; live counts use `aria-live`. Admin thumbnails are rendered without controls, so no button ever sits inside another.
+- **Semantics:** disclosures use `aria-expanded`; popovers are dialogs; tooltips use `role="tooltip"`; flags and shade swatches are images labelled in words; live counts use `aria-live`. Admin thumbnails are rendered without controls and hidden from screen readers, and each preview cell says in words whose page it opens.
+- **Checked automatically:** every page is scanned with axe for WCAG 2.1 A and AA, on a desktop and on a 390px phone, in CI. The same run fails if any page scrolls sideways. The token tests check that every token has a usage note, every alias resolves, the compiled CSS matches the tokens, and every component guideline is listed.
 
 ## Guardrails for generated copy
 
@@ -192,7 +194,7 @@ check-tokens: src/ds/mavera.css uses design-system tokens only.
 
 Allowed literals are `0`, percentages, `fr`, viewport units, unitless ratios and multipliers inside `calc()`, breakpoints inside `@media` and `@container` conditions, and anything inside `url()`. A new value means a new token, with its usage note, first.
 
-`npm run check` adds lint (oxlint), formatting (Prettier) and tests (Vitest) to that gate, and CI runs the same command on every push and pull request before deploying.
+`npm run check` adds lint (oxlint), formatting (Prettier) and unit tests (Vitest, including the design system's own tests) to that gate. CI runs it on every push and pull request, then runs the end-to-end and accessibility suite (Playwright and axe) on desktop and mobile, and deploys only when both pass.
 
 The stylesheet the app loads is the file the design system publishes as its component stylesheet, and every component preview in the design system is built from its classes. A preview and the screen it documents can't differ.
 
