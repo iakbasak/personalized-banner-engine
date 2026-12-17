@@ -1,4 +1,5 @@
 import { useStore, type AdminTab } from './state/useStore'
+import { DesignSystem } from './views/DesignSystem'
 import { Storefront } from './views/Storefront'
 import { Cases } from './views/admin/Cases'
 import { Copy } from './views/admin/Copy'
@@ -41,6 +42,9 @@ export default function App() {
           <button className={s.view === 'admin' ? 'is-active' : ''} onClick={() => s.go({ view: 'admin' })}>
             Admin
           </button>
+          <button className={s.view === 'system' ? 'is-active' : ''} onClick={() => s.go({ view: 'system' })}>
+            Design system
+          </button>
         </nav>
 
         {s.view === 'store' && (
@@ -73,6 +77,8 @@ export default function App() {
       <main id="main">
         {s.view === 'store' ? (
           <Storefront />
+        ) : s.view === 'system' ? (
+          <DesignSystem />
         ) : (
           <div className="admin">
             <nav className="admin__nav" aria-label="Admin">

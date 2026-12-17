@@ -30,7 +30,10 @@ The first release. Built between 15 and 17 December 2026.
 
 - Mavera: 241 tokens with usage notes, 15 type styles and 30 documented components, mirrored from a Claude Design System.
 - Build-time token check that fails on any raw value in the stylesheet.
+- A public design system page (`#/system`): every token, type style and component, read live from `tokens.json` and the guidelines.
+- Design system tests: usage notes, aliases, compiled CSS in sync, no undefined custom properties, every guideline listed.
 
 ### Project
 
 - `npm run check` in CI before every deploy to GitHub Pages; MIT licence, Dependabot, editor and Node version files.
+- Tests: 100 unit tests (Vitest) and an end-to-end suite (Playwright) with an axe WCAG 2.1 AA scan of every page on desktop and a 390px phone.

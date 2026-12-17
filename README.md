@@ -28,6 +28,7 @@ A **rule engine** decides the moment, the **product feed** supplies the packshot
 3. The **decision trace** chip on the right of the top bar says which case won. Click *See why* to open it: every case in priority order, the shopper's history, and the copy with the banner's image and background, both picked automatically.
 4. Under a banner, click **Why am I seeing this?** for the shopper-facing explanation and the opt-out.
 5. Open **Admin**. Change a rule in **Cases**, then check **Preview** to see every shopper on every page update.
+6. Open **Design system** for every token, type style and component, rendered live from the files the app is built from.
 
 ## What a shopper sees
 
@@ -68,7 +69,9 @@ Built for a merchandiser who opens it with three questions: *Is it working? Does
 
 ## Design system
 
-Storefront and admin share one design system, **Mavera**: 241 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 30 documented components. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
+Storefront and admin share one design system, **Mavera**: 241 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 30 documented components. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See it live on the [design system page](https://iakbasak.github.io/personalized-banner-engine/#/system), and read [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
+
+![Design system page: token counts, colour swatches with usage notes, type styles and live component specimens](docs/screenshots/design-system.png)
 
 ## How it works
 
@@ -139,7 +142,7 @@ src/
   data/                 catalogue, shoppers, rules, copy library, simulated metrics
   state/                store (route, rules, copy, consent) and hooks
   components/           banner, decision trace, popovers, chart, shared admin parts
-  views/                storefront and the four admin pages
+  views/                storefront, the four admin pages and the design system page
 tests/                  design system tests: tokens, compiled CSS, token check, guidelines
 e2e/                    Playwright: storefront and admin flows, accessibility, overflow
 scripts/                token compiler, token check, copy generator

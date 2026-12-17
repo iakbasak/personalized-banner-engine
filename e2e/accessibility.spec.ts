@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const routes = ['#/store/emma/home', '#/store/olivia/eyes', '#/store/ava/lips', '#/admin/overview', '#/admin/preview', '#/admin/cases', '#/admin/copy']
+const routes = ['#/store/emma/home', '#/store/olivia/eyes', '#/store/ava/lips', '#/admin/overview', '#/admin/preview', '#/admin/cases', '#/admin/copy', '#/system']
 
 for (const route of routes) {
   test(`${route} has no WCAG A or AA violations`, async ({ page }) => {
