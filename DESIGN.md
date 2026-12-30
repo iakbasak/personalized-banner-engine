@@ -55,6 +55,9 @@ Writing `background: #f6f6ff` or `width: 28px` instead fails `npm run lint:token
 |---|---|---|
 | Tokens: every value, with a usage note | [`design/tokens.json`](design/tokens.json) | Yes, this is the source |
 | Brand book: voice, colour, type, shape, motion, iconography, layouts | [`design/README.md`](design/README.md) | Yes |
+| Entry point for AI agents: which guideline and example to open for a task | [`AGENTS.md`](AGENTS.md) | Yes, when a path changes |
+| Component registry the check reads: where each component lives, its variants | [`design/components.json`](design/components.json) | Yes, with the component |
+| Ready-made blocks: components already combined | [`src/blocks/`](src/blocks) | Yes |
 | Component guidelines, one file per component | [`design/components/`](design/components) | Yes, with the component |
 | Component stylesheet, tokens only | [`src/ds/mavera.css`](src/ds/mavera.css) | Yes |
 | Living style guide (`#/system` in the demo) | [`src/views/DesignSystem.tsx`](src/views/DesignSystem.tsx) | Rarely: it reads everything from the files above |
@@ -198,7 +201,9 @@ check-tokens: src/ds/mavera.css uses design-system tokens only.
 
 Allowed literals are `0`, percentages, `fr`, viewport units, unitless ratios and multipliers inside `calc()`, breakpoints inside `@media` and `@container` conditions, and anything inside `url()`. A new value means a new token, with its usage note, first.
 
-`npm run check` adds lint (oxlint), formatting (Prettier) and unit tests (Vitest, including the design system's own tests) to that gate. CI runs it on every push and pull request, then runs the end-to-end and accessibility suite (Playwright and axe) on desktop and mobile, and deploys only when both pass.
+`npm run lint:system` runs [Tokenrails](https://github.com/iakbasak/tokenrails) over the React code. It fails on a hand-written `<button>` where Button exists, a variant Button doesn't have, and raw values in markup, and names what to use instead.
+
+`npm run check` adds that check, lint (oxlint), formatting (Prettier) and unit tests (Vitest, including the design system's own tests) to that gate. CI runs it on every push and pull request, then runs the end-to-end and accessibility suite (Playwright and axe) on desktop and mobile, and deploys only when both pass.
 
 The stylesheet the app loads is the file the design system publishes as its component stylesheet, and every component preview in the design system is built from its classes. A preview and the screen it documents can't differ.
 
@@ -298,7 +303,8 @@ The admin is built for a merchandiser who opens it with one of three questions: 
 2. Add its styles to `src/ds/mavera.css`, tokens only, under a comment with its name.
 3. Build it in React with the same class names, so the design system preview and the app share markup.
 4. Add it to the component lists above and in the brand book.
-5. Run `npm run check`, and check it at 390px.
+5. Register it in `design/components.json`: its file or class, its variants and its guideline.
+6. Run `npm run check`, and check it at 390px.
 
 **Keeping the design system in step**
 

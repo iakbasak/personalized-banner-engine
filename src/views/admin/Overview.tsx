@@ -1,3 +1,4 @@
+import { AttentionCallout } from '../../blocks/AttentionCallout'
 import { SortTh } from '../../components/SortTh'
 import { useMemo, useState } from 'react'
 import { TrendChart } from '../../components/TrendChart'
@@ -104,18 +105,22 @@ export function Overview() {
   const off = rules.filter((x) => !x.enabled)
   const thin = rules.filter((x) => x.enabled && perCase[x.id as CaseType].impressions < MIN_IMPRESSIONS)
   const attention = [
-    pendingCopy > 0 && { text: `${pendingCopy} copy draft${pendingCopy > 1 ? 's' : ''} waiting for review. Nothing goes live until someone approves it.`, action: 'Review copy', to: 'copy' as const },
+    pendingCopy > 0 && {
+      text: `${pendingCopy} copy draft${pendingCopy > 1 ? 's' : ''} waiting for review. Nothing goes live until someone approves it.`,
+      action: 'Review copy',
+      onAction: () => go({ view: 'admin', tab: 'copy' }),
+    },
     off.length > 0 && {
       text: `${off.map((x) => x.name).join(', ')} ${off.length > 1 ? 'are' : 'is'} switched off, so those shoppers see the editorial banner.`,
       action: 'Open cases',
-      to: 'cases' as const,
+      onAction: () => go({ view: 'admin', tab: 'cases' }),
     },
     thin.length > 0 && {
       text: `Not enough data yet for ${thin.map((x) => x.name).join(', ')} in this range (under ${fmt(MIN_IMPRESSIONS)} impressions). Read its uplift over a longer range.`,
       action: 'Last 28 days',
-      to: 'range' as const,
+      onAction: () => setRange('last28'),
     },
-  ].filter(Boolean) as { text: string; action: string; to: 'copy' | 'cases' | 'range' }[]
+  ].filter((x) => x !== false)
 
   const rows = rules
     .map((rule) => {
@@ -153,26 +158,7 @@ export function Overview() {
         </span>
       </div>
 
-      {attention.length > 0 && (
-        <section className="attention" aria-label="Needs attention">
-          <h2 className="attention__title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-              <path d="M12 3 2 20h20L12 3ZM12 10v4M12 17.5v.01" />
-            </svg>
-            Needs attention
-          </h2>
-          <ul>
-            {attention.map((a) => (
-              <li key={a.action}>
-                <span>{a.text}</span>
-                <button className="btn btn--quiet btn--small" onClick={() => (a.to === 'range' ? setRange('last28') : go({ view: 'admin', tab: a.to }))}>
-                  {a.action}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <AttentionCallout items={attention} />
 
       <section className="kpis" aria-label="Summary">
         <Kpi label="Click-through" ic="click">

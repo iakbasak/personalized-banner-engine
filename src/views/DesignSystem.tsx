@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import designMd from '../../DESIGN.md?raw'
 import tokens from '../../design/tokens.json'
+import { AttentionCallout } from '../blocks/AttentionCallout'
+import { Button } from '../components/Button'
 import { Banner } from '../components/Banner'
 import { ChoiceChips } from '../components/ChoiceChips'
 import { Flag } from '../components/Flag'
@@ -283,11 +285,9 @@ function Specimens() {
       </Specimen>
       <Specimen name="Button">
         <div className="sg-row">
-          <button className="btn">Approve and go live</button>
-          <button className="btn btn--quiet">Reject</button>
-          <button className="btn" disabled>
-            Disabled
-          </button>
+          <Button>Approve and go live</Button>
+          <Button variant="quiet">Reject</Button>
+          <Button disabled>Disabled</Button>
         </div>
       </Specimen>
       <Specimen name="StatusPill">
@@ -375,20 +375,9 @@ function Specimens() {
         </div>
       </Specimen>
       <Specimen name="AttentionCallout">
-        <section className="attention sg-attention" aria-label="Needs attention (example)">
-          <h3 className="attention__title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-              <path d="M12 3 2 20h20L12 3ZM12 10v4M12 17.5v.01" />
-            </svg>
-            Needs attention
-          </h3>
-          <ul>
-            <li>
-              <span>1 copy draft waiting for review.</span>
-              <button className="btn btn--quiet btn--small">Review copy</button>
-            </li>
-          </ul>
-        </section>
+        <div className="sg-attention">
+          <AttentionCallout label="Needs attention (example)" heading="h3" items={[{ text: '1 copy draft waiting for review.', action: 'Review copy' }]} />
+        </div>
       </Specimen>
       <Specimen name="ProductCard" wide>
         <div className="sg-cards">

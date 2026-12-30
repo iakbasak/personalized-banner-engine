@@ -1,3 +1,4 @@
+import { Button } from './components/Button'
 import { useStore, type AdminTab } from './state/useStore'
 import { DesignSystem } from './views/DesignSystem'
 import { Storefront } from './views/Storefront'
@@ -67,9 +68,9 @@ export default function App() {
 
         <div className="demobar__tools">
           {s.isDirty && (
-            <button className="btn btn--quiet btn--small" onClick={s.resetAll}>
+            <Button variant="quiet" size="small" onClick={s.resetAll}>
               Reset demo
-            </button>
+            </Button>
           )}
         </div>
       </header>

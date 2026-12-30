@@ -1,3 +1,4 @@
+import { Button } from '../components/Button'
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { DecisionTrace } from '../components/DecisionTrace'
 import { WhyPopover } from '../components/WhyPopover'
@@ -389,9 +390,9 @@ function RoutineBundle({ shopper, lang }: { shopper: Shopper; lang: Lang }) {
             </li>
           ))}
         </ol>
-        <button className="btn btn--primary btn--lg" disabled={!missing.length}>
+        <Button variant="storefront" size="large" disabled={!missing.length}>
           {missing.length === items.length ? t.addAll[lang] : t.addMissing[lang]}, {tl(total)}
-        </button>
+        </Button>
       </div>
     </section>
   )
@@ -414,7 +415,9 @@ function QuizPanel({ lang }: { lang: Lang }) {
           <p className="eyebrow">{t.quizEyebrow[lang]}</p>
           <h2>{t.quizTitle[lang]}</h2>
           <p>{t.quizBody[lang]}</p>
-          <button className="btn btn--primary btn--lg">{t.quizCta[lang]}</button>
+          <Button variant="storefront" size="large">
+            {t.quizCta[lang]}
+          </Button>
         </div>
         {tile('lip-gloss-03', 'quiz__tile--b')}
         {tile('face-concealer-n120', 'quiz__tile--c')}

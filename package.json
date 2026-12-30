@@ -18,8 +18,9 @@
     "copy:generate": "tsx scripts/generate-copy.ts",
     "tokens": "node scripts/build-tokens.mjs",
     "lint:tokens": "node scripts/check-tokens.mjs",
+    "lint:system": "tokenrails check",
     "prebuild": "npm run tokens && npm run lint:tokens",
-    "check": "npm run lint && npm run format:check && npm test && npm run build"
+    "check": "npm run lint && npm run lint:system && npm run format:check && npm test && npm run build"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
@@ -37,6 +38,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.97.0",
     "prettier": "^3.10.3",
+    "tokenrails": "0.14.1",
     "tsx": "^4.23.16",
     "typescript": "~7.0.2",
     "vite": "^8.4.3",

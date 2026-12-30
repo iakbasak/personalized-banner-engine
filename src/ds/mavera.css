@@ -3629,6 +3629,8 @@ img {
 .sg-kpi,
 .sg-attention {
   width: 100%;
+}
+.sg-attention .attention {
   margin: 0;
 }
 .sg-search {

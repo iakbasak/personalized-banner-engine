@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -95,5 +95,37 @@ describe('documentation', () => {
 
   it('DESIGN.md states the real number of tokens', () => {
     expect(designMd).toContain(`**${all.length}** tokens in ${families.length} families`)
+  })
+})
+
+describe('AI entry point', () => {
+  const registry = JSON.parse(read('design/components.json')) as Record<string, { usage: string; files?: string[]; class?: string; props?: Record<string, string[]> }>
+  const sources = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.tsx'))
+
+  it.each(Object.entries(registry))('%s points to a guideline and to code that exist', (_, c) => {
+    const guide = c.usage.match(/Guide: (design\/components\/\w+\.md)$/)?.[1]
+    expect(guide && existsSync(guide), c.usage).toBe(true)
+    for (const f of c.files ?? []) expect(existsSync(f), f).toBe(true)
+    if (c.class)
+      expect(
+        sources.some((f) => new RegExp(`["\`' ]${c.class}["\`' ]`).test(read(`src/${f}`))),
+        c.class,
+      ).toBe(true)
+  })
+
+  it('every path AGENTS.md names exists', () => {
+    const paths = [...read('AGENTS.md').matchAll(/`((?:src|design)\/[^`<]*|[A-Z]+\.md)`/g)].map((m) => m[1])
+    expect(paths.length).toBeGreaterThan(5)
+    expect(paths.filter((p) => !existsSync(p))).toEqual([])
+  })
+
+  it('the Button guideline documents every variant and size in the registry', () => {
+    const guide = read('design/components/Button.md')
+    for (const v of Object.values(registry.Button.props!).flat()) expect(guide).toContain(`\`${v}\``)
+  })
+
+  it('only Button.tsx uses the btn class, so a link or span cannot pose as a Button', () => {
+    const posing = sources.filter((f) => !f.endsWith('Button.tsx') && /["'` ]btn(--\w+)?["'` ]/.test(read(`src/${f}`)))
+    expect(posing).toEqual([])
   })
 })

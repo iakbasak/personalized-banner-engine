@@ -1,0 +1,167 @@
+{
+  "Button": {
+    "usage": "Every action a person takes: approve, add to bag, review copy. Not for menus, tabs, filters or a banner's call to action. Guide: design/components/Button.md",
+    "import": "src/components/Button",
+    "files": [
+      "src/components/Button.tsx"
+    ],
+    "replaces": [
+      "button"
+    ],
+    "props": {
+      "variant": [
+        "system",
+        "quiet",
+        "storefront"
+      ],
+      "size": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "locked": [
+      "background",
+      "color",
+      "padding",
+      "border-radius",
+      "min-height"
+    ],
+    "example": "<Button variant=\"quiet\" onClick={reject}>Reject</Button>"
+  },
+  "AttentionCallout": {
+    "usage": "Ready-made block: up to three things that need a person, each with one quiet Button. Not for success messages. Guide: design/components/AttentionCallout.md",
+    "import": "src/blocks/AttentionCallout",
+    "files": [
+      "src/blocks/AttentionCallout.tsx"
+    ],
+    "example": "<AttentionCallout items={[{ text: '1 copy draft waiting for review.', action: 'Review copy', onAction: open }]} />"
+  },
+  "Banner": {
+    "usage": "The engine's banner on the home hero and in admin thumbnails. Guide: design/components/PersonalisedBanner.md",
+    "files": [
+      "src/components/Banner.tsx"
+    ]
+  },
+  "HeroSlider": {
+    "usage": "The home hero that holds banner slides and their dots. Guide: design/components/PersonalisedBanner.md",
+    "files": [
+      "src/components/HeroSlider.tsx"
+    ]
+  },
+  "WhyPopover": {
+    "usage": "Why am I seeing this? under every personalised banner. Its links are its own parts. Guide: design/components/WhyPopover.md",
+    "files": [
+      "src/components/WhyPopover.tsx"
+    ]
+  },
+  "DecisionTrace": {
+    "usage": "The dark panel that explains which case won. Guide: design/components/DecisionTrace.md",
+    "files": [
+      "src/components/DecisionTrace.tsx"
+    ]
+  },
+  "ChoiceChips": {
+    "usage": "Pick any number of many. For exactly one, use a SegmentedControl. Guide: design/components/ChoiceChips.md",
+    "files": [
+      "src/components/ChoiceChips.tsx"
+    ]
+  },
+  "Flag": {
+    "usage": "Marks a language, nothing else. Guide: design/components/LanguageFlag.md",
+    "files": [
+      "src/components/Flag.tsx"
+    ]
+  },
+  "SortTh": {
+    "usage": "A sortable table head with aria-sort. Guide: design/components/DataTable.md",
+    "files": [
+      "src/components/SortTh.tsx"
+    ]
+  },
+  "TrendChart": {
+    "usage": "Click-through per day against the holdout. Guide: design/components/TrendChart.md",
+    "files": [
+      "src/components/TrendChart.tsx"
+    ]
+  },
+  "SegmentedControl": {
+    "usage": "Pick exactly one of a few on a light ground. Guide: design/components/SegmentedControl.md",
+    "class": "fseg",
+    "parts": [
+      "button"
+    ]
+  },
+  "SegmentedControlDark": {
+    "usage": "The same control on the dark app bar. Guide: design/components/SegmentedControl.md",
+    "class": "seg",
+    "parts": [
+      "button"
+    ]
+  },
+  "ShopperPicker": {
+    "usage": "The shopper names in the app bar. Guide: design/components/AppBar.md",
+    "class": "shoppers",
+    "parts": [
+      "button"
+    ]
+  },
+  "SideNav": {
+    "usage": "Admin and design system navigation. Guide: design/components/SideNav.md",
+    "class": "admin__nav",
+    "parts": [
+      "button"
+    ]
+  },
+  "SiteHeader": {
+    "usage": "Store navigation and its icon buttons. Guide: design/components/SiteHeader.md",
+    "class": "store__header",
+    "parts": [
+      "button"
+    ]
+  },
+  "MegaMenuPanel": {
+    "usage": "The Shop dropdown's links and product strip. Guide: design/components/MegaMenu.md",
+    "class": "mega",
+    "parts": [
+      "button"
+    ]
+  },
+  "FilterBar": {
+    "usage": "Filter pill, active filters and sort on category pages. Guide: design/components/FilterBar.md",
+    "class": "toolbar",
+    "parts": [
+      "button"
+    ]
+  },
+  "SectionTabs": {
+    "usage": "Large tab titles with a Shop all link on the home page. Guide: design/components/SectionTabs.md",
+    "class": "section-head",
+    "parts": [
+      "button"
+    ]
+  },
+  "ProductCard": {
+    "usage": "A product in a grid, with its own Add to bag pill. Guide: design/components/ProductCard.md",
+    "class": "card"
+  },
+  "CaseList": {
+    "usage": "The selectable master list in Cases and Copy. Guide: design/components/CaseList.md",
+    "class": "case-list",
+    "parts": [
+      "button"
+    ]
+  },
+  "VariantCard": {
+    "usage": "A copy variant. Its summary row toggles it; its actions are Buttons. Guide: design/components/VariantCard.md",
+    "class": "variant"
+  },
+  "DataTable": {
+    "usage": "Admin tables, with a link in the first cell. Guide: design/components/DataTable.md",
+    "class": "table"
+  },
+  "PreviewTable": {
+    "usage": "Every shopper on every page; each cell opens that page. Guide: design/components/PreviewTable.md",
+    "class": "ptable"
+  }
+}

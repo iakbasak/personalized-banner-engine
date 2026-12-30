@@ -4,6 +4,14 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Design system
+
+- `AGENTS.md`: one entry point that sends an AI agent to the right guideline and a working example.
+- `Button` is now a component with fixed variants and sizes. It replaces 17 hand-written copies; nothing changes on screen.
+- `src/blocks/`: a layer for ready-made combinations, starting with `AttentionCallout`.
+- Button and AttentionCallout guidelines say when to use them and what to use instead.
+- `npm run lint:system` (Tokenrails) fails on hand-written copies of components, unknown variants and raw values. It runs in `npm run check` and CI.
+
 ## [1.0.0] - 2026-12-17
 
 The first release. Built between 15 and 17 December 2026.

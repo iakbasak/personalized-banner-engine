@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Button } from '../../components/Button'
 import { Banner } from '../../components/Banner'
 import { Flag } from '../../components/Flag'
 import { LANGS, langName } from '../../data/languages'
@@ -202,9 +203,9 @@ export function Copy() {
           <div className="empty-copy">
             <strong>No custom copy yet</strong>
             <p className="muted">This banner uses the template above, which only ever states the product, the shade and a catalogue claim. Write your own when it's worth a better line.</p>
-            <button className="btn btn--quiet" onClick={writeCustom}>
+            <Button variant="quiet" onClick={writeCustom}>
               Write custom copy
-            </button>
+            </Button>
           </div>
         ) : (
           LANGS.map((lang) => {
@@ -322,40 +323,40 @@ function VariantCard({
           <div className="variant__actions">
             {v.status === 'pending' && (
               <>
-                <button className="btn" disabled={!ok} onClick={() => onChange({ status: 'approved' })}>
+                <Button disabled={!ok} onClick={() => onChange({ status: 'approved' })}>
                   Approve and go live
-                </button>
-                <button className="btn btn--quiet" onClick={() => onChange({ status: 'rejected' })}>
+                </Button>
+                <Button variant="quiet" onClick={() => onChange({ status: 'rejected' })}>
                   Reject
-                </button>
+                </Button>
                 {!ok && <span className="muted">Fix the failed checks to approve.</span>}
               </>
             )}
             {v.status === 'approved' && (
               <>
-                <button className="btn btn--quiet" onClick={onDraftFrom}>
+                <Button variant="quiet" onClick={onDraftFrom}>
                   Edit as a new draft
-                </button>
-                <button className="btn btn--quiet" onClick={() => onChange({ status: 'paused' })}>
+                </Button>
+                <Button variant="quiet" onClick={() => onChange({ status: 'paused' })}>
                   Take offline
-                </button>
+                </Button>
                 <span className="muted">Live copy is read-only. Changes go through review.</span>
               </>
             )}
             {v.status === 'paused' && (
               <>
-                <button className="btn" disabled={!ok} onClick={() => onChange({ status: 'approved' })}>
+                <Button disabled={!ok} onClick={() => onChange({ status: 'approved' })}>
                   Go live again
-                </button>
-                <button className="btn btn--quiet" onClick={onDraftFrom}>
+                </Button>
+                <Button variant="quiet" onClick={onDraftFrom}>
                   Edit as a new draft
-                </button>
+                </Button>
               </>
             )}
             {v.status === 'rejected' && (
-              <button className="btn btn--quiet" onClick={() => onChange({ status: 'pending' })}>
+              <Button variant="quiet" onClick={() => onChange({ status: 'pending' })}>
                 Move back to review
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -416,9 +417,9 @@ function ClaudeDraft({ caseId, productId, onDraft, nextId }: { caseId: CaseType;
           <option value="en">English</option>
           <option value="tr">Turkish</option>
         </select>
-        <button className="btn" disabled={!apiKey || state.busy} onClick={draft}>
+        <Button disabled={!apiKey || state.busy} onClick={draft}>
           {state.busy ? 'Drafting…' : 'Draft variant'}
-        </button>
+        </Button>
       </div>
       {state.error && (
         <p className="error" role="alert">

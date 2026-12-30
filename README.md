@@ -127,6 +127,7 @@ npm run dev          # http://localhost:5173
 | `npm run build` | Compiles the tokens, checks them, type-checks and builds to `dist/` |
 | `npm run preview` | Serves the production build |
 | `npm run lint:tokens` | Fails on any raw colour, size, weight, duration or angle in the stylesheet |
+| `npm run lint:system` | Fails on hand-written copies of components, unknown variants and raw values in the React code (Tokenrails) |
 | `npm run format` | Formats the code with Prettier |
 | `ANTHROPIC_API_KEY=sk-ant-... npm run copy:generate` | Optional: drafts banner copy with Claude into `drafts/copy-drafts.json` |
 
@@ -141,7 +142,8 @@ src/
   engine/               rule engine, copy resolution, guardrails, prompt, colour (pure, tested)
   data/                 catalogue, shoppers, rules, copy library, simulated metrics
   state/                store (route, rules, copy, consent) and hooks
-  components/           banner, decision trace, popovers, chart, shared admin parts
+  blocks/               ready-made combinations of components
+  components/           button, banner, decision trace, popovers, chart, shared admin parts
   views/                storefront, the four admin pages and the design system page
 tests/                  design system tests: tokens, compiled CSS, token check, guidelines
 e2e/                    Playwright: storefront and admin flows, accessibility, overflow
