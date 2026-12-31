@@ -22,24 +22,24 @@
     "check": "npm run lint && npm run format:check && npm test && npm run build"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource/young-serif": "^5.3.1",
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource/young-serif": "^6.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^1.21.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "oxlint": "^1.97.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "oxlint": "^1.99.0",
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.3",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }
 }
