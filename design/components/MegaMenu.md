@@ -24,6 +24,15 @@ The panel under *Shop*: three big links, two category columns and a strip of tre
 
 SiteHeader already renders it. Use it directly only in a new header.
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+MegaMenu
+  lang: Lang
+  onPick: (c: PageContext, k?: string | null) => void
+  onClose: () => void
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - Opens on pointer hover (mouse only) and on click; closes when the pointer leaves the header or on Escape.

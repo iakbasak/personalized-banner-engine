@@ -22,6 +22,13 @@ An editorial band on `surface-blush` with product tiles floating around a centre
 <QuizPanel lang="en" />
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+QuizPanel
+  lang: Lang
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - `radius-lg`, `panel-min` tall, `space-16` × `space-10` padding; headline `text-8xl`/`leading-8xl` (`text-6xl` on mobile).

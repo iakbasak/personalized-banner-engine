@@ -28,6 +28,16 @@ const [filter, setFilter] = useState(noFilter)
 
 `noFilter` and `filterProducts` come from `src/data/productFilter.ts`. The product types in the panel come from `products`.
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+FilterBar
+  products: Product[] // Every product on the page, before filtering. The product types come from it.
+  value: ProductFilter
+  onChange: (next: ProductFilter) => void
+  lang: Lang
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - `filter-btn`: control-lg pill with a `line-strong` ring, ink ring when open.
@@ -35,3 +45,4 @@ const [filter, setFilter] = useState(noFilter)
 - Count and sort sit right; the sort select is borderless with a chevron.
 - The open panel (`filter-panel`, `surface-muted`, `radius-md`) holds type pills and the try-on checkbox. It spans the full row.
 - Category pages have no header block above this row: no breadcrumb, title or tiles.
+- **Keyboard:** Tab reaches every control; Enter or Space opens the panel and toggles a type. The sort is a native select.

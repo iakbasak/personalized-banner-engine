@@ -24,6 +24,15 @@ A short list of things that need a person, shown only when there is at least one
 <AttentionCallout items={[{ text: '1 copy draft waiting for review.', action: 'Review copy', onAction: openCopy }]} />
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+AttentionCallout
+  items: AttentionItem[]
+  label?: string
+  heading?: 'h2' | 'h3'
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - `warning-soft` fill, `warning-line` ring, `radius-md`, `space-3-5` × `space-4` padding. Title in `warning` with a 16px warning icon, weight-semibold.

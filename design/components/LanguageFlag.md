@@ -22,6 +22,13 @@ The flag of a copy variant's language, so a list of variants can be scanned by l
 <Flag lang="tr" /> Turkish
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+Flag
+  lang: Lang
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - `flag-width` × `flag-height` (20 × 14, 3:2), `radius-2xs`, with a `line` hairline ring so white parts hold their edge on white.

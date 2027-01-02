@@ -25,6 +25,22 @@ The *Why am I seeing this?* link under every personalised banner, and the small 
 
 `above`, `start` and `on-colour` are for a vertical banner; under the hero the defaults fit.
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+WhyPopover
+  decision: Decision
+  shopper: Shopper
+  lang: Lang
+  onConsent: (v: boolean) => void
+  placement?: 'above' | 'below'
+  align?: 'start' | 'end'
+  tone?: 'light' | 'on-colour'
+
+WhyPicture
+  lang: Lang
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - **Trigger:** a muted, underlined `text-xs` link (`text-2xs` in on-inverse at `opacity-soft` on a vertical banner card). It opens on click and closes on Escape, a click outside, or *Got it*.

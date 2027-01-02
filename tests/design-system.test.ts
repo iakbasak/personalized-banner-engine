@@ -135,10 +135,10 @@ describe('made for AI', () => {
     expect(run('scripts/check-contrast.mjs')).toMatchObject({ ok: true })
   })
 
-  it('INDEX.md is generated from the guidelines and not edited by hand', () => {
-    const out = join(mkdtempSync(join(tmpdir(), 'index-')), 'INDEX.md')
+  it('INDEX.md and the props in the guidelines are generated, not edited by hand', () => {
+    const out = mkdtempSync(join(tmpdir(), 'index-'))
     execFileSync('node', ['scripts/build-index.mjs', out])
-    expect(read('design/INDEX.md')).toBe(read(out))
+    for (const f of ['INDEX.md', ...readdirSync('design/components').map((g) => `components/${g}`)]) expect(read(`design/${f}`), `${f}: run npm run index`).toBe(read(join(out, f)))
   })
 
   it('the registry points to files and classes that exist', () => {

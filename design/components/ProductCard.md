@@ -25,6 +25,26 @@ The product tile in every grid: packshot on `surface-muted`, then category, name
 
 Always through `ProductGrid`, which sets the columns; `ProductCard` alone is for a place that already has them. Leave `onAdd` out only for a picture of a card.
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+ProductCard
+  product: Product
+  lang: Lang
+  onAdd?: (productId: string) => void // Called when the shopper presses Add to bag. Leave it out for a picture of a card, as in admin thumbnails.
+
+ProductGrid
+  list: Product[]
+  lang: Lang
+  promo?: ReactNode // The vertical PersonalisedBanner, in the first cell.
+  onAdd?: (productId: string) => void
+  empty?: string // What to say when a filter leaves nothing.
+
+Price
+  p: Product
+  className?: string
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - **Container:** `card`, `radius-lg`, `surface-muted`; four columns at desktop, three under 1100px, two under 700px, `space-4` gap (`space-2` on mobile).

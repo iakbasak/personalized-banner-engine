@@ -29,6 +29,36 @@ HeroSlider on Home, PromoCard first in a category grid (`promo` on ProductGrid).
 
 On Home the links open the product's category. A PromoCard whose words promise the bag (*Add to bag*, *Reorder*) adds its product through `onAdd`.
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+Banner
+  match: CaseMatch | null
+  layout: BannerLayout | null
+  copy: ResolvedCopy
+  lang: Lang
+  editorial?: Editorial // Which editorial slide to draw when there is no match.
+  store?: string // The shopper's store address, such as #/store/emma: the links open the product's category. Without it the banner is a picture of itself.
+
+HeroSlider
+  slides: Slide[]
+  lang: Lang
+  store: string // See Banner.
+
+Slide
+  key: string
+  match: CaseMatch | null
+  layout: BannerLayout | null
+  copy: ResolvedCopy
+  editorial?: Editorial
+
+PromoCard
+  slide: Slide
+  lang: Lang
+  why?: ReactNode // The WhyPopover. Without it the card is a picture of itself, for the admin: nothing in it can be pressed.
+  onAdd?: () => void // Called when the button's words promise the bag: Add to bag, Reorder.
+```
+<!-- /Props -->
+
 ## Hero slide (Home)
 
 - **Slider:** a native horizontal scroller with one snap point per slide, moved by swipe, dots or arrow keys; no autoplay. Slide 1 is the winning case, a runner-up case that also fits the page is slide 2, editorial slides fill the rest up to three. Dots are `space-2` round, the active one stretches to `control-md` over `duration-slow`.

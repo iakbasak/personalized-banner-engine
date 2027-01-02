@@ -23,6 +23,16 @@ Filters a long list as you type. Used above the copy library, where 58 sets woul
 <SearchField label="Search copy sets" placeholder="Search products or cases" value={query} onChange={setQuery} />
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+SearchField
+  label: string // What it searches, for screen readers: "Search copy sets".
+  placeholder: string // Names what can be typed: "Search products or cases".
+  value: string
+  onChange: (query: string) => void
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - A FormField input (`control-md`, `radius-sm`, `line-strong` border, `system` focus ring) with a search icon (`icon-sm`, ink-muted) inside on the left; text starts after it.

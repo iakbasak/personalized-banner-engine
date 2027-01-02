@@ -22,6 +22,15 @@ A three-step routine sold together, with the steps the shopper already owns mark
 <BundleSection shopper={shopper} lang="en" onAdd={(productIds) => addToBag(...productIds)} />
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+BundleSection
+  shopper: Shopper
+  lang: Lang
+  onAdd: (productIds: string[]) => void
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - Two columns: a routine image on a product-derived gradient (`--bn-deep`/`--bn-glow` from the shade, as on banners) with numbered `bundle__spot` markers, and the numbered list.

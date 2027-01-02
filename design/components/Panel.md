@@ -24,6 +24,18 @@ The container for one chart or table on an admin page.
 <Panel title="By case" hint="Select a column to sort">…</Panel>
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+Panel
+  title: string
+  hint?: ReactNode // One short line on the right that says how to use what is inside, or a live count.
+  tools?: ReactNode // A SegmentedControl that filters only this panel.
+  id?: string // Anchor to scroll to.
+  kind?: 'content' | 'preview' // `preview` is the sticky PreviewPane column beside a table.
+  children: ReactNode
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - `surface`, `radius-md`, `shadow-raised` (a `line` ring with a 2px soft drop) on `surface-canvas`; `space-5` padding; `space-4` between panels.

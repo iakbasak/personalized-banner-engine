@@ -24,6 +24,21 @@ Store header: the Young Serif wordmark on the left, centred category navigation 
 
 It brings the MegaMenu with it.
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+SiteHeader
+  page: PageContext
+  homeHref: string // Where the wordmark goes.
+  lang: Lang
+  bagCount: number // How many products are in the bag.
+  onOpen: (page: PageContext, kind?: string | null) => void // Opens a category, and optionally one product type in it.
+
+Icon
+  d: string
+  size?: number
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - No announcement bar above it; the page opens straight on the header.

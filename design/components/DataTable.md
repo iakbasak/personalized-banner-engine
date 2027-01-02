@@ -37,6 +37,71 @@ Rows of things compared on the same columns, sortable where a column is a measur
 
 `sortRows` comes from `src/components/sortRows.ts`. `onSelect` with `selected` makes whole rows selectable; `footer` adds a last row outside the sorting; `isOff` mutes a row; `compact` halves its height. `NoValue` fills a cell that has none.
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+DataTable
+  label?: string // For screen readers, when the Panel's title does not say it.
+  columns: Column<Row>[] // The first column names the row.
+  rows: Row[] // Already sorted and filtered.
+  rowKey: (row: Row) => string
+  sort?: SortState<K>
+  onSort?: (next: SortState<K>) => void
+  selected?: string // Makes the whole row selectable. Pair it with a PreviewPane. A row that is selectable holds no other controls.
+  onSelect?: (key: string) => void
+  isOff?: (row: Row) => boolean // A row that is switched off, in muted text.
+  footer?: ReactNode[] // A last row outside the sorting, such as a fallback or a total. One cell per column.
+  empty?: ReactNode // What to say when there are no rows: why, and what to change.
+  compact?: boolean // Half the row height, for a table under a chart.
+
+Column
+  key: string // Also the key it sorts by.
+  label: string // The column head. On a phone it becomes the label in front of each value.
+  cell: (row: Row) => ReactNode
+  numeric?: boolean // Right-aligned with tabular figures: numbers, money, dates.
+  sortable?: boolean
+  title?: string // Explains the head, in a tooltip.
+  width?: string // A share of the width, such as 36%. When one column has it, the table keeps its widths and long text clips.
+
+SortTh
+  k: K
+  sort: SortState<K>
+  onSort: (next: SortState<K>) => void
+  className?: string
+  title?: string
+  children: ReactNode
+
+SortState
+  key: K
+  desc: boolean
+
+TwoLines
+  children: ReactNode
+  sub?: ReactNode
+  clip?: boolean // One line each, with the full text in a tooltip.
+
+NoValue
+
+RowLink
+  children: ReactNode
+  onClick: () => void
+
+ComparisonBars
+  rate: number // Percent.
+  clicks: number
+  views: number
+  name: string // What is compared, for screen readers and the tooltip.
+  reference: Rate // What it is compared with: the holdout, or a control.
+  labels?: [subject: string, reference: string]
+  max: number // The largest rate in the table, so that every row shares one scale.
+  minViews: number // Under this many views the difference is called too early.
+
+EmptyState
+  title?: string // Only when nothing has been made yet. Leave it out when a filter simply has no match.
+  children: ReactNode // Why there is nothing, and what to change or what happens until then.
+  action?: ReactNode // One quiet Button.
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - `text-ui`/`leading-ui`; cells `space-3` × `space-2-5` with a `line` rule under each row, none under the last. Head `text-sm` ink-muted, weight-medium.

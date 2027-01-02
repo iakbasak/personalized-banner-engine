@@ -119,7 +119,7 @@ export function DataTable<Row, K extends string = string>({ label, columns, rows
 }
 
 /** A value with a second, muted line under it. `clip` keeps each to one line, with the full text in a tooltip. */
-export function TwoLines({ children, sub, clip }: { children: ReactNode; sub?: ReactNode; clip?: boolean }) {
+export function TwoLines({ children, sub, clip }: { children: ReactNode; sub?: ReactNode; /** One line each, with the full text in a tooltip. */ clip?: boolean }) {
   const tip = (x: ReactNode) => (clip && typeof x === 'string' ? x : undefined)
   return (
     <>

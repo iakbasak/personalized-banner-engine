@@ -37,6 +37,56 @@ Labelled controls for editing rules and copy, laid out so a whole rule fits in t
 
 All of them come from `src/components/FormField`.
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+Fields
+  children: ReactNode
+
+TextField
+  label: string
+  value: string
+  onChange: (value: string) => void
+  limit?: number // Shows how much of the allowed length is used. It informs; it does not stop typing.
+  readOnly?: boolean // People may read the value but not change it here. Say next to it how it can be changed.
+  multiline?: boolean
+
+NumberField
+  label: string
+  value: number
+  onChange: (value: number) => void
+  unit: string // Sits inside the field, so that number and unit read as one value: days, %.
+  min?: number
+  max?: number
+
+RangeField
+  label: string
+  value: number
+  onChange: (value: number) => void
+  min?: number
+  max?: number
+
+SelectField
+  label: string
+  options: { id: T; label: string }[]
+  value: T
+  onChange: (id: T) => void
+
+FieldGroup
+  label: string
+  children: ReactNode
+
+Switch
+  label: string // What it switches, for screen readers: "Personalisation for Emma". The visible word is always On or Off.
+  checked: boolean
+  onChange: (checked: boolean) => void
+
+Checkbox
+  label: string
+  checked: boolean
+  onChange: (checked: boolean) => void
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - **Layout:** `fields` is a wrapping row (`space-5` × `space-6` gaps, bottom-aligned). Each `field` takes only the width its control needs; `field--full` takes a whole row.
@@ -47,3 +97,4 @@ All of them come from `src/components/FormField`.
 - **Choosing pages or other sets:** ChoiceChips, one row of checkable chips. Never a SegmentedControl, which reads as tabs and allows only one.
 - **Switch** (`switch`): a pill track, `line-strong` off and `system` on, the knob sliding over `duration-base`; the word beside it says the state ("On"). It works at once, with no Save. It may stand in a table cell or an editor head; `label` names the thing it turns on, for screen readers.
 - A counter on the label's right (`31/42`) shows a length limit.
+- **Keyboard:** the native keys of each control: arrows for a range, a number and a select, Space for a Switch or a Checkbox.

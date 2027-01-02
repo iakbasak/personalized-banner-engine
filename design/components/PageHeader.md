@@ -34,6 +34,22 @@ Filters that scope the whole page come right under it:
 </FilterRow>
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+PageHeader
+  title: string
+  children: ReactNode // One sentence: what the page answers, not what it contains.
+
+FilterRow
+  children: ReactNode // SegmentedControl, ChoiceChips, SearchField or Checkbox. Wrap one that needs a visible name in a Filter.
+  count?: ReactNode // On the right: a live count ("9 of 58 products") or the dates a range covers.
+
+Filter
+  label: string
+  children: ReactNode
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - Title: `text-3xl`/`leading-3xl`, weight-semibold, tracking-tight (type style `type-ui-title`). One per page.
