@@ -17,6 +17,26 @@ Two lines on one axis: the personalised banner's daily click-through and the hol
 | Comparing cases with each other | DataTable with its ComparisonBars |
 | More than two series | ask first: the chart is built for two |
 
+## In code
+
+```tsx
+<Panel title="Click-through per day">
+  <TrendChart data={days} />
+</Panel>
+```
+
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+TrendChart
+  data: TrendPoint[]
+
+TrendPoint
+  date: Date
+  ctr: number
+  holdoutCtr: number
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - Personalised in `chart-primary` (system), `stroke-bold`; holdout in `chart-reference`, dashed. Both are named at their right ends, so there is no legend.

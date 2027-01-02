@@ -25,6 +25,20 @@ A one- or two-word state, always as a word, never colour alone.
 <StatusPill status="live">Live</StatusPill>
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+StatusPill
+  status: Status
+  children: ReactNode // The word is required: colour alone never carries a status.
+  label?: string // Says what a bare count means: "3 waiting for review".
+  title?: string // The reason behind the status, as a tooltip.
+
+StatusDot
+  status: 'live' | 'auto'
+  label?: string // Leave it out inside the legend, where the word stands next to it.
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - `radius-pill`, `text-xs`, weight-medium, `space-2` side padding, `leading-ui` tall.
@@ -32,3 +46,4 @@ A one- or two-word state, always as a word, never colour alone.
 - **Status dot** (`status-dot`, `dot-sm`): the compact form in dense lists, `positive` for Live and `info` for Auto. Only beside a legend that names it, and labelled for screen readers.
 - Status colours mean status only; never use them to tell series or categories apart.
 - **In code** the `status` is the meaning, never the colour: `live`, `review`, `auto`, `paused`, `rejected`, `warning` (*Too early*, a waiting count), `engine` (*Shown*), `off` (*Off*, *Not now*).
+- **An experiment:** *Running* is `live`, *Ended* is `off`, the *Winner* is `engine`, *Too early* is `warning`. Name a winner only when both sides have enough views.

@@ -25,6 +25,17 @@ A row of mutually exclusive options in one track, for switching a view or a rang
 <SegmentedControl label="Date range" options={ranges} value={range} onChange={setRange} />
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+SegmentedControl
+  label: string // What is being chosen, for screen readers: "Date range".
+  options: readonly { id: T; label: string; count?: number }[]
+  value: T
+  onChange: (id: T) => void
+  ground?: 'light' | 'dark' // `dark` only on the app bar.
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - **On dark** (`seg`): `inverse-ghost` track, `radius-pill`; the selected option is a surface pill in ink, weight-semibold; the rest `on-inverse-muted`, on-inverse on hover.
@@ -34,3 +45,4 @@ A row of mutually exclusive options in one track, for switching a view or a rang
 - Under 820px it stays on one line and scrolls sideways instead of wrapping.
 - Use for 2–6 short options where exactly one is on: a view, a range, a page to preview. When several can be on at once, use ChoiceChips instead; a segmented track reads as tabs.
 - Date range: presets only, in this order: Last 7 days, Last 28 days, This month, Last 90 days. The range and its comparison period are written out beside it.
+- **Keyboard:** Tab reaches each option, Enter or Space picks it.

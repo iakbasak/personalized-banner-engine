@@ -16,6 +16,23 @@ The panel under *Shop*: three big links, two category columns and a strip of tre
 | A short list of actions | there is no action menu in Mavera yet: propose one |
 | Moving between admin pages | SideNav |
 
+## In code
+
+```tsx
+<MegaMenu lang="en" onPick={(page, kind) => open(page, kind)} onClose={close} />
+```
+
+SiteHeader already renders it. Use it directly only in a new header.
+
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+MegaMenu
+  lang: Lang
+  onPick: (c: PageContext, k?: string | null) => void
+  onClose: () => void
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - Opens on pointer hover (mouse only) and on click; closes when the pointer leaves the header or on Escape.

@@ -38,3 +38,8 @@ export function StatusPill({ status, children, label, title }: StatusPillProps) 
     </span>
   )
 }
+
+/** The compact form for dense lists. Only beside a legend that names the colours. */
+export function StatusDot({ status, label }: { status: 'live' | 'auto'; /** Leave it out inside the legend, where the word stands next to it. */ label?: string }) {
+  return <i className={`status-dot status-dot--${status}`} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })} />
+}

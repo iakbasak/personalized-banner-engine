@@ -17,6 +17,19 @@ The sticky column beside a table that shows what the selected row looks like to 
 | What is live for a copy set | NowPreview |
 | Comparing all rows at once | PreviewTable |
 
+## In code
+
+```tsx
+<div className="split">
+  <Panel title="Who gets it right now">
+    <DataTable … selected={id} onSelect={setId} />
+  </Panel>
+  <Panel kind="preview" title={`What ${shopper.name} sees`}>
+    <Banner match={match} layout={layout} copy={copy} lang="en" />
+  </Panel>
+</div>
+```
+
 ## How it looks and behaves
 
 - **SplitView** (`split`): table panel in the remaining width, PreviewPane `preview-pane` wide on the right, `space-4` apart. It sits under the editor it belongs to and starts on the same left edge. Under 1100px the pane drops below the table.

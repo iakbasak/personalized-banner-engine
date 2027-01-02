@@ -8,6 +8,8 @@ For a list longer than one screen. Working example: the left column of `src/view
 4. **The list** scrolls inside its own column, so the page stays one screen tall.
 5. **No match:** one line that says so and what to try.
 
+Beside an editor, CaseList does 3 to 5 with `filters`, `count` and `empty`. Over a DataTable, put the SearchField and the filters in a FilterRow under the PageHeader, and pass `empty` to the table.
+
 The chosen item stays open while people search. On a store category page use the FilterBar instead.
 
 **Avoid**

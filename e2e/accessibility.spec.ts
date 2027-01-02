@@ -8,7 +8,7 @@ for (const route of routes) {
     await page.goto(route)
     await page.waitForLoadState('networkidle')
     const { violations } = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
       // Scaled-down storefront thumbnails in the admin are pictures (aria-hidden, some faded on purpose).
       // The storefront they show is checked on its own routes.
       .exclude('.ptable__btn .mini')
@@ -24,3 +24,15 @@ for (const route of routes) {
     expect(overflow).toBeLessThanOrEqual(0)
   })
 }
+
+for (const width of [760, 860, 1100])
+  test(`nothing scrolls sideways at ${width}px`, async ({ page, isMobile }) => {
+    test.skip(isMobile)
+    await page.setViewportSize({ width, height: 900 })
+    for (const route of routes) {
+      await page.goto(route)
+      await page.waitForLoadState('networkidle')
+      // The chart measures its panel after the first paint
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), { message: route }).toBeLessThanOrEqual(0)
+    }
+  })

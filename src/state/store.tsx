@@ -46,6 +46,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [rules, setRules] = useState<CaseRule[]>(() => load('mv.rules', defaultRules))
   const [copy, setCopy] = useState<CopyEntry[]>(() => load('mv.copy', defaultCopy))
   const [consent, setConsentMap] = useState<Record<string, boolean>>(() => load('mv.consent', {}))
+  const [bag, setBag] = useState<string[]>([])
   const [showTrace, setShowTrace] = useState(() => load('mv.trace.open', false))
 
   useEffect(() => {
@@ -80,14 +81,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setCopy,
     shoppers,
     setConsent: (id, v) => setConsentMap((m) => ({ ...m, [id]: v })),
+    bag,
+    addToBag: (ids) => setBag((b) => [...b, ...ids]),
     showTrace,
     setShowTrace,
     resetAll: () => {
       setRules(defaultRules)
       setCopy(defaultCopy)
       setConsentMap({})
+      setBag([])
     },
-    isDirty: JSON.stringify(rules) !== JSON.stringify(defaultRules) || JSON.stringify(copy) !== JSON.stringify(defaultCopy) || Object.keys(consent).length > 0,
+    isDirty: JSON.stringify(rules) !== JSON.stringify(defaultRules) || JSON.stringify(copy) !== JSON.stringify(defaultCopy) || Object.keys(consent).length > 0 || bag.length > 0,
   }
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>

@@ -21,6 +21,9 @@ export interface Store extends Route {
   setCopy: (next: CopyEntry[]) => void
   shoppers: Shopper[]
   setConsent: (shopperId: string, consent: boolean) => void
+  /** Product ids in the bag, in the order they were added. */
+  bag: string[]
+  addToBag: (productIds: string[]) => void
   showTrace: boolean
   setShowTrace: (v: boolean) => void
   resetAll: () => void

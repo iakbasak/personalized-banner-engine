@@ -9,6 +9,11 @@ import designMd from '../../DESIGN.md?raw'
 import tokens from '../../design/tokens.json'
 import { AttentionCallout } from '../blocks/AttentionCallout'
 import { Button } from '../components/Button'
+import { DataTable, TwoLines } from '../components/DataTable'
+import { Fields, NumberField, Switch } from '../components/FormField'
+import { ProductGrid } from '../components/ProductCard'
+import { PromoCard } from '../components/PromoCard'
+import { SideNav } from '../components/SideNav'
 import { Banner } from '../components/Banner'
 import { ChoiceChips } from '../components/ChoiceChips'
 import { Flag } from '../components/Flag'
@@ -16,7 +21,6 @@ import { products } from '../data/catalog'
 import { shoppers } from '../data/shoppers'
 import { useBanner } from '../state/useBanner'
 import { useStore } from '../state/useStore'
-import { ProductGrid, PromoCard } from './Storefront'
 
 /**
  * A living style guide: every swatch, type style and scale is read from design/tokens.json,
@@ -97,14 +101,7 @@ export function DesignSystem() {
   const families = Object.entries(t).filter(([, f]) => (f as Family).tokens)
   return (
     <div className="admin">
-      <nav className="admin__nav" aria-label="Design system">
-        <span className="admin__nav-title">Mavera</span>
-        {sections.map((s) => (
-          <button key={s.id} onClick={() => scrollToSection(s.id)}>
-            {s.label}
-          </button>
-        ))}
-      </nav>
+      <SideNav title="Mavera" label="Design system" items={sections} onSelect={scrollToSection} />
 
       <div className="admin-page admin-page--wide">
         <PageHeader title="Mavera design system">
@@ -246,6 +243,7 @@ function Specimens() {
   )
   const [range, setRange] = useState('28')
   const [pages, setPages] = useState<string[]>(['home', 'lips'])
+  const [days, setDays] = useState(14)
   const [on, setOn] = useState(true)
   const [query, setQuery] = useState('')
   return (
@@ -253,19 +251,10 @@ function Specimens() {
       <Specimen name="PersonalisedBanner" wide>
         <div className="sg-banners">
           <span className="mini">
-            <Banner match={emma.decision.match} layout={emma.decision.rule?.layout ?? null} copy={emma.copy} lang={lang} interactive={false} />
+            <Banner match={emma.decision.match} layout={emma.decision.rule?.layout ?? null} copy={emma.copy} lang={lang} />
           </span>
           <div className="sg-banners__promo">
-            <PromoCard
-              slide={olivia.slides[0]}
-              lang={lang}
-              interactive={false}
-              why={
-                <span className="why-pop why-pop--on-colour">
-                  <span className="why-pop__trigger">Why am I seeing this?</span>
-                </span>
-              }
-            />
+            <PromoCard slide={olivia.slides[0]} lang={lang} />
           </div>
         </div>
       </Specimen>
@@ -311,15 +300,10 @@ function Specimens() {
         />
       </Specimen>
       <Specimen name="FormField">
-        <div className="sg-row">
-          <span className="input-group">
-            <input className="input-group__input" type="number" defaultValue={14} aria-label="Latest after try-on" />
-            <span className="input-group__unit">days</span>
-          </span>
-          <label className="switch">
-            <input type="checkbox" checked={on} onChange={(e) => setOn(e.target.checked)} /> {on ? 'On' : 'Off'}
-          </label>
-        </div>
+        <Fields>
+          <NumberField label="Latest after try-on" unit="days" value={days} onChange={setDays} />
+          <Switch label="Example case" checked={on} onChange={setOn} />
+        </Fields>
       </Specimen>
       <Specimen name="SearchField">
         <div className="sg-search">
@@ -354,8 +338,20 @@ function Specimens() {
       </Specimen>
       <Specimen name="ProductCard" wide>
         <div className="sg-cards">
-          <ProductGrid list={products.filter((p) => p.category === 'lips').slice(0, 3)} lang={lang} interactive={false} />
+          <ProductGrid list={products.filter((p) => p.category === 'lips').slice(0, 3)} lang={lang} />
         </div>
+      </Specimen>
+      <Specimen name="DataTable" wide>
+        <DataTable
+          label="Example"
+          rows={products.slice(0, 3)}
+          rowKey={(p) => p.id}
+          columns={[
+            { key: 'product', label: 'Product', cell: (p) => <TwoLines sub={p.shade.name}>{p.title}</TwoLines> },
+            { key: 'state', label: 'Copy', cell: () => <StatusPill status="auto">Auto</StatusPill> },
+            { key: 'price', label: 'Price', numeric: true, cell: (p) => `$${p.price}` },
+          ]}
+        />
       </Specimen>
     </div>
   )

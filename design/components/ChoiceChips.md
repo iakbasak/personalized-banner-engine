@@ -24,6 +24,17 @@ A row of checkable chips for choosing any number of options: the pages a case sh
 <ChoiceChips label="Show on" options={pages} value={chosen} onChange={setChosen} />
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+ChoiceChips
+  options: { id: T; label: string }[]
+  value: T[]
+  onChange: (next: T[]) => void
+  label: string
+  allLabel?: string // Optional first chip that clears the selection ("All").
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - Each chip is a real checkbox inside a label, so it is announced and toggled as one; Space toggles it, the focus ring sits on the chip.

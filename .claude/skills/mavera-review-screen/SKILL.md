@@ -1,6 +1,6 @@
 ---
 name: mavera-review-screen
-description: Reviews a screen, screenshot, design or pull request against the Mavera design system and WCAG 2.1 AA, and returns a short list of problems, each with the exact component, variant or token that fixes it. Use when asked to review, check, audit or critique a Mavera screen, or whether something follows the system. It reports and changes nothing. To build a screen use mavera-design-screen.
+description: Reviews a screen, screenshot, design or pull request against the Mavera design system and WCAG 2.2 AA, and returns a short list of problems, each with the exact component, variant or token that fixes it. Use when asked to review, check, audit or critique a Mavera screen, or whether something follows the system. It reports and changes nothing. To build a screen use mavera-design-screen.
 ---
 
 # Review a screen against Mavera
@@ -30,7 +30,7 @@ Find the few problems that matter, prove each one, and name the exact fix. Chang
 
 Never report a house rule as a WCAG failure.
 
-| Topic | WCAG 2.1 AA | Mavera's own rule |
+| Topic | WCAG 2.2 AA | Mavera's own rule |
 |---|---|---|
 | Text contrast | 4.5:1, or 3:1 from 24px (or 18.66px bold) | the same, and each colour only on the grounds in `design/contrast.json` |
 | Marks and focus outline | 3:1 | 2px `focus-ring` with a 2px gap |

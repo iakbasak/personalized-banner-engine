@@ -17,9 +17,53 @@ The banner the engine chooses for one shopper on one page: a hero slide on Home,
 | An editorial band the engine doesn't choose | QuizPanel |
 | A message about the site, such as delivery | there is no announcement bar in Mavera, on purpose |
 
+## In code
+
+```tsx
+<HeroSlider slides={slides} lang="en" store="#/store/emma" onAdd={addToBag} />
+<PromoCard slide={slide} lang="en" why={<WhyPopover … />} />
+<Banner match={match} layout="hero" copy={copy} lang="en" />
+```
+
+HeroSlider on Home, PromoCard first in a category grid (`promo` on ProductGrid). In the admin, a Banner without `store` and a PromoCard without `why` are pictures: nothing in them can be pressed.
+
+On Home the links open the product's category. A button whose words promise the bag (*Add to bag*, *Reorder*) adds the product through `onAdd`, on both banners.
+
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+Banner
+  match: CaseMatch | null
+  layout: BannerLayout | null
+  copy: ResolvedCopy
+  lang: Lang
+  editorial?: Editorial // Which editorial slide to draw when there is no match.
+  store?: string // The shopper's store address, such as #/store/emma: the links open the product's category. Without it the banner is a picture of itself.
+  onAdd?: (productId: string) => void // Called when the button's words promise the bag: Add to bag, Reorder.
+
+HeroSlider
+  slides: Slide[]
+  lang: Lang
+  store: string // See Banner.
+  onAdd?: (productId: string) => void // See Banner.
+
+Slide
+  key: string
+  match: CaseMatch | null
+  layout: BannerLayout | null
+  copy: ResolvedCopy
+  editorial?: Editorial
+
+PromoCard
+  slide: Slide
+  lang: Lang
+  why?: ReactNode // The WhyPopover. Without it the card is a picture of itself, for the admin: nothing in it can be pressed.
+  onAdd?: () => void // Called when the button's words promise the bag: Add to bag, Reorder.
+```
+<!-- /Props -->
+
 ## Hero slide (Home)
 
-- **Slider:** a native horizontal scroller with one snap point per slide, moved by swipe, dots or arrow keys; no autoplay. Slide 1 is the winning case, a runner-up case that also fits the page is slide 2, editorial slides fill the rest up to three. Dots are `space-2` round, the active one stretches to `control-md` over `duration-slow`.
+- **Slider:** a native horizontal scroller with one snap point per slide, moved by swipe, dots or arrow keys; no autoplay. Slide 1 is the winning case, a runner-up case that also fits the page is slide 2, editorial slides fill the rest up to three. Dots are `space-2` round in a `space-6` target (WCAG 2.2 asks for 24px), the active one stretches to `control-md` over `duration-slow`.
 - **Fixed zones, so nothing collides at any width.** Ratio `hero-ratio`. Copy in the left 42%, vertically centred, inset `slide-inset`. The packshot stays inside the right half above the chip. The product chip is pinned bottom-right (`slide-chip-inset`), the dots bottom-left. Below 640px of slider width the slide stacks: copy, packshot, full-width chip (`slide-m-*` tokens).
 - **Every measure is a `fluid` token in container units** (`slide-headline` 4.8cqi, `slide-tag-text`, `slide-cta-*`, `slide-chip-*`), so a slide and its admin thumbnail keep exactly the same proportions.
 - **Headline:** `slide-headline`, `leading-tight`, weight-medium, `tracking-hero`; at most 42 characters, written by Claude and approved in review. No body line on the banner: the headline and the chip carry it.

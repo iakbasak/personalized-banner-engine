@@ -23,6 +23,17 @@ One number that answers one question, with its context and its change against th
 <StatCard label="Click-through" icon="click" value="4.9%" note="Holdout 2.0%" change={{ now: 4.9, before: 4.7, points: true }} />
 ```
 
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+StatCard
+  label: string
+  value: string
+  note: ReactNode // One line of context: what the number is compared with or counts.
+  icon?: keyof typeof icons // Click-through, uplift, impressions or revenue. Leave out when none fits.
+  change?: { now: number; before: number; points?: boolean } // Change against the previous period. `points` for rates, percent for counts and money.
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - `surface`, `radius-md`, `shadow-raised` on `surface-canvas`; four in a row (two under 1100px), `space-3` apart.

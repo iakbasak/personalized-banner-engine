@@ -1,19 +1,22 @@
+import { useMemo, useState } from 'react'
+import { AttentionCallout } from '../../blocks/AttentionCallout'
+import { ComparisonBars } from '../../components/ComparisonBars'
+import { DataTable, NoValue, RowLink, TwoLines, type SortState } from '../../components/DataTable'
+import { FilterRow } from '../../components/FilterRow'
 import { PageHeader } from '../../components/PageHeader'
 import { Panel } from '../../components/Panel'
 import { SegmentedControl } from '../../components/SegmentedControl'
+import { sortRows } from '../../components/sortRows'
 import { StatCard } from '../../components/StatCard'
 import { StatusPill } from '../../components/StatusPill'
-import { AttentionCallout } from '../../blocks/AttentionCallout'
-import { SortTh } from '../../components/SortTh'
-import { useMemo, useState } from 'react'
 import { TrendChart } from '../../components/TrendChart'
 import { products } from '../../data/catalog'
 import { allCases, pct, previousRange, rangeDates, ranges, series, sum, type RangeId, type Totals } from '../../data/daily'
 import { editorialBaseline } from '../../data/metrics'
 import { evaluate } from '../../engine/evaluate'
 import type { CaseType } from '../../engine/types'
-import { useStore } from '../../state/useStore'
 import { PAGES } from '../../state/pages'
+import { useStore } from '../../state/useStore'
 
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US')
 const money = (n: number) => (n >= 10000 ? `$${(n / 1000).toFixed(1)}k` : `$${fmt(n)}`)
@@ -26,7 +29,7 @@ type SortKey = 'priority' | 'impressions' | 'ctr' | 'uplift' | 'revenue'
 export function Overview() {
   const { rules, shoppers, copy, go } = useStore()
   const [range, setRange] = useState<RangeId>('last28')
-  const [sort, setSort] = useState<{ key: SortKey; desc: boolean }>({ key: 'priority', desc: true })
+  const [sort, setSort] = useState<SortState<SortKey>>({ key: 'priority', desc: true })
 
   const r = rangeDates(range)
   const prev = previousRange(r)
@@ -82,30 +85,22 @@ export function Overview() {
     },
   ].filter((x) => x !== false)
 
-  const rows = rules
-    .map((rule) => {
-      const t = perCase[rule.id as CaseType]
-      const c = pct(t.clicks, t.impressions)
-      const h = pct(t.holdoutClicks, t.holdoutImpressions)
-      return { rule, t, ctr: c, holdout: h, uplift: h ? ((c - h) / h) * 100 : 0, conv: pct(t.orders, t.impressions), hConv: pct(t.holdoutOrders, t.holdoutImpressions) }
-    })
-    .sort((a, b) => {
-      const v = (x: typeof a) =>
-        sort.key === 'priority' ? x.rule.priority : sort.key === 'impressions' ? x.t.impressions : sort.key === 'ctr' ? x.ctr : sort.key === 'uplift' ? x.uplift : x.t.revenue
-      return (v(a) - v(b)) * (sort.desc ? -1 : 1)
-    })
+  const measured = rules.map((rule) => {
+    const t = perCase[rule.id as CaseType]
+    const c = pct(t.clicks, t.impressions)
+    const h = pct(t.holdoutClicks, t.holdoutImpressions)
+    return { rule, t, ctr: c, holdout: h, uplift: h ? ((c - h) / h) * 100 : 0, conv: pct(t.orders, t.impressions), hConv: pct(t.holdoutOrders, t.holdoutImpressions) }
+  })
+  const rows = sortRows(measured, sort, (x, key) => (key === 'priority' ? x.rule.priority : key === 'impressions' ? x.t.impressions : key === 'revenue' ? x.t.revenue : x[key]))
   const maxCtr = Math.max(...rows.map((x) => Math.max(x.ctr, x.holdout)))
 
   return (
     <div className="admin-page">
       <PageHeader title="Overview">How personalised banners perform against a 10% holdout that sees the editorial banner. Results are simulated.</PageHeader>
 
-      <div className="filter-row">
+      <FilterRow count={`${fmtDate(r.from)} – ${fmtDate(r.to)}, compared with ${fmtDate(prev.from)} – ${fmtDate(prev.to)}`}>
         <SegmentedControl label="Date range" options={ranges} value={range} onChange={setRange} />
-        <span className="filter-row__count">
-          {fmtDate(r.from)} – {fmtDate(r.to)}, compared with {fmtDate(prev.from)} – {fmtDate(prev.to)}
-        </span>
-      </div>
+      </FilterRow>
 
       <AttentionCallout items={attention} />
 
@@ -138,138 +133,102 @@ export function Overview() {
         <TrendChart data={trend} />
         <details className="panel__table">
           <summary>Show daily numbers</summary>
-          <table className="table table--compact">
-            <thead>
-              <tr>
-                <th scope="col">Day</th>
-                <th scope="col" className="num">
-                  Personalised
-                </th>
-                <th scope="col" className="num">
-                  Holdout
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {trend.map((d) => (
-                <tr key={d.date.toISOString()}>
-                  <th scope="row">{fmtDate(d.date)}</th>
-                  <td className="num">{d.ctr.toFixed(1)}%</td>
-                  <td className="num">{d.holdoutCtr.toFixed(1)}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <DataTable
+            compact
+            label="Click-through per day"
+            rows={trend}
+            rowKey={(d) => d.date.toISOString()}
+            columns={[
+              { key: 'day', label: 'Day', cell: (d) => fmtDate(d.date) },
+              { key: 'ctr', label: 'Personalised', numeric: true, cell: (d) => `${d.ctr.toFixed(1)}%` },
+              { key: 'holdout', label: 'Holdout', numeric: true, cell: (d) => `${d.holdoutCtr.toFixed(1)}%` },
+            ]}
+          />
         </details>
       </Panel>
 
       <Panel title="By case" hint="Select a column to sort">
-        <table className="table">
-          <thead>
-            <tr>
-              <SortTh k="priority" sort={sort} onSort={setSort}>
-                Case
-              </SortTh>
-              <SortTh k="impressions" sort={sort} onSort={setSort} className="num">
-                Impressions
-              </SortTh>
-              <SortTh k="ctr" sort={sort} onSort={setSort}>
-                Click-through vs holdout
-              </SortTh>
-              <SortTh k="uplift" sort={sort} onSort={setSort} className="num">
-                Uplift
-              </SortTh>
-              <th scope="col" className="num">
-                Conversion
-              </th>
-              <SortTh k="revenue" sort={sort} onSort={setSort} className="num">
-                Revenue
-              </SortTh>
-              <th scope="col" className="num" title="Demo shoppers × pages where this case wins right now">
-                Live slots
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ rule, t, ctr: c, holdout: h, uplift: u, conv, hConv }) => {
-              const thinData = t.impressions < MIN_IMPRESSIONS
-              return (
-                <tr key={rule.id} className={rule.enabled ? '' : 'is-off'}>
-                  <th scope="row">
-                    <button className="table__link" onClick={() => go({ view: 'admin', tab: 'cases' })}>
-                      {rule.name}
-                    </button>
-                    {!rule.enabled && <StatusPill status="off">Off</StatusPill>}
-                    <span className="table__sub">Priority {rule.priority}</span>
-                  </th>
-                  <td className="num">{fmt(t.impressions)}</td>
-                  <td>
-                    <div className="bars" tabIndex={0} aria-label={`${rule.name}: ${c.toFixed(1)}% click-through against ${h.toFixed(1)}% holdout`}>
-                      <span className="bars__bar" style={{ width: `${(c / maxCtr) * 100}%` }}>
-                        {c.toFixed(1)}%
-                      </span>
-                      <span className="bars__bar bars__bar--holdout" style={{ width: `${(h / maxCtr) * 100}%` }}>
-                        {h.toFixed(1)}%
-                      </span>
-                      <span className="bars__tip" role="tooltip">
-                        <span className="bars__tip-title">{rule.name}</span>
-                        <span className="bars__tip-row">
-                          <i className="bars__key" />
-                          Personalised <strong>{c.toFixed(1)}%</strong>
-                          <small>
-                            {fmt(t.clicks)} clicks from {fmt(t.impressions)} views
-                          </small>
-                        </span>
-                        <span className="bars__tip-row">
-                          <i className="bars__key bars__key--holdout" />
-                          Holdout <strong>{h.toFixed(1)}%</strong>
-                          <small>
-                            {fmt(t.holdoutClicks)} clicks from {fmt(t.holdoutImpressions)} views
-                          </small>
-                        </span>
-                        <span className="bars__tip-foot">
-                          {thinData ? (
-                            'Too early to call: fewer than ' + fmt(MIN_IMPRESSIONS) + ' views.'
-                          ) : (
-                            <>
-                              <strong>{h ? (c / h).toFixed(1) : '–'}×</strong> the holdout’s click-through
-                            </>
-                          )}
-                        </span>
-                      </span>
-                    </div>
-                  </td>
-                  <td className="num">
-                    {thinData ? (
-                      <StatusPill status="warning" title={`Under ${fmt(MIN_IMPRESSIONS)} impressions in this range`}>
-                        Too early
-                      </StatusPill>
-                    ) : (
-                      <strong>+{u.toFixed(0)}%</strong>
-                    )}
-                  </td>
-                  <td className="num">
-                    {conv.toFixed(1)}% <span className="muted">vs {hConv.toFixed(1)}%</span>
-                  </td>
-                  <td className="num">{money(t.revenue)}</td>
-                  <td className="num">{wins(rule.id)}</td>
-                </tr>
-              )
-            })}
-            <tr className="is-fallback">
-              <th scope="row">Editorial fallback</th>
-              <td className="num">–</td>
-              <td className="muted">Shown when nothing matches or personalisation is off</td>
-              <td className="num">–</td>
-              <td className="num">{editorialBaseline.conversion}%</td>
-              <td className="num">–</td>
-              <td className="num">{fallback}</td>
-            </tr>
-          </tbody>
-        </table>
+        <DataTable
+          rows={rows}
+          rowKey={(r) => r.rule.id}
+          sort={sort}
+          onSort={setSort}
+          isOff={(r) => !r.rule.enabled}
+          columns={[
+            {
+              key: 'priority',
+              label: 'Case',
+              sortable: true,
+              cell: ({ rule }) => (
+                <TwoLines sub={`Priority ${rule.priority}`}>
+                  <RowLink onClick={() => go({ view: 'admin', tab: 'cases' })}>{rule.name}</RowLink>
+                  {!rule.enabled && <StatusPill status="off">Off</StatusPill>}
+                </TwoLines>
+              ),
+            },
+            { key: 'impressions', label: 'Impressions', sortable: true, numeric: true, cell: (r) => fmt(r.t.impressions) },
+            {
+              key: 'ctr',
+              label: 'Click-through vs holdout',
+              sortable: true,
+              cell: ({ rule, t, ctr: c, holdout }) => (
+                <ComparisonBars
+                  name={rule.name}
+                  rate={c}
+                  clicks={t.clicks}
+                  views={t.impressions}
+                  reference={{ rate: holdout, clicks: t.holdoutClicks, views: t.holdoutImpressions }}
+                  max={maxCtr}
+                  minViews={MIN_IMPRESSIONS}
+                />
+              ),
+            },
+            {
+              key: 'uplift',
+              label: 'Uplift',
+              sortable: true,
+              numeric: true,
+              cell: ({ t, uplift: u }) =>
+                t.impressions < MIN_IMPRESSIONS ? (
+                  <StatusPill status="warning" title={`Under ${fmt(MIN_IMPRESSIONS)} impressions in this range`}>
+                    Too early
+                  </StatusPill>
+                ) : (
+                  <strong>+{u.toFixed(0)}%</strong>
+                ),
+            },
+            {
+              key: 'conversion',
+              label: 'Conversion',
+              numeric: true,
+              cell: ({ conv, hConv }) => (
+                <>
+                  {conv.toFixed(1)}% <span className="muted">vs {hConv.toFixed(1)}%</span>
+                </>
+              ),
+            },
+            { key: 'revenue', label: 'Revenue', sortable: true, numeric: true, cell: (r) => money(r.t.revenue) },
+            { key: 'slots', label: 'Live slots', numeric: true, title: 'Demo shoppers × pages where this case wins right now', cell: (r) => wins(r.rule.id) },
+          ]}
+          footer={[
+            'Editorial fallback',
+            <NoValue key="impressions" />,
+            <span key="why" className="muted">
+              Shown when nothing matches or personalisation is off
+            </span>,
+            <NoValue key="uplift" />,
+            `${editorialBaseline.conversion}%`,
+            <NoValue key="revenue" />,
+            fallback,
+          ]}
+        />
         <p className="legend">
-          <span className="legend__swatch" /> Personalised
-          <span className="legend__swatch legend__swatch--holdout" /> Holdout: 10% of eligible shoppers see the editorial banner instead.
+          <span className="legend__item">
+            <i className="legend__swatch" /> Personalised
+          </span>
+          <span className="legend__item">
+            <i className="legend__swatch legend__swatch--holdout" /> Holdout: 10% of eligible shoppers see the editorial banner instead.
+          </span>
         </p>
         <p className="muted legend-note">
           Live slots counts {shoppers.length} demo shoppers across {PAGES.length} pages, using the rules as they are set now. Switched-off cases are left out of the totals above.

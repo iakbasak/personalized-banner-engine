@@ -49,6 +49,30 @@ describe('tokens', () => {
   })
 })
 
+describe('tokens in the shared DTCG format', () => {
+  const shared = read('design/mavera.tokens.json')
+  const file = JSON.parse(shared)
+
+  it('mavera.tokens.json is compiled from tokens.json and not edited by hand', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'dtcg-'))
+    execFileSync('node', ['scripts/build-tokens.mjs', join(dir, 'tokens.css'), join(dir, 'out.tokens.json')])
+    expect(shared).toBe(read(join(dir, 'out.tokens.json')))
+  })
+
+  it('every token is in it, or named as one the format cannot say', () => {
+    for (const [family, body] of families) for (const t of body.tokens) expect(!!file[family.replace('zIndex', 'z-index')]?.[t.name] || file.$description.includes(t.name), t.name).toBe(true)
+  })
+
+  it('every token has a type, a complete value, and aliases that resolve', () => {
+    for (const [group, list] of Object.entries(file).filter(([k]) => !k.startsWith('$')) as [string, Record<string, { $type: string; $value: unknown }>][])
+      for (const [name, token] of Object.entries(list)) {
+        expect(token.$type, name).toBeTruthy()
+        expect(JSON.stringify(token.$value), `${group}.${name}`).not.toMatch(/null|NaN/)
+        for (const [, g, n] of JSON.stringify(token.$value).matchAll(/"\{([\w-]+)\.([\w-]+)\}"/g)) expect(file[g]?.[n], `${name} → ${g}.${n}`).toBeDefined()
+      }
+  })
+})
+
 describe('stylesheet', () => {
   it('uses only custom properties that exist', () => {
     const defined = new Set([...(tokensCss + stylesheet).matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1].slice(2)))
@@ -124,7 +148,7 @@ describe('made for AI', () => {
       for (const name of ['Button', 'StatusPill', 'Panel']) expect(result.out).toContain(`hand-made ${name}`)
 
       const good = `${dir}/Good.tsx`
-      writeFileSync(good, '<p className="filter-panel pillar">a panel with a pill</p>\n')
+      writeFileSync(good, '<p className="side-panel pillar">a panel with a pill</p>\n')
       expect(run('scripts/check-components.mjs', good).ok).toBe(true)
     } finally {
       rmSync(dir, { recursive: true })
@@ -135,10 +159,11 @@ describe('made for AI', () => {
     expect(run('scripts/check-contrast.mjs')).toMatchObject({ ok: true })
   })
 
-  it('INDEX.md is generated from the guidelines and not edited by hand', () => {
-    const out = join(mkdtempSync(join(tmpdir(), 'index-')), 'INDEX.md')
+  it('INDEX.md and the props in the guidelines are generated, not edited by hand', () => {
+    const out = mkdtempSync(join(tmpdir(), 'index-'))
     execFileSync('node', ['scripts/build-index.mjs', out])
-    expect(read('design/INDEX.md')).toBe(read(out))
+    expect(read('public/llms.txt'), 'llms.txt: run npm run index').toBe(read(join(out, 'llms.txt')))
+    for (const f of ['INDEX.md', ...readdirSync('design/components').map((g) => `components/${g}`)]) expect(read(`design/${f}`), `${f}: run npm run index`).toBe(read(join(out, f)))
   })
 
   it('the registry points to files and classes that exist', () => {
@@ -149,6 +174,29 @@ describe('made for AI', () => {
     for (const [name, c] of Object.entries(registry)) {
       for (const f of c.files ?? []) expect(existsSync(f), `${name}: ${f}`).toBe(true)
       if (c.class) expect(code, `${name}: ${c.class}`).toMatch(new RegExp(`["\`' ]${c.class}["\`' ]`))
+    }
+  })
+
+  it('every component is a React file, and every example uses components and props that exist', () => {
+    const text = (f: string) => read(f).replace(/\/\*[\s\S]*?\*\//g, '')
+    for (const name of readdirSync('design/components')) {
+      const guide = read(`design/components/${name}`)
+      const own = Object.values(registry).filter((c) => (c as { usage: string }).usage.endsWith(`/${name}`))
+      if (name !== 'PreviewPane.md') expect(own.length && own.every((c) => c.files?.length), `${name} has no React file`).toBeTruthy()
+      const examples = [...guide.matchAll(/```tsx\n([\s\S]*?)```/g)].map((m) => m[1])
+      expect(examples.length, `${name} has no example under "In code"`).toBeGreaterThan(0)
+      checkExample(name, examples.join('\n'))
+    }
+    for (const [name, c] of Object.entries(registry)) checkExample(name, (c as { example?: string }).example ?? '')
+
+    /** Each <Component prop=…>: the component is registered, and its file declares the prop. */
+    function checkExample(where: string, tsx: string) {
+      for (const [, name, rest] of tsx.matchAll(/<([A-Z]\w+)((?:[^<>{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*)/g)) {
+        expect(registry[name]?.files, `${where}: <${name}> is not in components.json`).toBeDefined()
+        if (read(registry[name].files![0]).includes('ComponentProps')) continue // Takes every prop of the HTML element
+        const props = rest.replace(/\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|"[^"]*"/g, '=').matchAll(/([a-zA-Z]+)==/g)
+        for (const [, prop] of props) expect(text(registry[name].files![0]), `${where}: <${name}> has no prop ${prop}`).toMatch(new RegExp(`\\b${prop}\\b`))
+      }
     }
   })
 

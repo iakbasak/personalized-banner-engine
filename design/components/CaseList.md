@@ -17,11 +17,69 @@ The master list beside an editor: cases in Cases, copy sets in Copy. Ordered, wi
 | Seeing what a row looks like, not editing it | DataTable with a PreviewPane |
 | Moving between pages | SideNav |
 
+## In code
+
+```tsx
+<ListAndEditor
+  list={
+    <CaseList
+      title="Cases"
+      intro="Checked from top to bottom. The first case that fits the page wins."
+      label="Cases by priority"
+      selected={id}
+      onSelect={setId}
+      items={rules.map((r) => ({ id: r.id, name: r.name, lead: r.priority, status: !r.enabled && <StatusPill status="off">Off</StatusPill> }))}
+    />
+  }
+>
+  <Editor title={rule.name} intro={rule.description} status={<Switch label={rule.name} checked={rule.enabled} onChange={setEnabled} />}>
+    <Fields>…</Fields>
+  </Editor>
+</ListAndEditor>
+```
+
+A long list takes `filters` (a SearchField, a SegmentedControl), `count` ("9 of 58 copy sets") and `empty`, and then scrolls inside its column. `wide` on ListAndEditor makes room for two-line items.
+
+<!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
+```ts
+CaseList
+  title: string // The page's h1.
+  intro: string // One sentence under it: what the order means, or what these things are.
+  label: string // For screen readers: "Cases by priority".
+  items: CaseListItem[]
+  selected: string
+  onSelect: (id: string) => void
+  filters?: ReactNode // SearchField and filters, for a long list. It then scrolls inside its own column.
+  count?: string // A live count, under the filters: "9 of 58 copy sets".
+  empty?: string // What to say when nothing matches.
+
+CaseListItem
+  id: string
+  name: string
+  sub?: string // A second line, in muted text.
+  lead?: ReactNode // A small number in front, such as a priority.
+  status?: ReactNode // A StatusPill or StatusDot, only for what differs from the rest.
+
+Editor
+  title: string
+  intro?: ReactNode // One sentence on what this thing is or does.
+  status?: ReactNode // On the right of the title: the Switch or the StatusPill. Both fit side by side when a thing is switched on and off and also has a state.
+  actions?: ReactNode // Buttons for the whole item, in a row at the bottom: one main action, quiet ones after it.
+  children: ReactNode
+
+ListAndEditor
+  list: ReactNode
+  wide?: boolean // For a list with two-line items.
+  children: ReactNode
+```
+<!-- /Props -->
+
 ## How it looks and behaves
 
 - Items are `control-lg` tall, `radius-sm`, `text-ui`; an optional second line in `text-xs` ink-muted, and a StatusPill on the right.
 - Hover: `surface-muted`. Current: lifts onto `surface` with `shadow-raised` and weight-medium, with `aria-current`.
-- Stacks above the editor under 820px.
+- Stacks above the editor under 1000px.
+- **Keyboard:** Tab reaches each item, Enter or Space opens it in the editor.
 
 ## Cases
 

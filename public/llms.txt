@@ -1,0 +1,57 @@
+# Mavera
+
+> A design system written for people and for AI agents: 30 React components with typed props, tokens with usage notes, recipes for whole tasks, and checks that say what to use instead. It runs a personalised banner engine for a fictional cosmetics store.
+
+To build with Mavera, clone https://github.com/iakbasak/personalized-banner-engine, run `npm ci`, and start at AGENTS.md. Work from the top layer down and stop at the first that fits: recipe, block, component, token. Run `npm run lint:system` after every UI edit. If nothing fits, say what is missing; don't invent it.
+
+## Start here
+
+- [AGENTS.md](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/AGENTS.md): which skill, recipe or guideline answers which question
+- [Choose a component](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/INDEX.md): every component by need, by its other names, and by what it gets confused with
+- [Recipes](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/recipes/README.md): whole tasks already solved, such as a report, a list with an editor, a category page
+- [Brand book](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/README.md): voice, layout, type and colour roles
+
+## Tokens
+
+- [tokens.json](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/tokens.json): every token with its usage note, the source
+- [mavera.tokens.json](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/mavera.tokens.json): the same tokens in the Design Tokens Community Group format, for other tools
+- [contrast.json](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/contrast.json): which colours may carry text on which grounds
+
+## Components
+
+- [AppBar](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/AppBar.md): The dark frame around the demo, never part of the store: what you are looking at, as whom, and why.
+- [AttentionCallout](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/AttentionCallout.md): A short list of things that need a person, shown only when there is at least one.
+- [BundleSection](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/BundleSection.md): A three-step routine sold together, with the steps the shopper already owns marked and left out of the total.
+- [Button](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/Button.md): Pill-shaped action button: one main action per view, quiet for everything beside it.
+- [CaseList](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/CaseList.md): The master list beside an editor: cases in Cases, copy sets in Copy. Ordered, with the current item raised.
+- [ChoiceChips](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/ChoiceChips.md): A row of checkable chips for choosing any number of options: the pages a case shows on, the pages a table shows.
+- [DataTable](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/DataTable.md): Rows of things compared on the same columns, sortable where a column is a measure.
+- [DecisionTrace](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/DecisionTrace.md): The engine explaining itself: which case won for this shopper on this page, and why the others didn't. Internal; never shown to shoppers.
+- [FilterBar](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/FilterBar.md): The row above a category grid: filter, the active filter as a chip, product count and sort.
+- [FormField](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/FormField.md): Labelled controls for editing rules and copy, laid out so a whole rule fits in two compact rows.
+- [LanguageFlag](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/LanguageFlag.md): The flag of a copy variant's language, so a list of variants can be scanned by language at a glance.
+- [MegaMenu](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/MegaMenu.md): The panel under *Shop*: three big links, two category columns and a strip of trending products.
+- [NowPreview](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/NowPreview.md): The answer to "what does a shopper see for this banner right now?", at the top of a copy set: the banner itself, not a description of it.
+- [PageHeader](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/PageHeader.md): Top of every admin page: the title, one sentence on what the page is for, then the filters that scope everything below.
+- [Panel](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/Panel.md): The container for one chart or table on an admin page.
+- [PersonalisedBanner](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/PersonalisedBanner.md): The banner the engine chooses for one shopper on one page: a hero slide on Home, a vertical card as the first cell of a category grid. Both are built from one product and the copy approved for it.
+- [PreviewPane](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/PreviewPane.md): The sticky column beside a table that shows what the selected row looks like to a shopper. Together they form a **SplitView**: the list on the left, the picture on the right.
+- [PreviewTable](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/PreviewTable.md): Every shopper on every page at once, so a rule change can be checked in one look.
+- [ProductCard](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/ProductCard.md): The product tile in every grid: packshot on `surface-muted`, then category, name, price and shade.
+- [QuizPanel](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/QuizPanel.md): An editorial band on `surface-blush` with product tiles floating around a centred call to action.
+- [SearchField](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SearchField.md): Filters a long list as you type. Used above the copy library, where 58 sets would otherwise run 4,000px down the page.
+- [SectionTabs](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SectionTabs.md): Large text tabs that switch the product grid under a home section.
+- [SegmentedControl](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SegmentedControl.md): A row of mutually exclusive options in one track, for switching a view or a range.
+- [SideNav](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SideNav.md): The admin's left navigation: four destinations, each with a line icon.
+- [SiteHeader](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SiteHeader.md): Store header: the Young Serif wordmark on the left, centred category navigation and line icons on the right.
+- [StatCard](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/StatCard.md): One number that answers one question, with its context and its change against the previous period.
+- [StatusPill](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/StatusPill.md): A one- or two-word state, always as a word, never colour alone.
+- [TrendChart](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/TrendChart.md): Two lines on one axis: the personalised banner's daily click-through and the holdout's, so the gap is the story.
+- [VariantCard](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/VariantCard.md): One headline, body and button variant of a copy set: a one-line summary that opens into its fields, checks and actions.
+- [WhyPopover](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/WhyPopover.md): The *Why am I seeing this?* link under every personalised banner, and the small popover it opens. It tells the shopper plainly why they see this banner and lets them switch personalisation off.
+
+## Optional
+
+- [DESIGN.md](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/DESIGN.md): how the system is built and enforced
+- [AI benchmark](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/benchmark/README.md): how well an agent builds with Mavera, measured
+- [Live demo](https://iakbasak.github.io/personalized-banner-engine/): the components in use

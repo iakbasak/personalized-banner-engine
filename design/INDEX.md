@@ -7,35 +7,35 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 
 | Component | Also called | Belongs to | Use it when | Code |
 |---|---|---|---|---|
-| [AppBar](components/AppBar.md) | top bar, demo bar | the frame around both faces | You change what the demo frame shows: the view, the shopper or the decision trace chip. | class `shoppers` in `src/App.tsx` |
+| [AppBar](components/AppBar.md) | top bar, demo bar | the frame around both faces | You change what the demo frame shows: the view, the shopper or the decision trace chip. | `src/components/AppBar.tsx` |
 | [AttentionCallout](components/AttentionCallout.md) | alert list, to-do banner, warning box | admin | At least one thing is blocked or misleading until a person acts. Each item has one clear next step. | `src/blocks/AttentionCallout.tsx` |
-| [BundleSection](components/BundleSection.md) | routine, set builder, shop the look | storefront | Products only make sense together, in an order, and the shopper may already own some of them. | class `bundle` in `src/views/Storefront.tsx` |
+| [BundleSection](components/BundleSection.md) | routine, set builder, shop the look | storefront | Products only make sense together, in an order, and the shopper may already own some of them. | `src/components/BundleSection.tsx` |
 | [Button](components/Button.md) | CTA, action, primary button, submit | storefront and admin | A person does something: approve, add to bag, review copy, reset. An AttentionCallout, a VariantCard or a form needs an action. Those blocks use this same Button. | `src/components/Button.tsx` |
-| [CaseList](components/CaseList.md) | master list, side list, inbox | admin | A person works through many things one at a time and edits the chosen one beside the list. | class `case-list` in `src/views/admin/Cases.tsx` |
+| [CaseList](components/CaseList.md) | master list, side list, inbox | admin | A person works through many things one at a time and edits the chosen one beside the list. | `src/components/CaseList.tsx` |
 | [ChoiceChips](components/ChoiceChips.md) | multi-select chips, filter chips, checkbox group | admin | Any number of a few short options can be on at once: pages, categories. | `src/components/ChoiceChips.tsx` |
-| [DataTable](components/DataTable.md) | table, grid, report | admin | People compare rows on the same columns, or look for the highest and the lowest. | `src/components/SortTh.tsx`, class `table` in `src/views/admin/Cases.tsx` |
+| [DataTable](components/DataTable.md) | table, grid, report | admin | People compare rows on the same columns, or look for the highest and the lowest. | `src/components/SortTh.tsx`, `src/components/DataTable.tsx`, `src/components/ComparisonBars.tsx`, `src/components/EmptyState.tsx` |
 | [DecisionTrace](components/DecisionTrace.md) | debug panel, explanation panel | app bar, internal | A colleague needs to see why the engine chose this banner, case by case. | `src/components/DecisionTrace.tsx` |
-| [FilterBar](components/FilterBar.md) | filter row, sort bar, toolbar | storefront | A shopper narrows or sorts a category grid. | class `toolbar` in `src/views/Storefront.tsx` |
-| [FormField](components/FormField.md) | input, text field, select, switch, number field | admin | A person changes a value: text, a number with a unit, one of many, on or off. | class `field` in `src/views/admin/Cases.tsx` |
+| [FilterBar](components/FilterBar.md) | filter row, sort bar, toolbar | storefront | A shopper narrows or sorts a category grid. | `src/components/FilterBar.tsx` |
+| [FormField](components/FormField.md) | input, text field, select, switch, number field | admin | A person changes a value: text, a number with a unit, one of many, on or off. | `src/components/FormField.tsx` |
 | [LanguageFlag](components/LanguageFlag.md) | flag, language marker | admin | A language is named and people scan for it. | `src/components/Flag.tsx` |
-| [MegaMenu](components/MegaMenu.md) | dropdown, shop menu, flyout | storefront | The shopper opens Shop in the header. | class `mega` in `src/views/Storefront.tsx` |
-| [NowPreview](components/NowPreview.md) | live preview, current state | admin | Before editing, people need to see what shoppers get right now, in each language. | class `now-preview` in `src/views/admin/Copy.tsx` |
-| [PageHeader](components/PageHeader.md) | title bar, page title, hero of an admin page | admin | Every admin page, once, at the top. | `src/components/PageHeader.tsx` |
+| [MegaMenu](components/MegaMenu.md) | dropdown, shop menu, flyout | storefront | The shopper opens Shop in the header. | `src/components/MegaMenu.tsx` |
+| [NowPreview](components/NowPreview.md) | live preview, current state | admin | Before editing, people need to see what shoppers get right now, in each language. | `src/components/NowPreview.tsx` |
+| [PageHeader](components/PageHeader.md) | title bar, page title, hero of an admin page | admin | Every admin page, once, at the top. | `src/components/PageHeader.tsx`, `src/components/FilterRow.tsx` |
 | [Panel](components/Panel.md) | card, section, box, container | admin | One chart or one table answers one question and needs a title. | `src/components/Panel.tsx` |
-| [PersonalisedBanner](components/PersonalisedBanner.md) | hero, promo card, slide | storefront | The engine has a case for this shopper on this page, or the home slider needs its editorial slide. | `src/components/Banner.tsx`, `src/components/HeroSlider.tsx` |
-| [PreviewPane](components/PreviewPane.md) | side preview, detail pane | admin | Choosing a row should show what that row looks like to a shopper. | class `preview-pane` in `src/components/Panel.tsx` |
-| [PreviewTable](components/PreviewTable.md) | matrix, overview grid | admin | A rule changed and its effect on every shopper and page must be checked in one look. | class `ptable` in `src/views/admin/Preview.tsx` |
-| [ProductCard](components/ProductCard.md) | product tile, item card | storefront | A product appears in a grid and can be bought. | class `card` in `src/views/Storefront.tsx` |
-| [QuizPanel](components/QuizPanel.md) | editorial band, call-to-action section | storefront | One editorial invitation breaks up the home page. One per page. | class `quiz` in `src/views/Storefront.tsx` |
+| [PersonalisedBanner](components/PersonalisedBanner.md) | hero, promo card, slide | storefront | The engine has a case for this shopper on this page, or the home slider needs its editorial slide. | `src/components/Banner.tsx`, `src/components/HeroSlider.tsx`, `src/components/PromoCard.tsx` |
+| [PreviewPane](components/PreviewPane.md) | side preview, detail pane | admin | Choosing a row should show what that row looks like to a shopper. | `src/components/Panel.tsx`, `kind="preview"` |
+| [PreviewTable](components/PreviewTable.md) | matrix, overview grid | admin | A rule changed and its effect on every shopper and page must be checked in one look. | `src/components/PreviewTable.tsx` |
+| [ProductCard](components/ProductCard.md) | product tile, item card | storefront | A product appears in a grid and can be bought. | `src/components/ProductCard.tsx`, `src/components/Price.tsx` |
+| [QuizPanel](components/QuizPanel.md) | editorial band, call-to-action section | storefront | One editorial invitation breaks up the home page. One per page. | `src/components/QuizPanel.tsx` |
 | [SearchField](components/SearchField.md) | search box, filter input | admin | A list is longer than one screen and people know part of the name. | `src/components/SearchField.tsx` |
-| [SectionTabs](components/SectionTabs.md) | tabs, big tabs | storefront | Two or three curated product lists share one place on Home. | class `section-head` in `src/views/Storefront.tsx` |
+| [SectionTabs](components/SectionTabs.md) | tabs, big tabs | storefront | Two or three curated product lists share one place on Home. A store page asks one question with two to four short answers, and the answer changes the grid below. | `src/components/SectionTabs.tsx` |
 | [SegmentedControl](components/SegmentedControl.md) | toggle group, tabs, button group, radio group | admin and app bar | Exactly one of two to six short options is on, and the change shows at once. | `src/components/SegmentedControl.tsx` |
-| [SideNav](components/SideNav.md) | sidebar, left menu | admin | People move between the admin's pages. | class `admin__nav` in `src/App.tsx` |
-| [SiteHeader](components/SiteHeader.md) | navbar, top navigation, store header | storefront | Every store page, once, at the top. | class `store__header` in `src/views/Storefront.tsx` |
+| [SideNav](components/SideNav.md) | sidebar, left menu | admin | People move between the admin's pages. | `src/components/SideNav.tsx` |
+| [SiteHeader](components/SiteHeader.md) | navbar, top navigation, store header | storefront | Every store page, once, at the top. | `src/components/SiteHeader.tsx`, `src/components/Icon.tsx` |
 | [StatCard](components/StatCard.md) | KPI, metric tile, scorecard | admin | One number answers one of the page's main questions and has something to be compared with. | `src/components/StatCard.tsx` |
 | [StatusPill](components/StatusPill.md) | badge, tag, label, chip | admin | A thing has a state people scan for: live, waiting, off. A count says how much waits behind a navigation item. | `src/components/StatusPill.tsx` |
 | [TrendChart](components/TrendChart.md) | line chart, time series | admin | The question is how a rate moves day by day against its reference. | `src/components/TrendChart.tsx` |
-| [VariantCard](components/VariantCard.md) | draft card, copy editor | admin | A piece of copy is written, checked and approved before shoppers see it. | class `variant` in `src/views/admin/Copy.tsx` |
+| [VariantCard](components/VariantCard.md) | draft card, copy editor | admin | A piece of copy is written, checked and approved before shoppers see it. | `src/components/VariantCard.tsx` |
 | [WhyPopover](components/WhyPopover.md) | info popover, tooltip, explanation | storefront | A banner is personalised. It always comes with one. | `src/components/WhyPopover.tsx` |
 
 ## Often confused
@@ -69,9 +69,11 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | DecisionTrace | Explaining a banner to a shopper | WhyPopover |
 | DecisionTrace | Who a case reaches | DataTable in Cases |
 | FilterBar | Filters on an admin page | the FilterRow in PageHeader |
+| FilterBar | One choice a shopper makes first ("Under $20", "For lips") | SectionTabs, not SegmentedControl, which belongs to the admin |
 | FilterBar | Switching between three curated lists on Home | SectionTabs |
 | FormField | Filtering a list while typing | SearchField |
 | FormField | Any number of a few options | ChoiceChips |
+| FormField | On or off in a form, or narrowing a list ("Personalised only") | Checkbox, in this same file |
 | FormField | Two to six options that change the view, not a value | SegmentedControl |
 | FormField | Showing a value nobody can change here | plain text, or the read-only field for live copy |
 | LanguageFlag | A country, a market or a currency | words |

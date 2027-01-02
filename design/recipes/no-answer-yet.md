@@ -2,6 +2,8 @@
 
 Design these together with the page, not after it.
 
+`EmptyState` in `src/components/EmptyState.tsx` covers the first two rows. DataTable, CaseList and ProductGrid bring it with their `empty` prop.
+
 | Situation | Show | Example |
 |---|---|---|
 | Nothing matches a search or filter | one sentence on why, and what to change | *No copy sets match. Try another product or case name.* |
