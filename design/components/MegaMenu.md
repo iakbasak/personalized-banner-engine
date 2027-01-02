@@ -2,6 +2,22 @@
 
 The panel under *Shop*: three big links, two category columns and a strip of trending products.
 
+**Also called:** dropdown, shop menu, flyout
+**Belongs to:** storefront
+
+## Use it when
+
+- The shopper opens Shop in the header.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| A short list of actions | there is no action menu in Mavera yet: propose one |
+| Moving between admin pages | SideNav |
+
+## How it looks and behaves
+
 - Opens on pointer hover (mouse only) and on click; closes when the pointer leaves the header or on Escape.
 - Full width under the header on `surface`, `line` hairline and `shadow-menu` at the bottom; content in the `container` column with `space-14`/`space-16` block padding and `space-10` between columns.
 - Big links: `text-3xl`/`leading-3xl`, weight-medium. Column titles: `text-2xl`. Column links: `text-md`, underlined on hover.

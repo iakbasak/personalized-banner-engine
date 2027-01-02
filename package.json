@@ -18,7 +18,8 @@
     "copy:generate": "tsx scripts/generate-copy.ts",
     "tokens": "node scripts/build-tokens.mjs",
     "lint:tokens": "node scripts/check-tokens.mjs",
-    "lint:system": "tokenrails check",
+    "index": "node scripts/build-index.mjs",
+    "lint:system": "tokenrails check && node scripts/check-components.mjs && node scripts/check-contrast.mjs",
     "prebuild": "npm run tokens && npm run lint:tokens",
     "check": "npm run lint && npm run lint:system && npm run format:check && npm test && npm run build"
   },

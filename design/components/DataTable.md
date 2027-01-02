@@ -2,6 +2,24 @@
 
 Rows of things compared on the same columns, sortable where a column is a measure.
 
+**Also called:** table, grid, report
+**Belongs to:** admin
+
+## Use it when
+
+- People compare rows on the same columns, or look for the highest and the lowest.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| Working through things one at a time | CaseList |
+| Change over time | TrendChart |
+| Three or four headline numbers | StatCard |
+| Every shopper on every page | PreviewTable |
+
+## How it looks and behaves
+
 - `text-ui`/`leading-ui`; cells `space-3` × `space-2-5` with a `line` rule under each row, none under the last. Head `text-sm` ink-muted, weight-medium.
 - **Sorting:** sortable heads are buttons with an ↓/↑ mark and `aria-sort`. Default order is the one people think in (priority for cases, shoppers who get it first in a reach table).
 - **Filter:** a small SegmentedControl in the panel head (`panel__head--tools`), with a count beside it ("1 of 7 shoppers").

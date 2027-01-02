@@ -2,6 +2,31 @@
 
 A row of mutually exclusive options in one track, for switching a view or a range.
 
+**Also called:** toggle group, tabs, button group, radio group
+**Belongs to:** admin and app bar
+
+## Use it when
+
+- Exactly one of two to six short options is on, and the change shows at once.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| Any number of options | ChoiceChips |
+| More than six options, or long labels | the select in FormField |
+| One setting that is on or off | the switch in FormField |
+| Doing something | Button |
+| Product lists on Home | SectionTabs |
+
+## In code
+
+```tsx
+<SegmentedControl label="Date range" options={ranges} value={range} onChange={setRange} />
+```
+
+## How it looks and behaves
+
 - **On dark** (`seg`): `inverse-ghost` track, `radius-pill`; the selected option is a surface pill in ink, weight-semibold; the rest `on-inverse-muted`, on-inverse on hover.
 - **On light** (`fseg`): `surface-muted` track with a `line` ring, `radius-sm`; options are `control-sm` tall, `text-sm`, weight-medium, ink-muted. The selected option lifts onto `surface` with `shadow-raised`.
 - Mark the selected option with `aria-pressed="true"` (light) or `is-active` (dark).

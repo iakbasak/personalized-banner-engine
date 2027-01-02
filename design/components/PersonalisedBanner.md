@@ -2,6 +2,21 @@
 
 The banner the engine chooses for one shopper on one page: a hero slide on Home, a vertical card as the first cell of a category grid. Both are built from one product and the copy approved for it.
 
+**Also called:** hero, promo card, slide
+**Belongs to:** storefront
+
+## Use it when
+
+- The engine has a case for this shopper on this page, or the home slider needs its editorial slide.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| A product in a grid | ProductCard |
+| An editorial band the engine doesn't choose | QuizPanel |
+| A message about the site, such as delivery | there is no announcement bar in Mavera, on purpose |
+
 ## Hero slide (Home)
 
 - **Slider:** a native horizontal scroller with one snap point per slide, moved by swipe, dots or arrow keys; no autoplay. Slide 1 is the winning case, a runner-up case that also fits the page is slide 2, editorial slides fill the rest up to three. Dots are `space-2` round, the active one stretches to `control-md` over `duration-slow`.

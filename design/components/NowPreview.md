@@ -2,6 +2,23 @@
 
 The answer to "what does a shopper see for this banner right now?", at the top of a copy set: the banner itself, not a description of it.
 
+**Also called:** live preview, current state
+**Belongs to:** admin
+
+## Use it when
+
+- Before editing, people need to see what shoppers get right now, in each language.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| What one chosen shopper sees | PreviewPane |
+| All shoppers at once | PreviewTable |
+| A draft's fields and checks | VariantCard |
+
+## How it looks and behaves
+
 - A `surface-muted` panel (`radius-md`, `space-4` padding) holding one column per language, side by side (`space-4` gap; stacked under 820px).
 - Each column: a head (LanguageFlag, the language in `text-sm` weight-medium, a StatusPill **Live** or **Auto**, and where the copy comes from on the right in ink-muted: *Variant A*, *Variant A and B, split*, or *From the template*), then the PersonalisedBanner rendered live at the column's width with the copy shoppers get in that language.
 - **Auto** (`info`) means no reviewed copy exists for that language: the system writes the banner from the case's template, which only ever states the product, the shade and a catalogue claim.

@@ -1,3 +1,9 @@
+import { PageHeader } from '../components/PageHeader'
+import { Panel } from '../components/Panel'
+import { SearchField } from '../components/SearchField'
+import { SegmentedControl } from '../components/SegmentedControl'
+import { StatCard } from '../components/StatCard'
+import { StatusPill } from '../components/StatusPill'
 import { useState } from 'react'
 import designMd from '../../DESIGN.md?raw'
 import tokens from '../../design/tokens.json'
@@ -101,21 +107,22 @@ export function DesignSystem() {
       </nav>
 
       <div className="admin-page admin-page--wide">
-        <header className="admin-page__head">
-          <div>
-            <h1>Mavera design system</h1>
-            <p>The tokens and components behind both the storefront and the admin. Everything on this page is read from the same files the app uses, so it can't drift from the screens.</p>
-          </div>
-        </header>
+        <PageHeader title="Mavera design system">
+          The tokens and components behind both the storefront and the admin. Everything on this page is read from the same files the app uses, so it can't drift from the screens.
+        </PageHeader>
 
         <section className="kpis" aria-label="At a glance">
-          <Stat value={String(all.length)} label="Tokens" sub={`In ${families.length} families, each with a usage note`} />
-          <Stat value={String(t.type.groups.reduce((n, g) => n + g.styles.length, 0))} label="Type styles" sub={`${t.type.groups.length} groups: ${t.type.groups.map((g) => g.name).join(', ')}`} />
-          <Stat value={String(components.length)} label="Components" sub="Each with a guideline" />
-          <Stat value="0" label="Raw values" sub="The build fails on any colour or size that isn't a token" />
+          <StatCard value={String(all.length)} label="Tokens" note={`In ${families.length} families, each with a usage note`} />
+          <StatCard
+            value={String(t.type.groups.reduce((n, g) => n + g.styles.length, 0))}
+            label="Type styles"
+            note={`${t.type.groups.length} groups: ${t.type.groups.map((g) => g.name).join(', ')}`}
+          />
+          <StatCard value={String(components.length)} label="Components" note="Each with a guideline" />
+          <StatCard value="0" label="Raw values" note="The build fails on any colour or size that isn't a token" />
         </section>
 
-        <Section id="colour" title="Colour" hint="Names say what a colour is for, not what it looks like">
+        <Panel id="colour" title="Colour" hint="Names say what a colour is for, not what it looks like">
           {colourGroups.map((g, gi) => {
             const list = (t.color.tokens as Token[]).filter((tk) => colourGroupOf(tk.name) === gi)
             if (!list.length) return null
@@ -135,9 +142,9 @@ export function DesignSystem() {
               </div>
             )
           })}
-        </Section>
+        </Panel>
 
-        <Section id="type" title="Type" hint="DM Sans throughout; Young Serif for the wordmark">
+        <Panel id="type" title="Type" hint="DM Sans throughout; Young Serif for the wordmark">
           {t.type.groups.map((g) => (
             <div className="sg-group" key={g.name}>
               <h3 className="sg-group__title">{g.name}</h3>
@@ -155,9 +162,9 @@ export function DesignSystem() {
               </ul>
             </div>
           ))}
-        </Section>
+        </Panel>
 
-        <Section id="space" title="Space and shape" hint="A 4px base with half steps">
+        <Panel id="space" title="Space and shape" hint="A 4px base with half steps">
           <div className="sg-group">
             <h3 className="sg-group__title">Spacing</h3>
             <ul className="sg-scale">
@@ -187,9 +194,9 @@ export function DesignSystem() {
               ))}
             </ul>
           </div>
-        </Section>
+        </Panel>
 
-        <Section id="motion" title="Motion" hint="Short and quiet; switched off when the system asks for reduced motion">
+        <Panel id="motion" title="Motion" hint="Short and quiet; switched off when the system asks for reduced motion">
           <ul className="sg-motion">
             {[...t.duration.tokens, ...t.easing.tokens].map((tk) => (
               <li key={tk.name}>
@@ -199,9 +206,9 @@ export function DesignSystem() {
               </li>
             ))}
           </ul>
-        </Section>
+        </Panel>
 
-        <Section id="components" title="Components" hint="Live specimens are the app's own components">
+        <Panel id="components" title="Components" hint="Live specimens are the app's own components">
           <Specimens />
           <ul className="sg-components">
             {components.map((c) => (
@@ -220,31 +227,9 @@ export function DesignSystem() {
               </li>
             ))}
           </ul>
-        </Section>
+        </Panel>
       </div>
     </div>
-  )
-}
-
-function Stat({ value, label, sub }: { value: string; label: string; sub: string }) {
-  return (
-    <div className="kpi">
-      <span className="kpi__label">{label}</span>
-      <span className="kpi__value">{value}</span>
-      <span className="kpi__sub">{sub}</span>
-    </div>
-  )
-}
-
-function Section({ id, title, hint, children }: { id: string; title: string; hint: string; children: React.ReactNode }) {
-  return (
-    <section className="panel sg-section" id={id} aria-labelledby={`${id}-title`}>
-      <header className="panel__head">
-        <h2 id={`${id}-title`}>{title}</h2>
-        <span className="muted panel__hint">{hint}</span>
-      </header>
-      {children}
-    </section>
   )
 }
 
@@ -262,6 +247,7 @@ function Specimens() {
   const [range, setRange] = useState('28')
   const [pages, setPages] = useState<string[]>(['home', 'lips'])
   const [on, setOn] = useState(true)
+  const [query, setQuery] = useState('')
   return (
     <div className="sg-specimens">
       <Specimen name="PersonalisedBanner" wide>
@@ -292,26 +278,25 @@ function Specimens() {
       </Specimen>
       <Specimen name="StatusPill">
         <div className="sg-row">
-          <span className="pill pill--approved">Live</span>
-          <span className="pill pill--pending">Needs review</span>
-          <span className="pill pill--auto">Auto</span>
-          <span className="pill pill--paused">Paused</span>
-          <span className="pill pill--rejected">Rejected</span>
-          <span className="pill">Off</span>
+          <StatusPill status="live">Live</StatusPill>
+          <StatusPill status="review">Needs review</StatusPill>
+          <StatusPill status="auto">Auto</StatusPill>
+          <StatusPill status="paused">Paused</StatusPill>
+          <StatusPill status="rejected">Rejected</StatusPill>
+          <StatusPill status="off">Off</StatusPill>
         </div>
       </Specimen>
       <Specimen name="SegmentedControl">
-        <div className="fseg" role="group" aria-label="Date range">
-          {[
-            ['7', 'Last 7 days'],
-            ['28', 'Last 28 days'],
-            ['90', 'Last 90 days'],
-          ].map(([id, label]) => (
-            <button key={id} aria-pressed={range === id} onClick={() => setRange(id)}>
-              {label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label="Date range"
+          options={[
+            { id: '7', label: 'Last 7 days' },
+            { id: '28', label: 'Last 28 days' },
+            { id: '90', label: 'Last 90 days' },
+          ]}
+          value={range}
+          onChange={setRange}
+        />
       </Specimen>
       <Specimen name="ChoiceChips">
         <ChoiceChips
@@ -337,13 +322,9 @@ function Specimens() {
         </div>
       </Specimen>
       <Specimen name="SearchField">
-        <label className="search-field sg-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5" />
-            <path d="M20 20l-4.2-4.2" />
-          </svg>
-          <input type="search" placeholder="Search products or cases" aria-label="Search (example)" />
-        </label>
+        <div className="sg-search">
+          <SearchField label="Search (example)" placeholder="Search products or cases" value={query} onChange={setQuery} />
+        </div>
       </Specimen>
       <Specimen name="LanguageFlag">
         <div className="sg-row">
@@ -356,22 +337,14 @@ function Specimens() {
         </div>
       </Specimen>
       <Specimen name="StatCard">
-        <div className="kpi sg-kpi">
-          <span className="kpi__head">
-            <span className="kpi__label">Uplift over holdout</span>
-            <span className="kpi__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />
-              </svg>
-            </span>
-          </span>
-          <span className="kpi__value">+143%</span>
-          <span className="delta is-up">
-            <span className="delta__chip">
-              <span aria-hidden="true">▲</span>2.2 pts
-            </span>
-            <span className="delta__vs">vs previous period</span>
-          </span>
+        <div className="sg-kpi">
+          <StatCard
+            label="Uplift over holdout"
+            icon="uplift"
+            value="+143%"
+            note="More clicks than the same shoppers would give the editorial banner"
+            change={{ now: 143, before: 140.8, points: true }}
+          />
         </div>
       </Specimen>
       <Specimen name="AttentionCallout">

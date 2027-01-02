@@ -1,3 +1,5 @@
+import { SegmentedControl } from './components/SegmentedControl'
+import { StatusPill } from './components/StatusPill'
 import { Button } from './components/Button'
 import { useStore, type AdminTab } from './state/useStore'
 import { DesignSystem } from './views/DesignSystem'
@@ -33,20 +35,18 @@ export default function App() {
         Skip to content
       </a>
       <header className="demobar">
-        <span className="demobar__label" id="view-label">
-          View by:
-        </span>
-        <nav className="seg" aria-labelledby="view-label">
-          <button className={s.view === 'store' ? 'is-active' : ''} onClick={() => s.go({ view: 'store' })}>
-            Storefront
-          </button>
-          <button className={s.view === 'admin' ? 'is-active' : ''} onClick={() => s.go({ view: 'admin' })}>
-            Admin
-          </button>
-          <button className={s.view === 'system' ? 'is-active' : ''} onClick={() => s.go({ view: 'system' })}>
-            Design system
-          </button>
-        </nav>
+        <span className="demobar__label">View by:</span>
+        <SegmentedControl
+          label="View by"
+          ground="dark"
+          options={[
+            { id: 'store', label: 'Storefront' },
+            { id: 'admin', label: 'Admin' },
+            { id: 'system', label: 'Design system' },
+          ]}
+          value={s.view}
+          onChange={(view) => s.go({ view })}
+        />
 
         {s.view === 'store' && (
           <nav className="shoppers" aria-label="Shopping as">
@@ -88,7 +88,7 @@ export default function App() {
                 <button key={t.id} className={s.tab === t.id ? 'is-active' : ''} aria-current={s.tab === t.id ? 'page' : undefined} onClick={() => s.go({ view: 'admin', tab: t.id })}>
                   <NavIcon id={t.id} />
                   {t.label}
-                  {t.id === 'copy' && pendingCopy > 0 && <span className="pill pill--warn">{pendingCopy}</span>}
+                  {t.id === 'copy' && pendingCopy > 0 && <StatusPill status="warning">{pendingCopy}</StatusPill>}
                 </button>
               ))}
             </nav>

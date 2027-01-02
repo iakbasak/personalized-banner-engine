@@ -1,3 +1,6 @@
+import { StatusPill, type Status } from '../../components/StatusPill'
+import { SearchField } from '../../components/SearchField'
+import { SegmentedControl } from '../../components/SegmentedControl'
 import { useMemo, useState } from 'react'
 import { Button } from '../../components/Button'
 import { Banner } from '../../components/Banner'
@@ -17,14 +20,7 @@ const sourceLabel = { claude: 'Written by Claude', human: 'Edited by a person', 
 
 type SetStatus = 'review' | 'live' | 'auto'
 const setStatusLabel: Record<SetStatus, string> = { review: 'Needs review', live: 'Live', auto: 'Auto' }
-const setPill: Record<SetStatus, string> = { review: 'pill pill--pending', live: 'pill pill--approved', auto: 'pill pill--auto' }
-
-const SearchIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-    <circle cx="11" cy="11" r="6.5" />
-    <path d="M20 20l-4.2-4.2" />
-  </svg>
-)
+const pillOf: Record<CopyVariant['status'], Status> = { approved: 'live', pending: 'review', paused: 'paused', rejected: 'rejected' }
 
 /** A copy variant: lines of text. */
 const TextIcon = () => (
@@ -115,18 +111,18 @@ export function Copy() {
       <nav className="case-list case-list--scroll" aria-label="Copy sets">
         <h1>Copy</h1>
         <p className="muted">Every banner the engine can show. Without reviewed copy, the system writes it from a safe template.</p>
-        <label className="search-field">
-          <SearchIcon />
-          <input type="search" placeholder="Search products or cases" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search copy sets" />
-        </label>
+        <SearchField label="Search copy sets" placeholder="Search products or cases" value={query} onChange={setQuery} />
         <div className="case-list__filter">
-          <div className="fseg" role="group" aria-label="Show">
-            {(['all', 'review', 'live', 'auto'] as const).map((f) => (
-              <button key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>
-                {f === 'all' ? 'All' : f === 'review' ? 'Review' : setStatusLabel[f]} <span className="fseg__count">{f === 'all' ? sets.length : count(f)}</span>
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            label="Show"
+            options={(['all', 'review', 'live', 'auto'] as const).map((f) => ({
+              id: f,
+              label: f === 'all' ? 'All' : f === 'review' ? 'Review' : setStatusLabel[f],
+              count: f === 'all' ? sets.length : count(f),
+            }))}
+            value={filter}
+            onChange={setFilter}
+          />
           <p className="case-list__legend">
             <span>
               <i className="status-dot status-dot--live" aria-hidden="true" /> Live
@@ -151,9 +147,9 @@ export function Copy() {
                     <small className="cell-clip">{caseName(s.caseId)}</small>
                   </span>
                   {s.status === 'review' ? (
-                    <span className="pill pill--pending" aria-label={`${s.pending} waiting for review`}>
+                    <StatusPill status="review" label={`${s.pending} waiting for review`}>
                       {s.pending}
-                    </span>
+                    </StatusPill>
                   ) : (
                     <i className={`status-dot status-dot--${s.status}`} role="img" aria-label={setStatusLabel[s.status]} />
                   )}
@@ -174,7 +170,7 @@ export function Copy() {
               {rule.name}. Claims the copy may use: {product.claims.join(', ')}.
             </p>
           </div>
-          <span className={setPill[current.status]}>{setStatusLabel[current.status]}</span>
+          <StatusPill status={current.status}>{setStatusLabel[current.status]}</StatusPill>
         </header>
 
         <h3 className="editor__sub">What shoppers see now</h3>
@@ -187,7 +183,7 @@ export function Copy() {
                 <figcaption className="now-preview__head">
                   <Flag lang={lang} />
                   {langName(lang)}
-                  <span className={live.length ? 'pill pill--approved' : 'pill pill--auto'}>{live.length ? 'Live' : 'Auto'}</span>
+                  <StatusPill status={live.length ? 'live' : 'auto'}>{live.length ? 'Live' : 'Auto'}</StatusPill>
                   <span className="now-preview__src">{live.length ? `Variant ${live.map((v) => v.id.toUpperCase()).join(' and ')}${live.length > 1 ? ', split' : ''}` : 'From the template'}</span>
                 </figcaption>
                 <span className="mini">
@@ -274,7 +270,7 @@ function VariantCard({
           <span className="variant__preview">{v.headline}</span>
         </span>
         <span className="variant__source">{sourceLabel[v.source]}</span>
-        <span className={`pill pill--${v.status}`}>{statusLabel[v.status]}</span>
+        <StatusPill status={pillOf[v.status]}>{statusLabel[v.status]}</StatusPill>
         <svg className="variant__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
           <path d="M6 9l6 6 6-6" />
         </svg>

@@ -2,6 +2,29 @@
 
 One number that answers one question, with its context and its change against the previous period.
 
+**Also called:** KPI, metric tile, scorecard
+**Belongs to:** admin
+
+## Use it when
+
+- One number answers one of the page's main questions and has something to be compared with.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| Change day by day | TrendChart |
+| The same number for several things | DataTable |
+| A count of things waiting | StatusPill, or AttentionCallout if it blocks something |
+
+## In code
+
+```tsx
+<StatCard label="Click-through" icon="click" value="4.9%" note="Holdout 2.0%" change={{ now: 4.9, before: 4.7, points: true }} />
+```
+
+## How it looks and behaves
+
 - `surface`, `radius-md`, `shadow-raised` on `surface-canvas`; four in a row (two under 1100px), `space-3` apart.
 - **Head:** label `text-sm` ink-muted on the left; on the right a `control-sm` icon tile (`radius-sm`, `system-tint` with a `system-soft` hairline, the icon `icon-sm` in `system`): a pointer for click-through, a rising line for uplift, an eye for impressions, a bag for revenue. Every card gets the same quiet tile; colour belongs to the delta, not the icon.
 - Value `text-4xl`/`leading-4xl`, weight-semibold, tracking-tighter, tabular figures (`type-ui-metric`); one line of context in `text-xs`.

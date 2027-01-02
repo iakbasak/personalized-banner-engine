@@ -2,6 +2,22 @@
 
 The engine explaining itself: which case won for this shopper on this page, and why the others didn't. Internal; never shown to shoppers.
 
+**Also called:** debug panel, explanation panel
+**Belongs to:** app bar, internal
+
+## Use it when
+
+- A colleague needs to see why the engine chose this banner, case by case.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| Explaining a banner to a shopper | WhyPopover |
+| Who a case reaches | DataTable in Cases |
+
+## How it looks and behaves
+
 - **Folded** (default): a pill chip in the app bar, `surface-inverse` with `shadow-trace-chip` (a `system-on-inverse` ring and glow): avatar, "Emma: Tried on, didn't buy" with a `positive-on-inverse` dot, and *See why*. It pulses twice on load (`shadow-nudge`, `duration-nudge`, after `delay-nudge`) and then stays still. With no room in the bar it docks bottom-left.
 - **Open:** `trace-width` panel on `surface-inverse-raised`, `radius-lg`, `shadow-trace`, `blur-glass`, entering over `duration-enter`. Click the chip again or press Escape to fold it.
 - **Tabs:** Cases (default), Shopper, Copy, on an `inverse-ghost` track.

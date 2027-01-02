@@ -1,3 +1,8 @@
+import { PageHeader } from '../../components/PageHeader'
+import { Panel } from '../../components/Panel'
+import { SegmentedControl } from '../../components/SegmentedControl'
+import { StatCard } from '../../components/StatCard'
+import { StatusPill } from '../../components/StatusPill'
 import { AttentionCallout } from '../../blocks/AttentionCallout'
 import { SortTh } from '../../components/SortTh'
 import { useMemo, useState } from 'react'
@@ -17,51 +22,6 @@ const fmtDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day
 const MIN_IMPRESSIONS = 3000
 
 type SortKey = 'priority' | 'impressions' | 'ctr' | 'uplift' | 'revenue'
-
-function Delta({ now, before, suffix = '%', points = false }: { now: number; before: number; suffix?: string; points?: boolean }) {
-  const d = points ? now - before : before ? ((now - before) / before) * 100 : 0
-  if (!isFinite(d) || Math.abs(d) < 0.05)
-    return (
-      <span className="delta">
-        <span className="delta__chip">No change</span>
-        <span className="delta__vs">vs previous period</span>
-      </span>
-    )
-  const up = d > 0
-  return (
-    <span className={`delta ${up ? 'is-up' : 'is-down'}`}>
-      <span className="delta__chip">
-        <span aria-hidden="true">{up ? '▲' : '▼'}</span>
-        {Math.abs(d).toFixed(1)}
-        {points ? ' pts' : suffix}
-      </span>
-      <span className="delta__vs">vs previous period</span>
-    </span>
-  )
-}
-
-const icon = (d: string) => (
-  <span className="kpi__icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d={d} />
-    </svg>
-  </span>
-)
-const icons = {
-  click: 'M9 9l10.5 4.2-4.4 1.9-1.9 4.4L9 9zM4.5 4.5l2 2M9.5 2.5v2.5M2.5 9.5H5',
-  uplift: 'M3 17l6-6 4 4 8-8M15 7h6v6',
-  views: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z',
-  revenue: 'M5 7h14l-1 12H6L5 7zM9 7a3 3 0 0 1 6 0',
-}
-const Kpi = ({ label, ic, children }: { label: string; ic: keyof typeof icons; children: React.ReactNode }) => (
-  <div className="kpi">
-    <span className="kpi__head">
-      <span className="kpi__label">{label}</span>
-      {icon(icons[ic])}
-    </span>
-    {children}
-  </div>
-)
 
 export function Overview() {
   const { rules, shoppers, copy, go } = useStore()
@@ -138,21 +98,10 @@ export function Overview() {
 
   return (
     <div className="admin-page">
-      <header className="admin-page__head">
-        <div>
-          <h1>Overview</h1>
-          <p className="muted">How personalised banners perform against a 10% holdout that sees the editorial banner. Results are simulated.</p>
-        </div>
-      </header>
+      <PageHeader title="Overview">How personalised banners perform against a 10% holdout that sees the editorial banner. Results are simulated.</PageHeader>
 
-      <div className="filter-row" role="group" aria-label="Date range">
-        <div className="fseg">
-          {ranges.map((x) => (
-            <button key={x.id} aria-pressed={range === x.id} onClick={() => setRange(x.id)}>
-              {x.label}
-            </button>
-          ))}
-        </div>
+      <div className="filter-row">
+        <SegmentedControl label="Date range" options={ranges} value={range} onChange={setRange} />
         <span className="filter-row__count">
           {fmtDate(r.from)} – {fmtDate(r.to)}, compared with {fmtDate(prev.from)} – {fmtDate(prev.to)}
         </span>
@@ -161,35 +110,31 @@ export function Overview() {
       <AttentionCallout items={attention} />
 
       <section className="kpis" aria-label="Summary">
-        <Kpi label="Click-through" ic="click">
-          <span className="kpi__value">{ctr.toFixed(1)}%</span>
-          <span className="kpi__sub">
-            Holdout {hCtr.toFixed(1)}%, editorial banner {editorialBaseline.ctr}%
-          </span>
-          <Delta now={ctr} before={prevCtr} points />
-        </Kpi>
-        <Kpi label="Uplift over holdout" ic="uplift">
-          <span className="kpi__value">+{uplift.toFixed(0)}%</span>
-          <span className="kpi__sub">More clicks than the same shoppers would give the editorial banner</span>
-          <Delta now={uplift} before={prevUplift} points />
-        </Kpi>
-        <Kpi label="Personalised impressions" ic="views">
-          <span className="kpi__value">{fmt(now.impressions)}</span>
-          <span className="kpi__sub">{fmt(now.impressions / r.days)} a day</span>
-          <Delta now={now.impressions} before={before.impressions} />
-        </Kpi>
-        <Kpi label="Attributed revenue" ic="revenue">
-          <span className="kpi__value">{money(now.revenue)}</span>
-          <span className="kpi__sub">Orders that started on a personalised banner</span>
-          <Delta now={now.revenue} before={before.revenue} />
-        </Kpi>
+        <StatCard
+          label="Click-through"
+          icon="click"
+          value={`${ctr.toFixed(1)}%`}
+          note={`Holdout ${hCtr.toFixed(1)}%, editorial banner ${editorialBaseline.ctr}%`}
+          change={{ now: ctr, before: prevCtr, points: true }}
+        />
+        <StatCard
+          label="Uplift over holdout"
+          icon="uplift"
+          value={`+${uplift.toFixed(0)}%`}
+          note="More clicks than the same shoppers would give the editorial banner"
+          change={{ now: uplift, before: prevUplift, points: true }}
+        />
+        <StatCard
+          label="Personalised impressions"
+          icon="views"
+          value={fmt(now.impressions)}
+          note={`${fmt(now.impressions / r.days)} a day`}
+          change={{ now: now.impressions, before: before.impressions }}
+        />
+        <StatCard label="Attributed revenue" icon="revenue" value={money(now.revenue)} note="Orders that started on a personalised banner" change={{ now: now.revenue, before: before.revenue }} />
       </section>
 
-      <section className="panel" aria-labelledby="trend-title">
-        <header className="panel__head">
-          <h2 id="trend-title">Click-through per day</h2>
-          <span className="muted panel__hint">Move across the chart to read a day</span>
-        </header>
+      <Panel title="Click-through per day" hint="Move across the chart to read a day">
         <TrendChart data={trend} />
         <details className="panel__table">
           <summary>Show daily numbers</summary>
@@ -216,13 +161,9 @@ export function Overview() {
             </tbody>
           </table>
         </details>
-      </section>
+      </Panel>
 
-      <section className="panel" aria-labelledby="cases-title">
-        <header className="panel__head">
-          <h2 id="cases-title">By case</h2>
-          <span className="muted panel__hint">Select a column to sort</span>
-        </header>
+      <Panel title="By case" hint="Select a column to sort">
         <table className="table">
           <thead>
             <tr>
@@ -258,7 +199,7 @@ export function Overview() {
                     <button className="table__link" onClick={() => go({ view: 'admin', tab: 'cases' })}>
                       {rule.name}
                     </button>
-                    {!rule.enabled && <span className="pill">Off</span>}
+                    {!rule.enabled && <StatusPill status="off">Off</StatusPill>}
                     <span className="table__sub">Priority {rule.priority}</span>
                   </th>
                   <td className="num">{fmt(t.impressions)}</td>
@@ -300,9 +241,9 @@ export function Overview() {
                   </td>
                   <td className="num">
                     {thinData ? (
-                      <span className="pill pill--warn" title={`Under ${fmt(MIN_IMPRESSIONS)} impressions in this range`}>
+                      <StatusPill status="warning" title={`Under ${fmt(MIN_IMPRESSIONS)} impressions in this range`}>
                         Too early
-                      </span>
+                      </StatusPill>
                     ) : (
                       <strong>+{u.toFixed(0)}%</strong>
                     )}
@@ -333,7 +274,7 @@ export function Overview() {
         <p className="muted legend-note">
           Live slots counts {shoppers.length} demo shoppers across {PAGES.length} pages, using the rules as they are set now. Switched-off cases are left out of the totals above.
         </p>
-      </section>
+      </Panel>
     </div>
   )
 }

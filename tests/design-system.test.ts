@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -98,34 +98,91 @@ describe('documentation', () => {
   })
 })
 
-describe('AI entry point', () => {
-  const registry = JSON.parse(read('design/components.json')) as Record<string, { usage: string; files?: string[]; class?: string; props?: Record<string, string[]> }>
-  const sources = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.tsx'))
+describe('made for AI', () => {
+  const run = (script: string, ...args: string[]) => {
+    try {
+      return { ok: true, out: execFileSync('node', [script, ...args], { encoding: 'utf8' }) }
+    } catch (e) {
+      return { ok: false, out: String((e as { stdout?: string }).stdout) }
+    }
+  }
+  const registry = JSON.parse(read('design/components.json')) as Record<string, { files?: string[]; class?: string; props?: Record<string, string[]> }>
+  const skills = readdirSync('.claude/skills').map((name) => ({ name, path: `.claude/skills/${name}/SKILL.md` }))
+  const recipes = readdirSync('design/recipes').map((f) => `design/recipes/${f}`)
 
-  it.each(Object.entries(registry))('%s points to a guideline and to code that exist', (_, c) => {
-    const guide = c.usage.match(/Guide: (design\/components\/\w+\.md)$/)?.[1]
-    expect(guide && existsSync(guide), c.usage).toBe(true)
-    for (const f of c.files ?? []) expect(existsSync(f), f).toBe(true)
-    if (c.class)
+  it('every guideline is complete and no page draws a component by hand', () => {
+    expect(run('scripts/check-components.mjs')).toMatchObject({ ok: true })
+  })
+
+  it('the component check catches hand-made copies and ignores text and look-alike names', () => {
+    const dir = mkdtempSync('src/.planted-')
+    try {
+      const bad = `${dir}/Bad.tsx`
+      writeFileSync(bad, '<a className="btn btn--quiet">Go</a>\n<b className={`pill pill--${s}`}>Live</b>\n<section className={open ? "panel" : "x"} />\n')
+      const result = run('scripts/check-components.mjs', bad)
+      expect(result.ok).toBe(false)
+      for (const name of ['Button', 'StatusPill', 'Panel']) expect(result.out).toContain(`hand-made ${name}`)
+
+      const good = `${dir}/Good.tsx`
+      writeFileSync(good, '<p className="filter-panel pillar">a panel with a pill</p>\n')
+      expect(run('scripts/check-components.mjs', good).ok).toBe(true)
+    } finally {
+      rmSync(dir, { recursive: true })
+    }
+  })
+
+  it('every contrast ratio the system promises is true', () => {
+    expect(run('scripts/check-contrast.mjs')).toMatchObject({ ok: true })
+  })
+
+  it('INDEX.md is generated from the guidelines and not edited by hand', () => {
+    const out = join(mkdtempSync(join(tmpdir(), 'index-')), 'INDEX.md')
+    execFileSync('node', ['scripts/build-index.mjs', out])
+    expect(read('design/INDEX.md')).toBe(read(out))
+  })
+
+  it('the registry points to files and classes that exist', () => {
+    const code = readdirSync('src', { recursive: true, encoding: 'utf8' })
+      .filter((f) => f.endsWith('.tsx'))
+      .map((f) => read(`src/${f}`))
+      .join('\n')
+    for (const [name, c] of Object.entries(registry)) {
+      for (const f of c.files ?? []) expect(existsSync(f), `${name}: ${f}`).toBe(true)
+      if (c.class) expect(code, `${name}: ${c.class}`).toMatch(new RegExp(`["\`' ]${c.class}["\`' ]`))
+    }
+  })
+
+  it('the Button and StatusPill guidelines explain every variant', () => {
+    for (const name of ['Button', 'StatusPill']) {
+      const guide = read(`design/components/${name}.md`)
+      for (const v of Object.values(registry[name].props!).flat()) expect(guide, `${name}: ${v}`).toContain(`\`${v}\``)
+    }
+  })
+
+  it.each(skills)('$name has a name, a description that fits, and no dead paths', ({ name, path }) => {
+    const md = read(path)
+    expect(md).toContain(`\nname: ${name}\n`)
+    const description = md.match(/^description: (.+)$/m)?.[1] ?? ''
+    expect(description.length).toBeGreaterThan(80)
+    expect(description.length).toBeLessThanOrEqual(1024)
+    expect(read('AGENTS.md')).toContain(path)
+  })
+
+  it('every path named in AGENTS.md, the skills and the recipes exists', () => {
+    for (const file of ['AGENTS.md', ...skills.map((s) => s.path), ...recipes]) {
+      const named = [...read(file).matchAll(/`((?:src|design|scripts)\/[\w./-]+|[A-Z]+\.md)`/g)].map((m) => m[1])
       expect(
-        sources.some((f) => new RegExp(`["\`' ]${c.class}["\`' ]`).test(read(`src/${f}`))),
-        c.class,
-      ).toBe(true)
+        named.filter((p) => !existsSync(p)),
+        file,
+      ).toEqual([])
+    }
   })
 
-  it('every path AGENTS.md names exists', () => {
-    const paths = [...read('AGENTS.md').matchAll(/`((?:src|design)\/[^`<]*|[A-Z]+\.md)`/g)].map((m) => m[1])
-    expect(paths.length).toBeGreaterThan(5)
-    expect(paths.filter((p) => !existsSync(p))).toEqual([])
-  })
-
-  it('the Button guideline documents every variant and size in the registry', () => {
-    const guide = read('design/components/Button.md')
-    for (const v of Object.values(registry.Button.props!).flat()) expect(guide).toContain(`\`${v}\``)
-  })
-
-  it('only Button.tsx uses the btn class, so a link or span cannot pose as a Button', () => {
-    const posing = sources.filter((f) => !f.endsWith('Button.tsx') && /["'` ]btn(--\w+)?["'` ]/.test(read(`src/${f}`)))
-    expect(posing).toEqual([])
+  it('every recipe is listed, says what to avoid', () => {
+    const list = read('design/recipes/README.md')
+    for (const f of recipes.filter((r) => !r.endsWith('README.md'))) {
+      expect(list, f).toContain(`(${f.split('/').pop()})`)
+      expect(read(f), f).toContain('**Avoid**')
+    }
   })
 })

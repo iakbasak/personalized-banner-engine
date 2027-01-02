@@ -2,14 +2,17 @@
 
 Pill-shaped action button: one main action per view, quiet for everything beside it.
 
+**Also called:** CTA, action, primary button, submit
+**Belongs to:** storefront and admin
+
 ## Use it when
 
 - A person does something: approve, add to bag, review copy, reset.
 - An AttentionCallout, a VariantCard or a form needs an action. Those blocks use this same Button.
 
-## Don't use it when
+## Use something else
 
-| Instead of a Button for | Use |
+| When you need | Use |
 |---|---|
 | A menu entry or a link whose label is a place ("Cases", "Lips") | SiteHeader, SideNav or a link |
 | Picking exactly one of a few | SegmentedControl |
@@ -24,6 +27,8 @@ Pill-shaped action button: one main action per view, quiet for everything beside
 | Admin and trace, the main action | `system` (default) | `medium`, `small` | one per view, or one per card that has its own decision |
 | Admin, trace or storefront, everything beside the main action | `quiet` | `medium`, `small` | as needed |
 | Storefront, adds to the bag or starts a flow | `storefront` | `large`, `medium` | one per section |
+
+## In code
 
 ```tsx
 import { Button } from '../components/Button'

@@ -2,6 +2,28 @@
 
 The flag of a copy variant's language, so a list of variants can be scanned by language at a glance.
 
+**Also called:** flag, language marker
+**Belongs to:** admin
+
+## Use it when
+
+- A language is named and people scan for it.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| A country, a market or a currency | words |
+| Switching language | SegmentedControl |
+
+## In code
+
+```tsx
+<Flag lang="tr" /> Turkish
+```
+
+## How it looks and behaves
+
 - `flag-width` × `flag-height` (20 × 14, 3:2), `radius-2xs`, with a `line` hairline ring so white parts hold their edge on white.
 - Colours are tokens: `flag-gb-blue`, `flag-gb-red`, `flag-tr-red`, `flag-white`. Flags keep their official colours and are used for nothing but language.
 - Used where a language is named: the NowPreview columns and the language headings above a copy set's variants. Not on each variant, which the heading already places.
