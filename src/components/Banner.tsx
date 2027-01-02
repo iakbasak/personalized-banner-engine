@@ -41,7 +41,7 @@ interface Props {
   lang: Lang
   /** Which editorial slide to draw when there is no match. */
   editorial?: Editorial
-  /** The shopper's store address, such as #/store/emma: the links open the product's category. Without it the banner is a picture of itself. */
+  /** The shopper's store address, such as #/store/emma: the links open the product's page. Without it the banner is a picture of itself. */
   store?: string
   /** Called when the button's words promise the bag: Add to bag, Reorder. */
   onAdd?: (productId: string) => void
@@ -50,7 +50,7 @@ interface Props {
 export function Banner({ match, layout, copy, lang, editorial = 'collection', store, onAdd }: Props) {
   const product = match ? productById.get(match.productId) : undefined
   const anchor = match?.anchorProductId ? productById.get(match.anchorProductId) : undefined
-  const href = store && `${store}/${product?.category ?? (editorial === 'routine' ? 'face' : 'lips')}`
+  const href = store && `${store}/${product ? `p/${product.id}` : editorial === 'routine' ? 'face' : 'lips'}`
 
   let pal = { deep: '#7d0d21', glow: '#c4213d' }
   let tag = t.newIn[lang]

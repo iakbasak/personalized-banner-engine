@@ -27,7 +27,7 @@ The banner the engine chooses for one shopper on one page: a hero slide on Home,
 
 HeroSlider on Home, PromoCard first in a category grid (`promo` on ProductGrid). In the admin, a Banner without `store` and a PromoCard without `why` are pictures: nothing in them can be pressed.
 
-On Home the links open the product's category. A button whose words promise the bag (*Add to bag*, *Reorder*) adds the product through `onAdd`, on both banners.
+On Home the links open the product's page, and so does *View product* on a category page. A button whose words promise the bag (*Add to bag*, *Reorder*) adds the product through `onAdd`, on both banners.
 
 <!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
 ```ts
@@ -37,7 +37,7 @@ Banner
   copy: ResolvedCopy
   lang: Lang
   editorial?: Editorial // Which editorial slide to draw when there is no match.
-  store?: string // The shopper's store address, such as #/store/emma: the links open the product's category. Without it the banner is a picture of itself.
+  store?: string // The shopper's store address, such as #/store/emma: the links open the product's page. Without it the banner is a picture of itself.
   onAdd?: (productId: string) => void // Called when the button's words promise the bag: Add to bag, Reorder.
 
 HeroSlider
@@ -58,6 +58,7 @@ PromoCard
   lang: Lang
   why?: ReactNode // The WhyPopover. Without it the card is a picture of itself, for the admin: nothing in it can be pressed.
   onAdd?: () => void // Called when the button's words promise the bag: Add to bag, Reorder.
+  href?: string // The product's page, for a button that says View product.
 ```
 <!-- /Props -->
 

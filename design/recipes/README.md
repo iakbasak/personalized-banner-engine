@@ -10,4 +10,5 @@ A recipe is a whole task, already solved with Mavera's components. Look here bef
 | Find one thing in a long list | [Search and filter a list](search-and-filter.md) | `#/admin/copy` |
 | Check what a change does to everyone | [Check the effect](check-the-effect.md) | `#/admin/preview` |
 | Show a category with a personalised banner | [Category page](category-page.md) | `#/store/emma/lips` |
+| Sell one product, with its shades | [Product page](product-page.md) | `#/store/emma/p/lip-velvet-012` |
 | Nothing to show, too little data, switched off, can't be pressed | [When there is no answer yet](no-answer-yet.md) | all admin pages |

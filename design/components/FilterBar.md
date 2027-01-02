@@ -42,10 +42,10 @@ FilterBar
 
 - `filter-btn`: control-lg pill with a `line-strong` ring, ink ring when open.
 - `chip-active`: the chosen type as an inverse pill with a remove mark.
-- Count and sort sit right; the sort select is borderless with a chevron.
+- Count and sort sit right; sorting is an inline Select.
 - The open panel (`filter-panel`, `surface-muted`, `radius-md`) holds type pills and the try-on checkbox. It spans the full row.
 - Category pages have no header block above this row: no breadcrumb, title or tiles.
-- **Keyboard:** Tab reaches every control; Enter or Space opens the panel and toggles a type. The sort is a native select.
+- **Keyboard:** Tab reaches every control; Enter or Space opens the panel and toggles a type. Sorting works as in Select.
 
 ## Do and don't
 

@@ -19,19 +19,20 @@ Store header: the Young Serif wordmark on the left, centred category navigation 
 ## In code
 
 ```tsx
-<SiteHeader page="lips" homeHref="#/store/emma" lang="en" bagCount={bag.length} onOpen={(page, kind) => go({ view: 'store', page, kind })} />
+<SiteHeader page="lips" homeHref="#/store/emma" store="#/store/emma" lang="en" bagCount={bag.length} onOpen={(page, kind) => go({ view: 'store', page, kind })} />
 ```
 
-It brings the MegaMenu with it.
+It brings the MegaMenu and the SearchPanel with it. On a page outside the menu, such as the bag, `page` is `null`.
 
 <!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
 ```ts
 SiteHeader
-  page: PageContext
+  page: PageContext | null // null on a page outside the menu: bag, account, quiz.
   homeHref: string // Where the wordmark goes.
   lang: Lang
   bagCount: number // How many products are in the bag.
   onOpen: (page: PageContext, kind?: string | null) => void // Opens a category, and optionally one product type in it.
+  store: string // The shopper's store address, such as #/store/emma.
 
 Icon
   d: string
@@ -46,6 +47,7 @@ Icon
 - Wordmark: `font-display`, `text-wordmark`, tracking-tighter. The name set in Young Serif is the logo; there is no drawn mark.
 - Navigation: `text-md`, weight-medium, `space-8` apart; the current page and the open Shop menu carry a `stroke-regular` ink underline.
 - Icons: 20px line icons on a 24px grid in `control-md` hit areas, each with its name in a Tooltip.
+- **Search** opens the SearchPanel. **Account** and **Bag** are links to their pages.
 - **Bag:** how many products are in it, as a small inverse pill on the icon and in its label ("Bag, 2 products"). Nothing when it is empty.
 - Under 700px the navigation drops to its own scrolling row.
 

@@ -3,6 +3,7 @@ import { filterProducts, type ProductFilter } from '../data/productFilter'
 import { kindLabel, t } from '../data/storeText'
 import type { Lang, Product } from '../engine/types'
 import { Icon } from './Icon'
+import { Select } from './Select'
 
 interface FilterBarProps {
   /** Every product on the page, before filtering. The product types come from it. */
@@ -39,14 +40,16 @@ export function FilterBar({ products, value, onChange, lang }: FilterBarProps) {
         <span aria-live="polite">
           {count} {(count === 1 ? t.countOne : t.count)[lang]}
         </span>
-        <label className="sort">
-          {t.sortBy[lang]}
-          <select value={sort} onChange={(e) => set({ sort: e.target.value as ProductFilter['sort'] })}>
-            <option value="featured">{t.featured[lang]}</option>
-            <option value="up">{t.priceUp[lang]}</option>
-            <option value="down">{t.priceDown[lang]}</option>
-          </select>
-        </label>
+        <Select
+          label={t.sortBy[lang]}
+          options={[
+            { id: 'featured', label: t.featured[lang] },
+            { id: 'up', label: t.priceUp[lang] },
+            { id: 'down', label: t.priceDown[lang] },
+          ]}
+          value={sort}
+          onChange={(v) => set({ sort: v })}
+        />
       </div>
       {open && (
         <div className="filter-panel">

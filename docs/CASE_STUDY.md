@@ -20,7 +20,7 @@ Category pages on a cosmetics site show the same hero banner to everyone. A shop
 
 **6. The banner fits the page it's on.** The home page gets a hero slider; a category page gets no slider and no header block, but a vertical banner as the first cell of the grid, and the product in it is left out of the grid so it never appears twice.
 
-**7. One design system, enforced in the build.** Storefront and admin share 251 tokens and 36 documented components. The stylesheet the app loads is the design system's own, and the build fails if it contains a single raw colour, size, weight, duration or angle. Design and code can't drift, because there is nothing to drift.
+**7. One design system, enforced in the build.** Storefront and admin share 251 tokens and 42 documented components. The stylesheet the app loads is the design system's own, and the build fails if it contains a single raw colour, size, weight, duration or angle. Design and code can't drift, because there is nothing to drift.
 
 **8. Copy is a library, not a form.** Every case × product the engine can serve is listed, but only some need a writer: the rest are written by the system from a safe template and marked *Auto*. Live copy can't be changed by typing; a change is a new draft that goes through review, so a writer can't take a banner live by accident.
 
@@ -47,7 +47,7 @@ I worked with Claude as a hands-on engineering partner. I owned the product dire
 ### Where AI sped up the work
 
 - **Engine and data:** the mock catalogue, the rule engine and its tests.
-- **Design system scaffolding:** turning decisions into 251 documented tokens, 36 component guidelines with live previews, and the scripts that keep the documentation and the code in sync.
+- **Design system scaffolding:** turning decisions into 251 documented tokens, 42 component guidelines with live previews, and the scripts that keep the documentation and the code in sync.
 - **UI in code:** the storefront and four admin views, including the decision trace, the preview matrix and the copy library, built as working software instead of static mockups.
 - **Drafting and auditing:** first drafts of banner copy per case × product within the guardrails, and checks I'd normally do by hand: contrast ratios, overflow at 390px, unused tokens and screen-reader markup.
 

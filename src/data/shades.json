@@ -1,0 +1,52 @@
+{
+  "velvet": [
+    { "id": "007", "name": "007 Bold Red", "hex": "#8E1B33", "note": { "en": "Deep red with a blue undertone", "tr": "Mavi alt tonlu, derin kırmızı" } },
+    { "id": "012", "name": "012 Rosewood", "hex": "#9E4F57", "note": { "en": "Muted rose with a brown undertone", "tr": "Kahve alt tonlu, sakin gül" } },
+    { "id": "021", "name": "021 Nude Silk", "hex": "#B26F5C", "note": { "en": "Warm nude with a peach undertone", "tr": "Şeftali alt tonlu, sıcak nude" } },
+    { "id": "003", "name": "003 Poppy", "hex": "#C0322B", "note": { "en": "Bright red with a yellow undertone", "tr": "Sarı alt tonlu, parlak kırmızı" } },
+    { "id": "015", "name": "015 Peony", "hex": "#B8456B", "note": { "en": "Lively pink with a blue undertone", "tr": "Mavi alt tonlu, canlı pembe" } },
+    { "id": "018", "name": "018 Fig", "hex": "#6B2740", "note": { "en": "Dark plum with a red undertone", "tr": "Kırmızı alt tonlu, koyu erik" }, "soldOut": true },
+    { "id": "024", "name": "024 Terracotta", "hex": "#A84A32", "note": { "en": "Burnt orange with a brown undertone", "tr": "Kahve alt tonlu, yanık turuncu" } },
+    { "id": "030", "name": "030 Cocoa", "hex": "#6E3B30", "note": { "en": "Deep brown with a red undertone", "tr": "Kırmızı alt tonlu, derin kahve" }, "soldOut": true }
+  ],
+  "liner": [
+    { "id": "07", "name": "07 Bold Red", "hex": "#8C2A3B", "note": { "en": "Deep red with a blue undertone", "tr": "Mavi alt tonlu, derin kırmızı" } },
+    { "id": "12", "name": "12 Rosewood", "hex": "#96505A", "note": { "en": "Muted rose with a brown undertone", "tr": "Kahve alt tonlu, sakin gül" } },
+    { "id": "21", "name": "21 Nude Silk", "hex": "#A86654", "note": { "en": "Warm nude with a peach undertone", "tr": "Şeftali alt tonlu, sıcak nude" } },
+    { "id": "03", "name": "03 Poppy", "hex": "#B5332D", "note": { "en": "Bright red with a yellow undertone", "tr": "Sarı alt tonlu, parlak kırmızı" }, "soldOut": true },
+    { "id": "15", "name": "15 Peony", "hex": "#AD4265", "note": { "en": "Lively pink with a blue undertone", "tr": "Mavi alt tonlu, canlı pembe" } },
+    { "id": "18", "name": "18 Fig", "hex": "#65273D", "note": { "en": "Dark plum with a red undertone", "tr": "Kırmızı alt tonlu, koyu erik" } },
+    { "id": "24", "name": "24 Terracotta", "hex": "#9E4631", "note": { "en": "Burnt orange with a brown undertone", "tr": "Kahve alt tonlu, yanık turuncu" }, "soldOut": true },
+    { "id": "30", "name": "30 Cocoa", "hex": "#68392F", "note": { "en": "Deep brown with a red undertone", "tr": "Kırmızı alt tonlu, derin kahve" } }
+  ],
+  "gloss": [
+    { "id": "03", "name": "03 Clear Rose", "hex": "#D98C97", "note": { "en": "Sheer pink with a cool undertone", "tr": "Soğuk alt tonlu, şeffaf pembe" } },
+    { "id": "01", "name": "01 Petal Milk", "hex": "#E6B3AE", "note": { "en": "Milky pink with a neutral undertone", "tr": "Nötr alt tonlu, sütlü pembe" } },
+    { "id": "05", "name": "05 Peach Light", "hex": "#E29A7F", "note": { "en": "Sheer peach with a warm undertone", "tr": "Sıcak alt tonlu, şeffaf şeftali" } },
+    { "id": "08", "name": "08 Honey", "hex": "#C98A5A", "note": { "en": "Golden nude with a warm undertone", "tr": "Sıcak alt tonlu, altın nude" }, "soldOut": true },
+    { "id": "11", "name": "11 Watermelon", "hex": "#DB6470", "note": { "en": "Juicy coral pink with a warm undertone", "tr": "Sıcak alt tonlu, mercan pembe" } },
+    { "id": "14", "name": "14 Cherry", "hex": "#B23A48", "note": { "en": "Sheer red with a cool undertone", "tr": "Soğuk alt tonlu, şeffaf kırmızı" } },
+    { "id": "17", "name": "17 Mauve", "hex": "#B0788C", "note": { "en": "Soft mauve with a cool undertone", "tr": "Soğuk alt tonlu, yumuşak leylak" }, "soldOut": true },
+    { "id": "20", "name": "20 Toffee", "hex": "#A8694F", "note": { "en": "Caramel brown with a warm undertone", "tr": "Sıcak alt tonlu, karamel kahve" } }
+  ],
+  "skin": [
+    { "id": "n110", "name": "N110 Porcelain", "hex": "#E8C4A0", "note": { "en": "For very fair skin, neutral undertone", "tr": "Çok açık ten için, nötr alt ton" } },
+    { "id": "n120", "name": "N120 Light Neutral", "hex": "#D9A878", "note": { "en": "For light skin, neutral undertone", "tr": "Açık ten için, nötr alt ton" } },
+    { "id": "c140", "name": "C140 Rose Beige", "hex": "#D29C7C", "note": { "en": "For light to medium skin, cool undertone", "tr": "Açık-orta ten için, soğuk alt ton" }, "soldOut": true },
+    { "id": "w230", "name": "W230 Warm Beige", "hex": "#C98F5E", "note": { "en": "For medium skin, warm undertone", "tr": "Orta ten için, sıcak alt ton" } },
+    { "id": "n310", "name": "N310 Honey", "hex": "#B57B4D", "note": { "en": "For medium to tan skin, neutral undertone", "tr": "Orta-buğday ten için, nötr alt ton" } },
+    { "id": "w340", "name": "W340 Caramel", "hex": "#9C6238", "note": { "en": "For tan skin, warm undertone", "tr": "Buğday ten için, sıcak alt ton" } },
+    { "id": "n420", "name": "N420 Chestnut", "hex": "#7A4A2E", "note": { "en": "For deep skin, neutral undertone", "tr": "Koyu ten için, nötr alt ton" }, "soldOut": true },
+    { "id": "c510", "name": "C510 Espresso", "hex": "#543223", "note": { "en": "For very deep skin, cool undertone", "tr": "Çok koyu ten için, soğuk alt ton" } }
+  ],
+  "cheek": [
+    { "id": "petal", "name": "Petal", "hex": "#C4686E", "note": { "en": "Rosy pink with a neutral undertone", "tr": "Nötr alt tonlu, gül pembesi" } },
+    { "id": "rose-glow", "name": "Rose Glow", "hex": "#D88C9A", "note": { "en": "Soft pink with a cool undertone", "tr": "Soğuk alt tonlu, yumuşak pembe" } },
+    { "id": "pink-dew", "name": "Pink Dew", "hex": "#E0959A", "note": { "en": "Fresh pink with a warm undertone", "tr": "Sıcak alt tonlu, taze pembe" } },
+    { "id": "apricot", "name": "Apricot", "hex": "#DE8E6C", "note": { "en": "Soft orange with a warm undertone", "tr": "Sıcak alt tonlu, yumuşak turuncu" } },
+    { "id": "coral", "name": "Coral", "hex": "#D9655A", "note": { "en": "Bright coral with a warm undertone", "tr": "Sıcak alt tonlu, parlak mercan" }, "soldOut": true },
+    { "id": "berry", "name": "Berry", "hex": "#9C3F5B", "note": { "en": "Deep berry with a cool undertone", "tr": "Soğuk alt tonlu, derin böğürtlen" } },
+    { "id": "mauve", "name": "Mauve", "hex": "#AC7184", "note": { "en": "Dusty mauve with a cool undertone", "tr": "Soğuk alt tonlu, tozlu leylak" } },
+    { "id": "sienna", "name": "Sienna", "hex": "#A65A42", "note": { "en": "Earthy brown with a warm undertone", "tr": "Sıcak alt tonlu, toprak kahvesi" }, "soldOut": true }
+  ]
+}

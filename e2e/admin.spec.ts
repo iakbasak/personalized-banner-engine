@@ -206,3 +206,12 @@ test('the action menu works with the keyboard, and its actions can be undone or 
   await page.getByRole('dialog', { name: 'Reset this case?' }).getByRole('button', { name: 'Reset case' }).click()
   await expect(page.getByLabel('Don’t repeat for')).toHaveValue('10')
 })
+
+test('a select in the case editor changes the layout', async ({ page }) => {
+  await page.goto('#/admin/cases')
+  const layout = page.getByRole('combobox', { name: 'Banner layout' })
+  const before = await layout.textContent()
+  await layout.click()
+  await page.getByRole('option', { selected: false }).first().click()
+  await expect(layout).not.toHaveText(before!)
+})

@@ -141,10 +141,16 @@ Line icons on a 24px grid with round caps and joins, drawn in the current text c
 - **PersonalisedBanner:** the engine's banner, as a hero slide on the home page or as a vertical card that opens a category grid.
 - **WhyPopover:** *Why am I seeing this?*: the reason, what data is used, and the personalisation switch.
 - **SectionTabs:** large tab titles with a *Shop all* link, used on the home page.
+- **SearchPanel:** the store's search under the header: a large field, and products while people type.
 - **FilterBar:** *Filter* pill with product-type and try-on filters, result count and *Sort by*: the top of every category page.
 - **ProductCard:** packshot on `surface-muted`, category, unique name, price (with a reduction when the feed has one) and shade.
 - **BundleSection:** *Shop the routine*: a hotspot image beside a numbered product list, with owned steps marked.
 - **QuizPanel:** editorial band on `surface-blush` with packshot tiles and a centred call to action.
+- **QuizQuestion:** one question of the shade quiz on a page of its own, answered with one press.
+- **ShadePicker:** every shade of a product by colour and by name, sold-out ones included, with a **Smear** of the make-up in the chosen shade.
+- **Accordion:** the product page's texts, opened one by one.
+- **LineItem:** one product in the bag or in an order.
+- **Select:** one of many from a list in Mavera's own look, never the browser's. The same on both faces.
 - **Button**.
 - **Toast:** says that a press worked and leaves by itself, with Undo when the step can be taken back. The same on both faces.
 - **Tooltip:** a few words on hover and keyboard focus, for icon buttons and short labels. Dark, on both faces.
@@ -171,6 +177,8 @@ Line icons on a 24px grid with round caps and joins, drawn in the current text c
 
 - **Home:** SiteHeader, the hero slider (PersonalisedBanner slides), SectionTabs (*Picked for you* / *Best sellers* / *Try on at home*) with eight ProductCards, BundleSection, QuizPanel, then the footer, `space-24` apart.
 - **Category:** SiteHeader, FilterBar, then the product grid (four columns on desktop, two on mobile) whose first cell is the vertical PersonalisedBanner for that category; the product it shows is left out of the grid. No slider, no page title band; the page has a visually hidden `h1`.
+- **Product:** SiteHeader, four pictures on the left (the packshot, the make-up spread out, the same from near, the packshot on its own colour), and on the right the name, price, ShadePicker and *Add to bag*, which stay in view while the pictures scroll. On a phone the pictures are a row to swipe. Then a `surface-canvas` band with one large sentence beside an Accordion, and products that go well with it.
+- **Bag, account, shade quiz:** SiteHeader, one large `h1`, then LineItems or a QuizQuestion. No decision trace: it explains a banner, and these pages have none.
 - **Admin, every page:** AppBar, SideNav, then on `surface-canvas` a PageHeader, the FilterRow, an AttentionCallout when something needs a person, and the content in Panels.
 - **Overview:** date range (Last 7 days, Last 28 days, This month, Last 90 days) with the comparison period written out; Needs attention; four StatCards (click-through against holdout, uplift, impressions, revenue); TrendChart; DataTable by case.
 - **Cases:** the CaseList runs down the left, each case with its priority as a chip. On the right, aligned on one edge: the case editor (the rule in two compact FormField rows) and under it a SplitView: *Who gets it right now* (shopper, reason, product, date; sortable, filterable, selectable) and a PreviewPane with the selected shopper's banner.

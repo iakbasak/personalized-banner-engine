@@ -21,7 +21,7 @@ const SKINCARE_KINDS = ['primer', 'powder', 'spray']
  * columns, and a "Trending this week" product strip with a pager.
  * Opens on hover or click of "Shop", closes on mouse-out, Escape or a pick.
  */
-export function MegaMenu({ lang, onPick, onClose }: { lang: Lang; onPick: (c: PageContext, k?: string | null) => void; onClose: () => void }) {
+export function MegaMenu({ lang, onPick, productHref, onClose }: { lang: Lang; productHref: (productId: string) => string; onPick: (c: PageContext, k?: string | null) => void; onClose: () => void }) {
   const [pageIdx, setPageIdx] = useState(0)
   const pages = Math.ceil(BEST_SELLERS.length / 3)
   const shown = BEST_SELLERS.slice(pageIdx * 3, pageIdx * 3 + 3).map((id) => productById.get(id)!)
@@ -93,7 +93,7 @@ export function MegaMenu({ lang, onPick, onClose }: { lang: Lang; onPick: (c: Pa
           <ul className="mega__cards">
             {shown.map((p) => (
               <li key={p.id}>
-                <button className="mega__card" onClick={() => onPick(p.category, p.kind)}>
+                <a className="mega__card" href={productHref(p.id)} onClick={onClose}>
                   <span className="mega__media">
                     <img src={productImage(p.id)} alt="" />
                   </span>
@@ -102,7 +102,7 @@ export function MegaMenu({ lang, onPick, onClose }: { lang: Lang; onPick: (c: Pa
                     <strong>{p.title}</strong>
                     <Price p={p} />
                   </span>
-                </button>
+                </a>
               </li>
             ))}
           </ul>

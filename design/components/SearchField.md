@@ -13,6 +13,7 @@ Filters a long list as you type. Used above the copy library, where 58 sets woul
 
 | When you need | Use |
 |---|---|
+| Product search in the store | SearchPanel |
 | Entering a value that is saved | FormField |
 | Under about ten rows | nothing: the list is short enough to scan |
 | Narrowing by a few known states | SegmentedControl |

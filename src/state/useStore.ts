@@ -8,6 +8,8 @@ export interface Route {
   view: View
   shopperId: string
   page: PageContext
+  /** A store page that isn't a list: a product (p/<id>), bag, account or quiz. */
+  sub: string | null
   tab: AdminTab
   /** The design system's page, such as button, and the section a link leads to. */
   doc: string
@@ -30,6 +32,8 @@ export interface Store extends Route {
   addToBag: (productIds: string[]) => void
   showTrace: boolean
   setShowTrace: (v: boolean) => void
+  /** Takes every piece of a product out of the bag. */
+  removeFromBag: (productId: string) => void
   resetAll: () => void
   isDirty: boolean
 }
