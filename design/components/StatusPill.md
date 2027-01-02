@@ -16,6 +16,7 @@ A one- or two-word state, always as a word, never colour alone.
 |---|---|
 | Something people can press | Button or ChoiceChips: a pill is never interactive |
 | Something a person must act on now | AttentionCallout |
+| Saying that a press worked | Toast |
 | A product on sale | the price in ProductCard: cards carry no badges |
 | A category or a series in a chart | plain text, or the chart's own colours |
 

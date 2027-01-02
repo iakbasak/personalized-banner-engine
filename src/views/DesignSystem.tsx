@@ -9,6 +9,9 @@ import designMd from '../../DESIGN.md?raw'
 import tokens from '../../design/tokens.json'
 import { AttentionCallout } from '../blocks/AttentionCallout'
 import { Button } from '../components/Button'
+import { ConfirmDialog } from '../components/ConfirmDialog'
+import { Skeleton } from '../components/Skeleton'
+import { useToast } from '../components/useToast'
 import { DataTable, TwoLines } from '../components/DataTable'
 import { Fields, NumberField, Switch } from '../components/FormField'
 import { ProductGrid } from '../components/ProductCard'
@@ -53,7 +56,7 @@ const colourGroups: { title: string; test: (n: string) => boolean }[] = [
   { title: 'Grounds and ink', test: (n) => /^(surface|ink|line)/.test(n) && !n.includes('inverse') },
   { title: 'System', test: (n) => /^(system|focus|on-system)/.test(n) },
   { title: 'Status', test: (n) => /^(positive|negative|warning|attention|info)/.test(n) },
-  { title: 'Dark surfaces and on colour', test: (n) => n.includes('inverse') || n.startsWith('on-') },
+  { title: 'Dark surfaces and on colour', test: (n) => n.includes('inverse') || n.startsWith('on-') || n === 'scrim' },
   { title: 'Brand and price', test: (n) => /^(brand|sale)/.test(n) },
   { title: 'Charts', test: (n) => n.startsWith('chart') },
   { title: 'Language flags', test: (n) => n.startsWith('flag') },
@@ -246,6 +249,8 @@ function Specimens() {
   const [days, setDays] = useState(14)
   const [on, setOn] = useState(true)
   const [query, setQuery] = useState('')
+  const [asking, setAsking] = useState(false)
+  const toast = useToast()
   return (
     <div className="sg-specimens">
       <Specimen name="PersonalisedBanner" wide>
@@ -263,6 +268,26 @@ function Specimens() {
           <Button>Approve and go live</Button>
           <Button variant="quiet">Reject</Button>
           <Button disabled>Disabled</Button>
+        </div>
+      </Specimen>
+      <Specimen name="ConfirmDialog">
+        <Button variant="quiet" onClick={() => setAsking(true)}>
+          Delete draft
+        </Button>
+        {asking && (
+          <ConfirmDialog title="Delete this draft?" confirmLabel="Delete draft" cancelLabel="Keep draft" onConfirm={() => setAsking(false)} onCancel={() => setAsking(false)}>
+            This is an example. Nothing is deleted.
+          </ConfirmDialog>
+        )}
+      </Specimen>
+      <Specimen name="Toast">
+        <Button variant="quiet" onClick={() => toast('Copy is offline', () => toast('Copy is live again'))}>
+          Take offline
+        </Button>
+      </Specimen>
+      <Specimen name="Skeleton">
+        <div className="sg-search">
+          <Skeleton shape="text" label="Loading (example)" />
         </div>
       </Specimen>
       <Specimen name="StatusPill">

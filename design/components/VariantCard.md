@@ -20,7 +20,7 @@ One headline, body and button variant of a copy set: a one-line summary that ope
 ## In code
 
 ```tsx
-<VariantCard variant={v} product={product} open={isOpen} onToggle={toggle} onChange={(patch) => save(v.id, patch)} onDraftFrom={() => copyAsDraft(v)} />
+<VariantCard variant={v} product={product} open={isOpen} onToggle={toggle} onChange={(patch) => save(v.id, patch)} onDraftFrom={() => copyAsDraft(v)} onDelete={() => remove(v.id)} />
 ```
 
 The card brings its checks and its Buttons. Only a Button press changes the status.
@@ -34,6 +34,7 @@ VariantCard
   onToggle: () => void
   onChange: (patch: Partial<CopyVariant>) => void
   onDraftFrom: () => void // Copies live or paused copy into a new draft. Live copy itself never changes.
+  onDelete: () => void // Called once the person has confirmed: the card asks by itself. Only rejected copy can be deleted.
 ```
 <!-- /Props -->
 
@@ -46,7 +47,8 @@ VariantCard
   - *Needs review*: fields editable. **Approve and go live** (disabled until every check passes, with the reason beside it) and **Reject**.
   - *Live*: fields read-only (`surface-subtle`, `line` border). **Edit as a new draft** copies it into a new variant in review, leaving the live one untouched; **Take offline** pauses it.
   - *Paused*: **Go live again** or **Edit as a new draft**.
-  - *Rejected*: **Move back to review**.
+  - *Rejected*: **Move back to review**, or **Delete draft**. The card asks first with a ConfirmDialog; `onDelete` runs only after a yes. Live and paused copy can't be deleted.
+- **After every change of status** the page shows a Toast with Undo.
 - **Checks** list each guardrail with ✓ in `positive` or ✕ in `negative` and the reason, so the result never relies on colour alone.
 - Variants are grouped by language under a heading with the LanguageFlag, the language and a count.
 - **Keyboard:** Tab reaches the summary row, Enter or Space folds and unfolds it; the fields and Buttons follow in reading order.

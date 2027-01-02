@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '../../components/Button'
 import { CaseList, Editor, ListAndEditor } from '../../components/CaseList'
 import { EmptyState } from '../../components/EmptyState'
@@ -7,6 +7,7 @@ import { NowPreview } from '../../components/NowPreview'
 import { SearchField } from '../../components/SearchField'
 import { SegmentedControl } from '../../components/SegmentedControl'
 import { StatusDot, StatusPill } from '../../components/StatusPill'
+import { useToast } from '../../components/useToast'
 import { VariantCard } from '../../components/VariantCard'
 import { productById, products } from '../../data/catalog'
 import { LANGS, langName } from '../../data/languages'
@@ -33,10 +34,18 @@ function candidates(): { caseId: CaseType; productId: string }[] {
   }
   return out
 }
+const statusSaid: Record<CopyVariant['status'], string> = { approved: 'Copy is live', paused: 'Copy is offline', rejected: 'Draft rejected', pending: 'Back in review' }
 const anchorFor = (caseId: CaseType, productId: string) => (caseId === 'post_delivery_complement' || caseId === 'routine_gap' ? products.find((p) => p.complements.includes(productId)) : undefined)
 
 export function Copy() {
   const { copy, setCopy, rules, shoppers } = useStore()
+  const toast = useToast()
+  const variantsRef = useRef<HTMLDivElement>(null)
+  const [removed, setRemoved] = useState(0)
+  // The button that had focus is gone with its card. After the dialog has closed: until then the page can't take focus.
+  useEffect(() => {
+    if (removed) variantsRef.current?.focus()
+  }, [removed])
   const [filter, setFilter] = useState<'all' | SetStatus>('all')
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState<Set<string>>(new Set())
@@ -87,7 +96,21 @@ export function Copy() {
 
   const writeVariants = (next: CopyVariant[]) => setCopy(current.entry ? copy.map((e) => (e.key === current.key ? { ...e, variants: next } : e)) : [...copy, { key: current.key, variants: next }])
   const update = (i: number, patch: Partial<CopyVariant>) => writeVariants(variants.map((v, j) => (j === i ? { ...v, ...patch } : v)))
-  const nextId = (lang: Lang) => String.fromCharCode(97 + variants.filter((v) => v.lang === lang).length)
+  // One past the last letter in use, so a deleted variant never lends its name to another
+  const nextId = (lang: Lang) => String.fromCharCode(1 + Math.max(96, ...variants.filter((v) => v.lang === lang).map((v) => v.id.charCodeAt(0))))
+  const change = (i: number, patch: Partial<CopyVariant>) => {
+    update(i, patch)
+    const { id, lang, status } = variants[i]
+    if (!patch.status || patch.status === status) return
+    // From the state as it is then: other edits made in the meantime stay
+    const putBack = () => setCopy((all) => all.map((e) => (e.key === current.key ? { ...e, variants: e.variants.map((v) => (v.id === id && v.lang === lang ? { ...v, status } : v)) } : e)))
+    toast(statusSaid[patch.status], putBack)
+  }
+  const remove = (i: number) => {
+    writeVariants(variants.filter((_, j) => j !== i))
+    toast('Draft deleted')
+    setRemoved((n) => n + 1)
+  }
   const openKey = (v: CopyVariant) => `${current.key}:${v.lang}:${v.id}`
   const toggle = (k: string) => setOpen((s) => (s.has(k) ? new Set([...s].filter((x) => x !== k)) : new Set([...s, k])))
   const isOpen = (v: CopyVariant) => open.has(openKey(v)) || (v.status === 'pending' && !open.has('closed:' + openKey(v)))
@@ -159,47 +182,50 @@ export function Copy() {
         <NowPreview caseId={current.caseId} product={product} anchor={anchor} layout={rule.layout} copy={copy} />
         <p className="editor__note">Edits never change live copy; they become a draft that goes live only when approved.</p>
 
-        {variants.length === 0 ? (
-          <EmptyState
-            title="No custom copy yet"
-            action={
-              <Button variant="quiet" onClick={writeCustom}>
-                Write custom copy
-              </Button>
-            }
-          >
-            This banner uses the template above, which only ever states the product, the shade and a catalogue claim. Write your own when it's worth a better line.
-          </EmptyState>
-        ) : (
-          LANGS.map((lang) => {
-            const list = variants.map((v, i) => ({ v, i })).filter(({ v }) => v.lang === lang)
-            if (!list.length) return null
-            return (
-              <section className="lang-group" key={lang} aria-label={`${langName(lang)} variants`}>
-                <h3 className="lang-group__head">
-                  <Flag lang={lang} />
-                  {langName(lang)} <span className="muted">{list.length}</span>
-                </h3>
-                <div className="variants">
-                  {list.map(({ v, i }) => (
-                    <VariantCard
-                      key={openKey(v)}
-                      variant={v}
-                      product={product}
-                      open={isOpen(v)}
-                      onToggle={() => toggleVariant(v)}
-                      onChange={(patch) => update(i, patch)}
-                      onDraftFrom={() => {
-                        const draft: CopyVariant = { ...v, id: nextId(v.lang), status: 'pending', source: 'human' }
-                        add(draft)
-                      }}
-                    />
-                  ))}
-                </div>
-              </section>
-            )
-          })
-        )}
+        <div className="variant-groups" ref={variantsRef} tabIndex={-1} role="group" aria-label="Variants">
+          {variants.length === 0 ? (
+            <EmptyState
+              title="No custom copy yet"
+              action={
+                <Button variant="quiet" onClick={writeCustom}>
+                  Write custom copy
+                </Button>
+              }
+            >
+              This banner uses the template above, which only ever states the product, the shade and a catalogue claim. Write your own when it's worth a better line.
+            </EmptyState>
+          ) : (
+            LANGS.map((lang) => {
+              const list = variants.map((v, i) => ({ v, i })).filter(({ v }) => v.lang === lang)
+              if (!list.length) return null
+              return (
+                <section className="lang-group" key={lang} aria-label={`${langName(lang)} variants`}>
+                  <h3 className="lang-group__head">
+                    <Flag lang={lang} />
+                    {langName(lang)} <span className="muted">{list.length}</span>
+                  </h3>
+                  <div className="variants">
+                    {list.map(({ v, i }) => (
+                      <VariantCard
+                        key={openKey(v)}
+                        variant={v}
+                        product={product}
+                        open={isOpen(v)}
+                        onToggle={() => toggleVariant(v)}
+                        onChange={(patch) => change(i, patch)}
+                        onDelete={() => remove(i)}
+                        onDraftFrom={() => {
+                          const draft: CopyVariant = { ...v, id: nextId(v.lang), status: 'pending', source: 'human' }
+                          add(draft)
+                        }}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )
+            })
+          )}
+        </div>
 
         <ClaudeDraft caseId={current.caseId} productId={current.productId} anchor={anchor} onDraft={add} nextId={nextId} />
       </Editor>

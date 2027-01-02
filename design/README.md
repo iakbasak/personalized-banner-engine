@@ -55,7 +55,7 @@ The system has two faces that share one set of tokens: the **storefront** shoppe
 ### Shape, depth, space
 
 - **Radius:** `radius-lg` on product cards, banners and the open trace; `radius-md` on admin cards, panels and popovers; `radius-sm` on inputs, segmented buttons and tooltips; `radius-xs` on badges and chart bars; `radius-pill` on every button, tag, chip and status pill. Nothing is square-cornered.
-- **Depth:** the storefront is flat; only the banner's product chip (`shadow-chip`) and the Add to bag button (`shadow-card-hover`) lift. Admin cards sit on `surface-canvas` with `shadow-raised` (a hairline ring and a 2px soft drop), popovers with `shadow-popover`, the menu with `shadow-menu`, the trace with `shadow-trace` and `shadow-trace-chip`. Packshots drop with `shadow-packshot*` inside `drop-shadow()`.
+- **Depth:** the storefront is flat; only the banner's product chip (`shadow-chip`) and the Add to bag button (`shadow-card-hover`) lift. Admin cards sit on `surface-canvas` with `shadow-raised` (a hairline ring and a 2px soft drop), popovers and dialogs with `shadow-popover`, the menu with `shadow-menu`, the trace with `shadow-trace` and `shadow-trace-chip`. Packshots drop with `shadow-packshot*` inside `drop-shadow()`.
 - **Lines:** `stroke-hair` for rules and control borders, `stroke-regular` for underlines and the trace ring, `stroke-bold` for chart lines and the focus ring.
 - **Spacing:** a 4px base with half steps (`space-0-5`, `space-1-5`, `space-2-5`, `space-3-5`) for dense controls. Storefront gutter `gutter` (`gutter-sm` under 700px), `space-24` between storefront sections, `space-4` between cards. Admin pages: `space-8` × `space-10` padding, `space-4` between panels, `space-3` between stat cards.
 - **Sizes:** controls step `control-xs` 22 → `control-sm` 28 → `control-md` 34 → `control-lg` 40 → `control-xl` 44 → `control-2xl` 56. Icons `icon-sm` (admin, trace) and `icon-md` (header). Fields take the width of their value: `field-number` for a number with its unit, `field-range` for a range.
@@ -66,7 +66,7 @@ The system has two faces that share one set of tokens: the **storefront** shoppe
 - Colour changes over `duration-fast` with `ease-standard`; things appearing (Add to bag, chevrons) over `duration-base`; popovers and the trace enter over `duration-enter` with `ease-out`. The trace chip pulses twice on load, then stops. Everything stops under `prefers-reduced-motion`.
 - **Focus:** a `stroke-bold` solid `focus-ring` outline with a `stroke-bold` offset on every interactive element (7.3:1 on surface, 6.8:1 on surface-canvas).
 - **Hover** on light surfaces: `surface-muted` fill or ink text; on dark: on-inverse text. **Selected:** `system-soft` with `system` text in the admin (a check mark too on ChoiceChips); a raised surface pill in segmented controls, which allow only one. **Disabled:** `surface-muted` with ink-muted text and the reason beside it. **Off:** `opacity-disabled`; **not the point:** `opacity-faint`.
-- **Z order:** `z-raised` < `z-content` < `z-dots` < `z-header` < `z-app-bar` < `z-skip` < `z-popover` < `z-trace`.
+- **Z order:** `z-raised` < `z-content` < `z-dots` < `z-header` < `z-app-bar` < `z-skip` < `z-popover` < `z-toast` < `z-trace`.
 
 ### Personalised banner colour
 
@@ -90,6 +90,8 @@ Line icons on a 24px grid with round caps and joins, drawn in the current text c
 - **BundleSection:** *Shop the routine*: a hotspot image beside a numbered product list, with owned steps marked.
 - **QuizPanel:** editorial band on `surface-blush` with packshot tiles and a centred call to action.
 - **Button**.
+- **Toast:** says that a press worked and leaves by itself, with Undo when the step can be taken back. The same on both faces.
+- **Skeleton:** holds the place of products, rows or text while they load. No spinners.
 - **Badge:** removed; product cards carry no merch badges, so the component and its colours left the system.
 - **CollectionHeader**, **CategoryTile:** retired from category pages; kept in the design system's archive for reference.
 
@@ -98,6 +100,7 @@ Line icons on a 24px grid with round caps and joins, drawn in the current text c
 - **AppBar:** the demo frame: *View by* switch, shopper picker, decision trace chip.
 - **DecisionTrace:** the engine explaining which case won and why, folded as a chip, open as a dark panel with Cases, Shopper and Copy (with the banner's **Auto** image and background).
 - **SideNav**, **PageHeader** (with the **FilterRow**), **SegmentedControl** (one of many, dark and light; date-range presets), **ChoiceChips** (any number of many: pages a case shows on, Preview's page filter).
+- **ConfirmDialog:** asks before something that can't be undone. The only place where `negative` is a fill.
 - **AttentionCallout**, **StatCard** (with **Delta**), **Panel**, **TrendChart**, **DataTable** (with **ComparisonBars**), **StatusPill**.
 - **PreviewTable:** every shopper on every page, filterable by page and banner type.
 - **CaseList** (with the case editor), **FormField** (InputGroup with units and stepper, select, range, ChoiceChips, switch), **VariantCard** (a collapsible copy variant with its checks and the actions that change its status).

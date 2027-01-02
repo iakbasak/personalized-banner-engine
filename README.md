@@ -2,7 +2,7 @@
 
 [![Test and deploy](https://github.com/iakbasak/personalized-banner-engine/actions/workflows/deploy.yml/badge.svg)](https://github.com/iakbasak/personalized-banner-engine/actions/workflows/deploy.yml)
 [![Live demo](https://img.shields.io/badge/demo-live-3b3fd8)](https://iakbasak.github.io/personalized-banner-engine/)
-[![Design system](https://img.shields.io/badge/design%20system-241%20tokens-121212)](DESIGN.md)
+[![Design system](https://img.shields.io/badge/design%20system-248%20tokens-121212)](DESIGN.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 **Live demo: [iakbasak.github.io/personalized-banner-engine](https://iakbasak.github.io/personalized-banner-engine/)**
@@ -69,7 +69,7 @@ Built for a merchandiser who opens it with three questions: *Is it working? Does
 
 ## Design system
 
-Storefront and admin share one design system, **Mavera**: 241 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 30 documented components, each a typed React file with its props written into its guideline from the code. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See it live on the [design system page](https://iakbasak.github.io/personalized-banner-engine/#/system), and read [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
+Storefront and admin share one design system, **Mavera**: 248 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 33 documented components, each a typed React file with its props written into its guideline from the code. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See it live on the [design system page](https://iakbasak.github.io/personalized-banner-engine/#/system), and read [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
 
 ![Design system page: token counts, colour swatches with usage notes, type styles and live component specimens](docs/screenshots/design-system.png)
 
@@ -79,7 +79,7 @@ Mavera is written so that an AI agent can build from it without guessing. Open t
 
 - *"Design a page that shows which shoppers opted out."* uses [mavera-design-screen](.claude/skills/mavera-design-screen/SKILL.md)
 - *"Review the Cases page against Mavera."* uses [mavera-review-screen](.claude/skills/mavera-review-screen/SKILL.md)
-- *"Mavera needs a dialog."* uses [mavera-add-component](.claude/skills/mavera-add-component/SKILL.md)
+- *"Mavera needs a date picker."* uses [mavera-add-component](.claude/skills/mavera-add-component/SKILL.md)
 
 The agent chooses from [the component index](design/INDEX.md) and [seven recipes](design/recipes/README.md), and `npm run lint:system` stops it when it leaves the system. [How that works](DESIGN.md#made-for-people-and-for-ai).
 
@@ -170,7 +170,7 @@ src/
   data/                 catalogue, shoppers, rules, copy library, simulated metrics
   state/                store (route, rules, copy, consent) and hooks
   blocks/               ready-made combinations of components
-  components/           Mavera's 30 components, one guideline each in design/components/
+  components/           Mavera's 33 components, one guideline each in design/components/
   views/                storefront, the four admin pages and the design system page
 tests/                  design system tests: tokens, compiled CSS, token check, guidelines
 e2e/                    Playwright: storefront and admin flows, accessibility, overflow

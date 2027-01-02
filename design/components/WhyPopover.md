@@ -15,7 +15,7 @@ The *Why am I seeing this?* link under every personalised banner, and the small 
 |---|---|
 | Explaining the engine to a colleague | DecisionTrace |
 | Explaining a number in the admin | the hint in Panel or the note in StatCard |
-| A message that must be answered | there is no dialog in Mavera yet: propose one |
+| A message that must be answered | ConfirmDialog, if it can't be undone |
 
 ## In code
 

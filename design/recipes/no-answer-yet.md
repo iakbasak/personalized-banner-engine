@@ -21,4 +21,4 @@ Design these together with the page, not after it.
 - A zero or a percentage where the truth is "we don't know yet".
 - A disabled Button without its reason.
 
-The only waiting state so far is a disabled Button whose label says what is happening (*Drafting…*). Mavera has no skeleton, spinner or toast yet. If a screen needs one, propose it with the mavera-add-component skill.
+**While people wait:** a Button that is working is disabled and says so (*Drafting…*). Content on its way gets a Skeleton in its own shape. Mavera has no spinner, on purpose.

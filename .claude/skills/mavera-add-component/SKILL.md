@@ -1,6 +1,6 @@
 ---
 name: mavera-add-component
-description: Plans and adds a component, variant, block or token to the Mavera design system, guideline first, then code, registry and checks. Use when Mavera lacks something a screen needs, such as a dialog, a toast or a skeleton, or when asked to add, extend, rename or document a part of Mavera. To use what exists, use mavera-design-screen.
+description: Plans and adds a component, variant, block or token to the Mavera design system, guideline first, then code, registry and checks. Use when Mavera lacks something a screen needs, such as a date picker, an action menu or a file upload, or when asked to add, extend, rename or document a part of Mavera. To use what exists, use mavera-design-screen.
 ---
 
 # Add to Mavera

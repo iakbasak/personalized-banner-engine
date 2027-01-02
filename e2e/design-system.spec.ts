@@ -7,15 +7,15 @@ test('the design system page is built from the real tokens and components', asyn
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Mavera design system')
 
   // Numbers come from design/tokens.json and design/components, not from copy
-  await expect(page.locator('.kpi').filter({ hasText: 'Tokens' })).toContainText('241')
-  await expect(page.locator('.kpi').filter({ hasText: 'Components' })).toContainText('30')
+  await expect(page.locator('.kpi').filter({ hasText: 'Tokens' })).toContainText('248')
+  await expect(page.locator('.kpi').filter({ hasText: 'Components' })).toContainText('33')
 
   // Every colour token is shown once, with its usage note
-  await expect(page.locator('.sg-swatch')).toHaveCount(52)
+  await expect(page.locator('.sg-swatch')).toHaveCount(55)
   await expect(page.locator('.sg-swatch').filter({ has: page.locator('.sg-swatch__name', { hasText: /^info-soft$/ }) })).toContainText('Auto pill background')
 
   // Every component links to its guideline
-  await expect(page.locator('.sg-components li')).toHaveCount(30)
+  await expect(page.locator('.sg-components li')).toHaveCount(33)
   await expect(page.getByRole('link', { name: 'VariantCard' })).toHaveAttribute('href', /design\/components\/VariantCard\.md$/)
 
   // Specimens are live

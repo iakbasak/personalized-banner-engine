@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { checkCopy, LIMITS, passes } from '../engine/guardrails'
 import type { CopyVariant, Product } from '../engine/types'
 import { Button } from './Button'
+import { ConfirmDialog } from './ConfirmDialog'
 import { TextField } from './FormField'
 import { StatusPill, type Status } from './StatusPill'
 
@@ -23,10 +25,13 @@ interface VariantCardProps {
   onChange: (patch: Partial<CopyVariant>) => void
   /** Copies live or paused copy into a new draft. Live copy itself never changes. */
   onDraftFrom: () => void
+  /** Called once the person has confirmed: the card asks by itself. Only rejected copy can be deleted. */
+  onDelete: () => void
 }
 
 /** One variant of a copy set: its fields, checks and the only actions that change its status. Guideline: design/components/VariantCard.md. */
-export function VariantCard({ variant: v, product, open, onToggle, onChange, onDraftFrom }: VariantCardProps) {
+export function VariantCard({ variant: v, product, open, onToggle, onChange, onDraftFrom, onDelete }: VariantCardProps) {
+  const [asking, setAsking] = useState(false)
   const checks = checkCopy(v, product)
   const ok = passes(checks)
   const editable = v.status === 'pending'
@@ -98,12 +103,32 @@ export function VariantCard({ variant: v, product, open, onToggle, onChange, onD
               </>
             )}
             {v.status === 'rejected' && (
-              <Button variant="quiet" onClick={() => onChange({ status: 'pending' })}>
-                Move back to review
-              </Button>
+              <>
+                <Button variant="quiet" onClick={() => onChange({ status: 'pending' })}>
+                  Move back to review
+                </Button>
+                <Button variant="quiet" onClick={() => setAsking(true)}>
+                  Delete draft
+                </Button>
+              </>
             )}
           </div>
         </div>
+      )}
+
+      {asking && (
+        <ConfirmDialog
+          title="Delete this draft?"
+          confirmLabel="Delete draft"
+          cancelLabel="Keep draft"
+          onCancel={() => setAsking(false)}
+          onConfirm={() => {
+            setAsking(false)
+            onDelete()
+          }}
+        >
+          “{v.headline}” will be gone for good. What shoppers see doesn’t change.
+        </ConfirmDialog>
       )}
     </article>
   )

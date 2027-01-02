@@ -9,6 +9,7 @@ import { PromoCard } from '../components/PromoCard'
 import { QuizPanel } from '../components/QuizPanel'
 import { SectionTabs } from '../components/SectionTabs'
 import { SiteHeader } from '../components/SiteHeader'
+import { useToast } from '../components/useToast'
 import { WhyPopover } from '../components/WhyPopover'
 import { BEST_SELLERS, productById, products } from '../data/catalog'
 import { filterProducts, noFilter, type ProductFilter } from '../data/productFilter'
@@ -25,7 +26,7 @@ export function Storefront() {
   const { decision, copy, slides } = useBanner(shopper, page)
   // The product type picked in the Shop menu, kept until its category opens.
   const [opening, setOpening] = useState<{ page: PageContext; kind: string | null; n: number }>({ page, kind: null, n: 0 })
-  const [said, setSaid] = useState('')
+  const toast = useToast()
 
   const open = (next: PageContext, kind: string | null = null) => {
     setOpening((o) => ({ page: next, kind, n: o.n + 1 }))
@@ -33,7 +34,7 @@ export function Storefront() {
   }
   const add = (ids: string[]) => {
     addToBag(ids)
-    setSaid(`${ids.map((id) => productById.get(id)!.title).join(', ')}: ${t.added[lang]}`)
+    toast(ids.length === 1 ? `${productById.get(ids[0])!.title} ${t.inBag[lang]}` : `${ids.length} ${t.manyInBag[lang]}`)
   }
   const kind = opening.page === page ? opening.kind : null
   const parts = { shopper, decision, slides, lang, onAdd: add }
@@ -43,9 +44,6 @@ export function Storefront() {
       <div className="store" lang={lang}>
         <SiteHeader page={page} homeHref={`#/store/${shopperId}/home`} lang={lang} bagCount={bag.length} onOpen={open} />
         <h1 className="sr-only">{page === 'home' ? 'Mavera' : pageLabels[page][lang]}</h1>
-        <p className="sr-only" role="status">
-          {said}
-        </p>
 
         {page === 'home' ? <Home {...parts} onShopAll={() => open('lips')} /> : <Category key={`${page}:${opening.n}`} {...parts} page={page} kind={kind} />}
 
