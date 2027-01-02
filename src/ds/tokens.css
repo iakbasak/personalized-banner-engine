@@ -146,6 +146,8 @@
   --promo-preview: 260px;
   --popover-width: 340px;
   --dialog-width: 420px;
+  --menu-width: 208px;
+  --tooltip-max: 240px;
   --tooltip-width: 160px;
   --control-xs: 22px;
   --control-sm: 28px;
@@ -233,6 +235,7 @@
   --duration-pulse: 1.6s;
   --delay-nudge: 600ms;
   --delay-skeleton: 300ms;
+  --delay-tooltip: 400ms;
   --ease-standard: ease;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in-out: ease-in-out;

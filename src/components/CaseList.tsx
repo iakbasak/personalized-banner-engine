@@ -70,7 +70,7 @@ interface EditorProps {
   title: string
   /** One sentence on what this thing is or does. */
   intro?: ReactNode
-  /** On the right of the title: the Switch or the StatusPill. Both fit side by side when a thing is switched on and off and also has a state. */
+  /** On the right of the title: the Switch or the StatusPill. Both fit side by side when a thing is switched on and off and also has a state. An ActionMenu for the whole item comes last. */
   status?: ReactNode
   /** Buttons for the whole item, in a row at the bottom: one main action, quiet ones after it. */
   actions?: ReactNode

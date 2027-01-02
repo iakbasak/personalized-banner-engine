@@ -49,6 +49,7 @@ VariantCard
   - *Paused*: **Go live again** or **Edit as a new draft**.
   - *Rejected*: **Move back to review**, or **Delete draft**. The card asks first with a ConfirmDialog; `onDelete` runs only after a yes. Live and paused copy can't be deleted.
 - **After every change of status** the page shows a Toast with Undo.
+- **Length and missing text** show under the field itself, as FormField errors, not in the list of checks.
 - **Checks** list each guardrail with ✓ in `positive` or ✕ in `negative` and the reason, so the result never relies on colour alone.
 - Variants are grouped by language under a heading with the LanguageFlag, the language and a count.
 - **Keyboard:** Tab reaches the summary row, Enter or Space folds and unfolds it; the fields and Buttons follow in reading order.

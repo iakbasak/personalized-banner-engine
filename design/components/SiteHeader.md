@@ -45,6 +45,6 @@ Icon
 - `store__bar` is a three-column grid in the `container` column, `space-4` block padding, a `line` hairline under it.
 - Wordmark: `font-display`, `text-wordmark`, tracking-tighter. The name set in Young Serif is the logo; there is no drawn mark.
 - Navigation: `text-md`, weight-medium, `space-8` apart; the current page and the open Shop menu carry a `stroke-regular` ink underline.
-- Icons: 20px line icons on a 24px grid in `control-md` hit areas.
+- Icons: 20px line icons on a 24px grid in `control-md` hit areas, each with its name in a Tooltip.
 - **Bag:** how many products are in it, as a small inverse pill on the icon and in its label ("Bag, 2 products"). Nothing when it is empty.
 - Under 700px the navigation drops to its own scrolling row.

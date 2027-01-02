@@ -13,6 +13,7 @@ A short question in front of the page, before something that can't be undone.
 
 | When you need | Use |
 |---|---|
+| A list of actions to pick from | ActionMenu |
 | A step that can be taken back | just do it, and offer Undo in a Toast |
 | Saying that something is done | Toast |
 | Something a person must fix or decide later | AttentionCallout |

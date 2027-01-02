@@ -6,6 +6,7 @@ import { useStore } from '../state/useStore'
 import { Button } from './Button'
 import { ConfirmDialog } from './ConfirmDialog'
 import { SegmentedControl } from './SegmentedControl'
+import { Tooltip } from './Tooltip'
 import { useToast } from './useToast'
 
 /** Switching shopper opens the category where their strongest suggestion lives (Emma → lips, Olivia → eyes). No suggestion → home. */
@@ -39,16 +40,12 @@ export function AppBar() {
           <nav className="shoppers" aria-label="Shopping as">
             <span className="shoppers__label">Shopping as</span>
             {s.shoppers.map((p) => (
-              <button
-                key={p.id}
-                title={p.summary}
-                className={p.id === s.shopperId ? 'is-active' : ''}
-                aria-current={p.id === s.shopperId}
-                onClick={() => s.go({ shopperId: p.id, page: landingPage(p, s.rules) })}
-              >
-                {p.name}
-                {!p.consent && <span className="shoppers__flag" aria-label="personalisation off" />}
-              </button>
+              <Tooltip key={p.id} text={p.summary}>
+                <button className={p.id === s.shopperId ? 'is-active' : ''} aria-current={p.id === s.shopperId} onClick={() => s.go({ shopperId: p.id, page: landingPage(p, s.rules) })}>
+                  {p.name}
+                  {!p.consent && <span className="shoppers__flag" aria-label="personalisation off" />}
+                </button>
+              </Tooltip>
             ))}
           </nav>
         )}

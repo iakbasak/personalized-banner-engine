@@ -17,6 +17,7 @@ export interface Store extends Route {
   setLang: (l: Lang) => void
   rules: CaseRule[]
   updateRule: (id: CaseRule['id'], patch: Partial<CaseRule>) => void
+  setRules: Dispatch<SetStateAction<CaseRule[]>>
   copy: CopyEntry[]
   setCopy: Dispatch<SetStateAction<CopyEntry[]>>
   shoppers: Shopper[]

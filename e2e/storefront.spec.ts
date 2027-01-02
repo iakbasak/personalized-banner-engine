@@ -74,3 +74,28 @@ test('a filter with no match says so and can be cleared', async ({ page }) => {
   await expect(page.locator('.card').first()).toBeVisible()
   await expect(empty).toBeHidden()
 })
+
+test('an icon button names itself to the keyboard and the mouse', async ({ page, isMobile }) => {
+  await page.goto('#/store/emma/lips')
+  const tip = page.getByRole('tooltip')
+  await page.getByRole('link', { name: 'Mavera', exact: true }).focus()
+  const search = page.getByRole('button', { name: 'Search' })
+  for (let i = 0; i < 12 && !(await search.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('Tab')
+  await expect(tip).toHaveText('Search')
+  const box = (await tip.boundingBox())!
+  expect(box.x).toBeGreaterThanOrEqual(0)
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width)
+  await page.keyboard.press('Escape')
+  await expect(tip).toHaveCount(0)
+  await expect(search).toBeFocused()
+
+  if (isMobile) return
+  await page.getByRole('button', { name: /^Bag/ }).hover()
+  await expect(tip).toHaveText('Bag, 0 products')
+  // The pointer can move onto it
+  await tip.hover()
+  await page.waitForTimeout(300)
+  await expect(tip).toBeVisible()
+  await page.mouse.move(5, 400)
+  await expect(tip).toHaveCount(0)
+})

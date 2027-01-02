@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { EmptyState } from './EmptyState'
+import { Tooltip } from './Tooltip'
 import { SortTh, type SortState } from './SortTh'
 
 export type { SortState } from './SortTh'
@@ -13,7 +14,7 @@ export interface Column<Row> {
   /** Right-aligned with tabular figures: numbers, money, dates. */
   numeric?: boolean
   sortable?: boolean
-  /** Explains the head, in a tooltip. */
+  /** Explains the head, in a Tooltip. */
   title?: string
   /** A share of the width, such as 36%. When one column has it, the table keeps its widths and long text clips. */
   width?: string
@@ -81,8 +82,14 @@ export function DataTable<Row, K extends string = string>({ label, columns, rows
                 {c.label}
               </SortTh>
             ) : (
-              <th key={c.key} scope="col" role="columnheader" className={c.numeric ? 'num' : undefined} title={c.title}>
-                {c.label}
+              <th key={c.key} scope="col" role="columnheader" className={c.numeric ? 'num' : undefined}>
+                {c.title ? (
+                  <Tooltip text={c.title}>
+                    <span tabIndex={0}>{c.label}</span>
+                  </Tooltip>
+                ) : (
+                  c.label
+                )}
               </th>
             ),
           )}
@@ -118,8 +125,8 @@ export function DataTable<Row, K extends string = string>({ label, columns, rows
   )
 }
 
-/** A value with a second, muted line under it. `clip` keeps each to one line, with the full text in a tooltip. */
-export function TwoLines({ children, sub, clip }: { children: ReactNode; sub?: ReactNode; /** One line each, with the full text in a tooltip. */ clip?: boolean }) {
+/** A value with a second, muted line under it. `clip` keeps each to one line, with the full text in the browser’s own tip. */
+export function TwoLines({ children, sub, clip }: { children: ReactNode; sub?: ReactNode; /** One line each, with the full text in the browser’s own tip. */ clip?: boolean }) {
   const tip = (x: ReactNode) => (clip && typeof x === 'string' ? x : undefined)
   return (
     <>

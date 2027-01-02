@@ -15,7 +15,7 @@ A short list of things that need a person, shown only when there is at least one
 | When you need | Use |
 |---|---|
 | Good news or a confirmation | Toast, or nothing when a changed StatusPill already says it |
-| One field's error | FormField, with the message beside the field |
+| One field's error | FormField, which shows the message under the field |
 | A single row's state | StatusPill in that row |
 
 ## In code

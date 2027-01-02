@@ -17,6 +17,8 @@ const TextIcon = () => (
   </svg>
 )
 
+const missing = (text: string, error: string) => (text.trim() ? undefined : error)
+
 interface VariantCardProps {
   variant: CopyVariant
   product: Product
@@ -55,13 +57,14 @@ export function VariantCard({ variant: v, product, open, onToggle, onChange, onD
 
       {open && (
         <div className="variant__body" id={id}>
-          <TextField label="Headline" value={v.headline} limit={LIMITS.headline} readOnly={!editable} onChange={edit('headline')} />
-          <TextField label="Body" value={v.body} limit={LIMITS.body} readOnly={!editable} onChange={edit('body')} multiline />
-          <TextField label="Button" value={v.cta} limit={LIMITS.cta} readOnly={!editable} onChange={edit('cta')} />
+          <TextField label="Headline" value={v.headline} limit={LIMITS.headline} error={missing(v.headline, 'Write a headline.')} readOnly={!editable} onChange={edit('headline')} />
+          <TextField label="Body" value={v.body} limit={LIMITS.body} error={missing(v.body, 'Write the body.')} readOnly={!editable} onChange={edit('body')} multiline />
+          <TextField label="Button" value={v.cta} limit={LIMITS.cta} error={missing(v.cta, 'Write what the button does.')} readOnly={!editable} onChange={edit('cta')} />
 
           <ul className="checks-list">
             {checks
-              .filter((c) => !c.ok || !c.rule.startsWith('length'))
+              // Each field says its own length
+              .filter((c) => !c.rule.startsWith('length'))
               .map((c) => (
                 <li key={c.rule} className={c.ok ? 'is-ok' : 'is-fail'}>
                   <span aria-hidden="true">{c.ok ? '✓' : '✕'}</span> {c.message}

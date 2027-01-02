@@ -5,6 +5,7 @@ import { PAGES, pageLabels } from '../state/pages'
 import { Icon } from './Icon'
 import { icons } from './icons'
 import { MegaMenu } from './MegaMenu'
+import { Tooltip } from './Tooltip'
 
 interface SiteHeaderProps {
   page: PageContext
@@ -20,6 +21,7 @@ interface SiteHeaderProps {
 /** The store's header, once at the top of every store page. Guideline: design/components/SiteHeader.md. */
 export function SiteHeader({ page, homeHref, lang, bagCount, onOpen }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const bag = `Bag, ${bagCount} ${bagCount === 1 ? 'product' : 'products'}`
   const close = () => setMenuOpen(false)
   const open = (p: PageContext, kind: string | null = null) => {
     close()
@@ -53,20 +55,26 @@ export function SiteHeader({ page, homeHref, lang, bagCount, onOpen }: SiteHeade
           {menuOpen && <MegaMenu lang={lang} onPick={open} onClose={close} />}
         </nav>
         <div className="store__icons">
-          <button className="icon-btn" aria-label="Search">
-            <Icon d={icons.search} />
-          </button>
-          <button className="icon-btn" aria-label="Account">
-            <Icon d={icons.user} />
-          </button>
-          <button className="icon-btn" aria-label={`Bag, ${bagCount} ${bagCount === 1 ? 'product' : 'products'}`}>
-            <Icon d={icons.bag} />
-            {bagCount > 0 && (
-              <span className="icon-btn__count" aria-hidden="true">
-                {bagCount}
-              </span>
-            )}
-          </button>
+          <Tooltip text="Search">
+            <button className="icon-btn" aria-label="Search">
+              <Icon d={icons.search} />
+            </button>
+          </Tooltip>
+          <Tooltip text="Account">
+            <button className="icon-btn" aria-label="Account">
+              <Icon d={icons.user} />
+            </button>
+          </Tooltip>
+          <Tooltip text={bag}>
+            <button className="icon-btn" aria-label={bag}>
+              <Icon d={icons.bag} />
+              {bagCount > 0 && (
+                <span className="icon-btn__count" aria-hidden="true">
+                  {bagCount}
+                </span>
+              )}
+            </button>
+          </Tooltip>
         </div>
       </div>
     </header>

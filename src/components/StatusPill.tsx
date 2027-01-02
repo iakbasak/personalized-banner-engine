@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Tooltip } from './Tooltip'
 
 const looks = {
   /** Shoppers see it now. */
@@ -27,16 +28,17 @@ interface StatusPillProps {
   children: ReactNode
   /** Says what a bare count means: "3 waiting for review". */
   label?: string
-  /** The reason behind the status, as a tooltip. */
+  /** The reason behind the status, in a Tooltip. The pill then takes focus, so the keyboard reaches it. */
   title?: string
 }
 
 export function StatusPill({ status, children, label, title }: StatusPillProps) {
-  return (
-    <span className={`pill${looks[status]}`} aria-label={label} title={title}>
+  const pill = (
+    <span className={`pill${looks[status]}`} aria-label={label} tabIndex={title ? 0 : undefined}>
       {children}
     </span>
   )
+  return title ? <Tooltip text={title}>{pill}</Tooltip> : pill
 }
 
 /** The compact form for dense lists. Only beside a legend that names the colours. */

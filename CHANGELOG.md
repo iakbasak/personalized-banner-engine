@@ -11,13 +11,15 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 ### Added
 
 - **ConfirmDialog**, **Toast** and **Skeleton**, and a `danger` variant of Button that only a ConfirmDialog shows. In the benchmark, all four runs of the delete task named the missing dialog. Seven tokens: `negative-strong`, `on-negative`, `scrim`, `dialog-width`, `z-toast`, `duration-pulse`, `delay-skeleton`.
-- In Copy, a rejected draft can be deleted, and every change of status can be undone. *Reset demo* asks first.
+- **Tooltip** and **ActionMenu**, a guideline for **EmptyState**, and errors in FormField: the field checks its own limits, says how to fix the value, and keeps the last good one in use. Three tokens: `menu-width`, `tooltip-max`, `delay-tooltip`.
+- In Cases, a case can be moved up or down, with Undo, and reset on its own.
+- In Copy, a rejected draft can be deleted, and every change of status can be undone. _Reset demo_ asks first.
 
 ### Storefront and admin
 
-- *Add to bag* works, on phones too, and the header counts the bag. A banner button that says *Add to bag* does it, and the home banner leads to its product's category.
+- _Add to bag_ works, on phones too, and the header counts the bag. A banner button that says _Add to bag_ does it, and the home banner leads to its product's category.
 - On a phone every table row stands on its own, with the column names as labels. Before, half the columns were off-screen.
-- The home page has an `h1`. *Clear filters* stands under an empty grid.
+- The home page has an `h1`. _Clear filters_ stands under an empty grid.
 
 ### Made for AI
 
@@ -55,13 +57,13 @@ The first release. Built between 15 and 17 December 2026.
 
 - Home with the personalised hero slider, product tabs, a routine bundle and a shade quiz.
 - Category pages that open with a vertical personalised banner.
-- *Why am I seeing this?* with the signal, its timing, the data used and an opt-out.
+- _Why am I seeing this?_ with the signal, its timing, the data used and an opt-out.
 
 ### Admin
 
-- Overview: date range, *Needs attention*, stat cards against a 10% holdout, daily trend, sortable table by case with bar tooltips.
+- Overview: date range, _Needs attention_, stat cards against a 10% holdout, daily trend, sortable table by case with bar tooltips.
 - Preview: every shopper on every page, rendered with the real components.
-- Cases: compact rule editor, *Who gets it right now* with the selected shopper's banner.
+- Cases: compact rule editor, _Who gets it right now_ with the selected shopper's banner.
 - Copy: a library of every case × product, with search, status filter, live EN/TR preview and a review gate.
 
 ### Design system

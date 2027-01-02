@@ -19,6 +19,7 @@ Pill-shaped action button: one main action per view, quiet for everything beside
 | Picking any number of many | ChoiceChips |
 | The call to action on a banner | `promo__cta` or `slide__cta`, part of PersonalisedBanner |
 | Asking before something that can't be undone | ConfirmDialog, which brings its own Buttons |
+| Three or more less-used actions on one thing | ActionMenu |
 | A list of things that need a person | the AttentionCallout block, which brings its own Buttons |
 
 ## Pick a variant

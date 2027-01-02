@@ -77,6 +77,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setLang,
     rules,
     updateRule: (id, patch) => setRules((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r))),
+    setRules,
     copy,
     setCopy,
     shoppers,

@@ -107,8 +107,8 @@ describe('documentation', () => {
   const designMd = read('DESIGN.md')
   const brandBook = read('design/README.md')
 
-  it('has a guideline for 33 components', () => {
-    expect(components.length).toBe(33)
+  it('has a guideline for 36 components', () => {
+    expect(components.length).toBe(36)
   })
 
   it.each(components)('%s has a guideline with a title, and is listed in DESIGN.md and the brand book', (name) => {

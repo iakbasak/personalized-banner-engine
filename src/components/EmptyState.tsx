@@ -9,7 +9,7 @@ interface EmptyStateProps {
   action?: ReactNode
 }
 
-/** Says why there is nothing to show, and what to do. Recipe: design/recipes/no-answer-yet.md. */
+/** Says why there is nothing to show, and what to do. Guideline: design/components/EmptyState.md. */
 export function EmptyState({ title, children, action }: EmptyStateProps) {
   if (!title)
     return (
