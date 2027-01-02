@@ -43,7 +43,7 @@ Claude Sonnet 5.6, four tasks, two runs per task on each version: 16 runs.
 - The script flagged one hand-made surface in *before*. It was Mavera's own empty state, in a place the script hadn't visited, so the table doesn't count it.
 - Nobody rated how the pages look, and no merchandiser used them.
 
-Since then, the gaps the agents named have been closed: an action row in the Editor, *Clear filters* under an empty grid, statuses for an experiment, and a phone layout for AttentionCallout. Those changes came after the test and were not measured.
+Since then, the gaps the agents named have been closed: an action row in the Editor, *Clear filters* under an empty grid, statuses for an experiment, and a phone layout for AttentionCallout. The confirmation dialog, a danger button and Undo have been added too. Those changes came after the test and were not measured.
 
 ## How it works
 

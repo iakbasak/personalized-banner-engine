@@ -1,5 +1,5 @@
 {
-  "$description": "Mavera: 184 of 241 tokens, in the Design Tokens Community Group format. Generated from tokens.json by npm run tokens. Left out, because the format has no unit for them: tracking-tight, tracking-tighter, tracking-display, tracking-hero, measure, slide-inset, slide-dots-bottom, slide-radius, slide-tag-text, slide-tag-pad-y, slide-tag-pad-x, slide-headline, slide-gap, slide-cta-gap, slide-cta-text, slide-cta-pad-y, slide-cta-pad-x, slide-chip-inset, slide-chip-pad, slide-chip-gap, slide-thumb, slide-chip-text, slide-chip-sub, slide-chip-end, slide-go, slide-go-icon, slide-shadow, slide-m-pad-top, slide-m-pad-x, slide-m-pad-bottom, slide-m-tag-text, slide-m-tag-pad-y, slide-m-tag-pad-x, slide-m-headline, slide-m-gap, slide-m-cta-text, slide-m-cta-pad-y, slide-m-cta-pad-x, slide-m-cta-gap, slide-m-stage, slide-m-chip-pad, slide-m-chip-gap, slide-m-thumb, slide-m-chip-text, slide-m-chip-sub, slide-m-chip-end, slide-m-go, slide-m-go-icon, slide-m-dots-top, slide-m-dots-end, tilt-promo, tilt-anchor, tilt-sm, tilt-md, turn-caret, turn-flip, blur-glass.",
+  "$description": "Mavera: 191 of 248 tokens, in the Design Tokens Community Group format. Generated from tokens.json by npm run tokens. Left out, because the format has no unit for them: tracking-tight, tracking-tighter, tracking-display, tracking-hero, measure, slide-inset, slide-dots-bottom, slide-radius, slide-tag-text, slide-tag-pad-y, slide-tag-pad-x, slide-headline, slide-gap, slide-cta-gap, slide-cta-text, slide-cta-pad-y, slide-cta-pad-x, slide-chip-inset, slide-chip-pad, slide-chip-gap, slide-thumb, slide-chip-text, slide-chip-sub, slide-chip-end, slide-go, slide-go-icon, slide-shadow, slide-m-pad-top, slide-m-pad-x, slide-m-pad-bottom, slide-m-tag-text, slide-m-tag-pad-y, slide-m-tag-pad-x, slide-m-headline, slide-m-gap, slide-m-cta-text, slide-m-cta-pad-y, slide-m-cta-pad-x, slide-m-cta-gap, slide-m-stage, slide-m-chip-pad, slide-m-chip-gap, slide-m-thumb, slide-m-chip-text, slide-m-chip-sub, slide-m-chip-end, slide-m-go, slide-m-go-icon, slide-m-dots-top, slide-m-dots-end, tilt-promo, tilt-anchor, tilt-sm, tilt-md, turn-caret, turn-flip, blur-glass.",
   "color": {
     "surface": {
       "$type": "color",
@@ -278,6 +278,20 @@
       },
       "$description": "Halo around numbered spots on the routine image."
     },
+    "scrim": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0706,
+          0.0706,
+          0.0706
+        ],
+        "alpha": 0.48,
+        "hex": "#121212"
+      },
+      "$description": "Veil over the page behind a ConfirmDialog."
+    },
     "inverse-ghost": {
       "$type": "color",
       "$value": {
@@ -492,6 +506,32 @@
         "hex": "#fdecea"
       },
       "$description": "Fill of negative pills."
+    },
+    "negative-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5608,
+          0.1098,
+          0.0745
+        ],
+        "hex": "#8f1c13"
+      },
+      "$description": "Hover and pressed fill of the danger button."
+    },
+    "on-negative": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Text on negative fills: the danger button (6.6:1, 9:1 on negative-strong)."
     },
     "warning": {
       "$type": "color",
@@ -1771,6 +1811,14 @@
       },
       "$description": "Why am I seeing this? popover."
     },
+    "dialog-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 420,
+        "unit": "px"
+      },
+      "$description": "A ConfirmDialog. Narrower than a line of text should be, so the question reads at a glance."
+    },
     "tooltip-width": {
       "$type": "dimension",
       "$value": {
@@ -2039,6 +2087,14 @@
       },
       "$description": "One pulse of the trace chip's nudge (it runs twice, then stops)."
     },
+    "duration-pulse": {
+      "$type": "duration",
+      "$value": {
+        "value": 1.6,
+        "unit": "s"
+      },
+      "$description": "One slow fade of a Skeleton."
+    },
     "delay-nudge": {
       "$type": "duration",
       "$value": {
@@ -2046,6 +2102,14 @@
         "unit": "ms"
       },
       "$description": "Wait before the nudge starts."
+    },
+    "delay-skeleton": {
+      "$type": "duration",
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "$description": "Wait before a Skeleton shows, so a quick load never flashes one."
     }
   },
   "easing": {
@@ -2115,6 +2179,11 @@
       "$type": "number",
       "$value": 20,
       "$description": "Why am I seeing this? and chart tooltips."
+    },
+    "z-toast": {
+      "$type": "number",
+      "$value": 50,
+      "$description": "A Toast: above popovers, under the decision trace."
     },
     "z-trace": {
       "$type": "number",

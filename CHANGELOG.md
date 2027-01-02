@@ -8,6 +8,11 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 - `benchmark/`: four tasks, 16 runs by an AI agent before and after the changes below, a scorer that judges the page in a browser, and every result, including where nothing improved.
 
+### Added
+
+- **ConfirmDialog**, **Toast** and **Skeleton**, and a `danger` variant of Button that only a ConfirmDialog shows. In the benchmark, all four runs of the delete task named the missing dialog. Seven tokens: `negative-strong`, `on-negative`, `scrim`, `dialog-width`, `z-toast`, `duration-pulse`, `delay-skeleton`.
+- In Copy, a rejected draft can be deleted, and every change of status can be undone. *Reset demo* asks first.
+
 ### Storefront and admin
 
 - *Add to bag* works, on phones too, and the header counts the bag. A banner button that says *Add to bag* does it, and the home banner leads to its product's category.

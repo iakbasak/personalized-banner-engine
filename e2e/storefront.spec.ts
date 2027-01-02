@@ -41,7 +41,11 @@ test('Add to bag works from a card and from the routine, and the header counts i
   await add.focus()
   await add.press('Enter')
   await expect(page.getByRole('button', { name: 'Bag, 1 product', exact: true })).toBeVisible()
-  await expect(page.getByRole('status')).toContainText('added to your bag')
+  await expect(page.getByRole('status')).toContainText('in your bag')
+  // It never sits on or under the decision trace
+  const [toast, trace] = [await page.locator('.toast').boundingBox(), await page.locator('.trace').boundingBox()]
+  const apart = toast!.y + toast!.height <= trace!.y || trace!.y + trace!.height <= toast!.y
+  expect(apart).toBe(true)
   await page.locator('.bundle button').click()
   await expect(page.getByRole('button', { name: 'Bag, 1 product', exact: true })).toBeHidden()
 })

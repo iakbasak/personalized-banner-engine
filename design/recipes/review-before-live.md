@@ -7,6 +7,7 @@ For anything AI or a person writes that shoppers will see. Working example: `src
 3. **Checks run while typing.** Each says what is wrong in words, with ✓ or ✕.
 4. **Two Buttons:** *Approve and go live*, and a quiet *Reject*. Approve stays disabled until every check passes, and the reason is beside it.
 5. **Live copy is read-only.** *Edit as a new draft* copies it, *Take offline* pauses it.
+6. **Every change of status can be taken back:** a Toast says what is true now and offers Undo. Only deleting a rejected draft asks first, with a ConfirmDialog.
 
 **When AI writes**
 

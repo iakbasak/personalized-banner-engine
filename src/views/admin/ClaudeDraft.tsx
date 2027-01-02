@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Button } from '../../components/Button'
+import { Skeleton } from '../../components/Skeleton'
+import { useToast } from '../../components/useToast'
 import { productById } from '../../data/catalog'
 import { buildUserPrompt, MODEL, parseCopy, SYSTEM_PROMPT } from '../../engine/prompt'
 import type { CaseType, CopyVariant, Lang, Product } from '../../engine/types'
@@ -12,6 +14,7 @@ export function ClaudeDraft({ caseId, productId, anchor, onDraft, nextId }: { ca
   const [apiKey, setApiKey] = useState('')
   const [lang, setLang] = useState<Lang>('en')
   const [state, setState] = useState<{ busy: boolean; error?: string }>({ busy: false })
+  const toast = useToast()
   const product = productById.get(productId)!
 
   async function draft() {
@@ -36,6 +39,7 @@ export function ClaudeDraft({ caseId, productId, anchor, onDraft, nextId }: { ca
       if (!res.ok) throw new Error(data?.error?.message ?? `Request failed (${res.status})`)
       const out = parseCopy(data.content?.[0]?.text ?? '')
       onDraft({ id: nextId(lang), lang, ...out, status: 'pending', source: 'claude' })
+      toast('A new draft is waiting for review')
       setState({ busy: false })
     } catch (e) {
       setState({ busy: false, error: e instanceof Error ? e.message : String(e) })
@@ -59,6 +63,7 @@ export function ClaudeDraft({ caseId, productId, anchor, onDraft, nextId }: { ca
           {state.busy ? 'Drafting…' : 'Draft variant'}
         </Button>
       </div>
+      {state.busy && <Skeleton label="Claude is writing a draft" shape="text" />}
       {state.error && (
         <p className="error" role="alert">
           {state.error}

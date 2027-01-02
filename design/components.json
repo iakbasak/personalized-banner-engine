@@ -5,7 +5,7 @@
     "files": ["src/components/Button.tsx"],
     "replaces": ["button"],
     "props": {
-      "variant": ["system", "quiet", "storefront"],
+      "variant": ["system", "quiet", "danger", "storefront"],
       "size": ["small", "medium", "large"]
     },
     "locked": ["background", "color", "padding", "border-radius", "min-height"],
@@ -379,5 +379,30 @@
     "import": "src/components/WhyPopover",
     "files": ["src/components/WhyPopover.tsx"],
     "example": "<WhyPicture lang=\"en\" />"
+  },
+  "ConfirmDialog": {
+    "usage": "Asks before something that can't be undone. For a step that can be taken back, use Toast with Undo. Guide: design/components/ConfirmDialog.md",
+    "import": "src/components/ConfirmDialog",
+    "files": ["src/components/ConfirmDialog.tsx"],
+    "owns": ["dialog"],
+    "replaces": ["dialog"],
+    "example": "<ConfirmDialog title=\"Delete this draft?\" confirmLabel=\"Delete draft\" cancelLabel=\"Keep draft\" onConfirm={remove} onCancel={close}>It will be gone for good.</ConfirmDialog>"
+  },
+  "Toast": {
+    "usage": "Says that a press worked, with Undo when it can be taken back. Call useToast(); never for an error. Guide: design/components/Toast.md",
+    "import": "src/components/Toast",
+    "files": ["src/components/Toast.tsx"],
+    "owns": ["toast", "toasts"],
+    "example": "<Toast message=\"Copy is offline\" onUndo={putBack} onClose={close} />"
+  },
+  "Skeleton": {
+    "usage": "Holds the place of products, rows or text while they load. Not for a Button that is working. Guide: design/components/Skeleton.md",
+    "import": "src/components/Skeleton",
+    "files": ["src/components/Skeleton.tsx"],
+    "owns": ["skeleton"],
+    "props": {
+      "shape": ["products", "rows", "text"]
+    },
+    "example": "<Skeleton shape=\"products\" label=\"Loading products\" />"
   }
 }

@@ -27,6 +27,8 @@
     {"text": "positive", "on": "positive-soft", "min": 4.5, "for": "Live pill"},
     {"text": "negative", "on": "surface", "min": 4.5, "for": "text"},
     {"text": "negative", "on": "negative-soft", "min": 4.5, "for": "Rejected pill"},
+    {"text": "on-negative", "on": "negative", "min": 4.5, "for": "danger button"},
+    {"text": "on-negative", "on": "negative-strong", "min": 4.5, "for": "danger button, hover"},
     {"text": "warning", "on": "warning-soft", "min": 4.5, "for": "Needs review pill"},
     {"text": "info", "on": "info-soft", "min": 4.5, "for": "Auto pill"},
     {"text": "positive-on-inverse", "on": "surface-inverse-raised", "min": 4.5, "for": "Auto tag in the trace"},

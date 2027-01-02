@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react'
+import { createContext, useContext, type Dispatch, type SetStateAction } from 'react'
 import type { CaseRule, CopyEntry, Lang, PageContext, Shopper } from '../engine/types'
 
 export type View = 'store' | 'admin' | 'system'
@@ -18,7 +18,7 @@ export interface Store extends Route {
   rules: CaseRule[]
   updateRule: (id: CaseRule['id'], patch: Partial<CaseRule>) => void
   copy: CopyEntry[]
-  setCopy: (next: CopyEntry[]) => void
+  setCopy: Dispatch<SetStateAction<CopyEntry[]>>
   shoppers: Shopper[]
   setConsent: (shopperId: string, consent: boolean) => void
   /** Product ids in the bag, in the order they were added. */

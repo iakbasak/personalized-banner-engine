@@ -21,6 +21,7 @@
   --on-colour-faint: rgba(255, 255, 255, 0.5);
   --on-colour-ring: rgba(255, 255, 255, 0.6);
   --on-colour-halo: rgba(255, 255, 255, 0.35);
+  --scrim: rgba(18, 18, 18, 0.48);
   --inverse-ghost: rgba(255, 255, 255, 0.08);
   --inverse-ghost-strong: rgba(255, 255, 255, 0.16);
   --brand: #b3122e;
@@ -38,6 +39,8 @@
   --positive-on-inverse: #4ade80;
   --negative: #b42318;
   --negative-soft: #fdecea;
+  --negative-strong: #8f1c13;
+  --on-negative: #ffffff;
   --warning: #8a5300;
   --warning-soft: #fff6e6;
   --warning-line: #f2dfb5;
@@ -142,6 +145,7 @@
   --preview-pane: 360px;
   --promo-preview: 260px;
   --popover-width: 340px;
+  --dialog-width: 420px;
   --tooltip-width: 160px;
   --control-xs: 22px;
   --control-sm: 28px;
@@ -226,7 +230,9 @@
   --duration-slow: 200ms;
   --duration-enter: 180ms;
   --duration-nudge: 2.4s;
+  --duration-pulse: 1.6s;
   --delay-nudge: 600ms;
+  --delay-skeleton: 300ms;
   --ease-standard: ease;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-in-out: ease-in-out;
@@ -237,6 +243,7 @@
   --z-app-bar: 5;
   --z-skip: 10;
   --z-popover: 20;
+  --z-toast: 50;
   --z-trace: 60;
   --opacity-faint: 0.45;
   --opacity-disabled: 0.55;
