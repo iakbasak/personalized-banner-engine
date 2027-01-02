@@ -6,8 +6,8 @@ Mavera is the design system behind both faces of this project: the storefront a 
 
 | | |
 |---|---|
-| **248** tokens in 14 families, each with a usage note | **15** type styles in four groups |
-| **33** components, each with a guideline | **1** stylesheet, shared by the app and the design system |
+| **251** tokens in 14 families, each with a usage note | **15** type styles in four groups |
+| **36** components, each with a guideline | **1** stylesheet, shared by the app and the design system |
 | **0** raw values allowed, checked on every build | **4.5:1** minimum contrast for every text pair |
 
 ## Contents
@@ -118,12 +118,12 @@ Every colour, size, space, radius, line weight, font size, weight, duration, eas
 | `color` | 55 | `surface`, `surface-canvas`, `ink`, `ink-muted`, `brand`, `system`, `system-soft`, `positive`, `info`, `chart-reference` |
 | `text` | 39 | `text-sm` … `text-8xl`, `leading-*`, `weight-medium`, `tracking-display`, `measure` |
 | `fluid` | 45 | hero measures in container units: `slide-headline` (4.8cqi), `slide-chip-*`, `slide-m-*` |
-| `size` | 38 | `container`, `control-xs` … `control-2xl`, `icon-sm`, `field-number`, `preview-pane`, `list-width-wide` |
+| `size` | 40 | `container`, `control-xs` … `control-2xl`, `icon-sm`, `field-number`, `preview-pane`, `list-width-wide` |
 | `spacing` | 17 | a 4px base with half steps: `space-0-5`, `space-1`, `space-1-5` … `space-24` |
 | `shadow` | 11 | `shadow-raised`, `shadow-popover`, `shadow-trace`, `shadow-packshot-lg` |
 | `transform` | 9 | `tilt-promo`, `tilt-anchor`, `lift`, `turn-caret` |
 | `zIndex` | 9 | `z-raised` … `z-trace` |
-| `duration`, `easing` | 8 + 3 | `duration-fast`, `duration-enter`, `ease-out` |
+| `duration`, `easing` | 9 + 3 | `duration-fast`, `duration-enter`, `ease-out` |
 | `radius` | 6 | `radius-2xs` … `radius-lg`, `radius-pill` |
 | `opacity` | 4 | `opacity-faint`, `opacity-disabled`, `opacity-soft` |
 | `stroke` | 3 | `stroke-hair`, `stroke-regular`, `stroke-bold` |
@@ -251,6 +251,8 @@ Every component has a guideline in [`design/components/`](design/components): wh
 | QuizPanel | The shade finder on the home page |
 | Button | Every action, storefront and admin |
 | Toast | After *Add to bag*; in the admin, after every change of a copy variant, with Undo |
+| Tooltip | The header's icon buttons, the shopper picker, *Too early*, table heads, the decision trace |
+| EmptyState | A filter without a match in the store, Cases and Preview; *No custom copy yet* in Copy |
 | Skeleton | Copy: while Claude writes a draft. The demo's own data is in the page, so its grid and table shapes wait for a real backend |
 
 ### System UI
@@ -275,7 +277,8 @@ Every component has a guideline in [`design/components/`](design/components): wh
 | PreviewPane (with SplitView) | Cases: the selected shopper's banner beside the table |
 | NowPreview | Copy: the live banner in English and Turkish |
 | VariantCard | Copy: each variant, its checks and its actions |
-| ConfirmDialog | Copy: *Delete draft*; app bar: *Reset demo* |
+| ConfirmDialog | Copy: *Delete draft*; app bar: *Reset demo*; Cases: *Reset this case* |
+| ActionMenu | Cases: *Move up*, *Move down*, *Reset this case* |
 | LanguageFlag | Copy: language headings and NowPreview |
 | SearchField | Copy: finding a set among dozens |
 
@@ -289,6 +292,7 @@ Components define the states they can be in, and every one is designed, not left
 | Focus | `focus-ring`, plus a `system-soft` halo on inputs | every control |
 | Selected | lifted onto `surface` with `shadow-raised`, or tinted `system-tint` | SegmentedControl, CaseList, selectable rows |
 | Disabled | `surface-muted` ground and ink-muted text, with the reason beside it | *Approve and go live* until every check passes |
+| Error | `negative` border, and ✕ with the way to fix it under the field | a number outside its limits, a headline that is too long |
 | Read-only | `surface-subtle` field with a `line` border | live copy |
 | Empty | one sentence on what's missing and one action | *No custom copy yet*, no search results |
 | Not enough data | *Too early* instead of a number | cases under 3,000 impressions |

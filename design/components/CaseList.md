@@ -63,7 +63,7 @@ CaseListItem
 Editor
   title: string
   intro?: ReactNode // One sentence on what this thing is or does.
-  status?: ReactNode // On the right of the title: the Switch or the StatusPill. Both fit side by side when a thing is switched on and off and also has a state.
+  status?: ReactNode // On the right of the title: the Switch or the StatusPill. Both fit side by side when a thing is switched on and off and also has a state. An ActionMenu for the whole item comes last.
   actions?: ReactNode // Buttons for the whole item, in a row at the bottom: one main action, quiet ones after it.
   children: ReactNode
 
@@ -84,6 +84,7 @@ ListAndEditor
 ## Cases
 
 - `list-width` wide. **Priority chip** (`case-list__prio`): the case's priority as a small pill on the left: `surface` with a `line` ring, `text-xs`, weight-medium, tabular figures, `control-sm` minimum width. On the current item it turns `system-soft` with `system` text. *Off* pill on switched-off cases.
+- **More actions:** an ActionMenu after the Switch: *Move up* and *Move down*, which trade priorities with the neighbour and can be undone, and *Reset this case*, which asks first.
 - **Page layout:** two columns. The list runs down the left. On the right, everything starts on the same left edge: the editor card (`surface`, `radius-md`, `shadow-raised`, `space-6` padding; a head with title `text-2xl`, weight-semibold, description and the on/off Switch; then the rule in two compact FormField rows), and under it, `space-4` apart, a SplitView: the reach table and a PreviewPane.
 
 ## Copy library

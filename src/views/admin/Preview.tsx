@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ChoiceChips } from '../../components/ChoiceChips'
+import { Button } from '../../components/Button'
 import { EmptyState } from '../../components/EmptyState'
 import { Filter, FilterRow } from '../../components/FilterRow'
 import { Checkbox } from '../../components/FormField'
@@ -64,7 +65,21 @@ export function Preview() {
       </FilterRow>
 
       {cols.length === 0 ? (
-        <EmptyState>No page matches these filters. The home slider only runs on Home; category banners only on Lips, Eyes, Face and Prep &amp; set.</EmptyState>
+        <EmptyState
+          action={
+            <Button
+              variant="quiet"
+              onClick={() => {
+                setPages([])
+                setType('all')
+              }}
+            >
+              Clear filters
+            </Button>
+          }
+        >
+          No page matches these filters. The home slider only runs on Home; category banners only on Lips, Eyes, Face and Prep &amp; set.
+        </EmptyState>
       ) : (
         <PreviewTable shoppers={shoppers} pages={cols} onlyPersonal={onlyPersonal} onOpen={(shopperId, page) => go({ view: 'store', shopperId, page })} />
       )}

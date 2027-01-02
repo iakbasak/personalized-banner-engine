@@ -4,6 +4,7 @@ import { bannerPalette } from '../engine/color'
 import type { ResolvedCopy } from '../engine/copy'
 import type { Decision, Shopper, TraceStatus } from '../engine/types'
 import { useStore } from '../state/useStore'
+import { Tooltip } from './Tooltip'
 
 const statusLabel: Record<TraceStatus, string> = {
   selected: 'Shown',
@@ -186,9 +187,11 @@ export function DecisionTrace({ shopper, decision, copy, open, onOpenChange }: {
                       <figcaption>
                         <span className="trace__asset-head">
                           Image{' '}
-                          <span className="trace__auto" title="Picked by the engine from the catalogue, not by hand">
-                            Auto
-                          </span>
+                          <Tooltip text="Picked by the engine from the catalogue, not by hand">
+                            <span className="trace__auto" tabIndex={0}>
+                              Auto
+                            </span>
+                          </Tooltip>
                         </span>
                         <span className="trace__asset-meta">{product.id}.png</span>
                       </figcaption>
@@ -198,9 +201,11 @@ export function DecisionTrace({ shopper, decision, copy, open, onOpenChange }: {
                       <figcaption>
                         <span className="trace__asset-head">
                           Background{' '}
-                          <span className="trace__auto" title="Built from the shade colour, darkened until white text passes 4.8:1">
-                            Auto
-                          </span>
+                          <Tooltip text="Built from the shade colour, darkened until white text passes 4.8:1">
+                            <span className="trace__auto" tabIndex={0}>
+                              Auto
+                            </span>
+                          </Tooltip>
                         </span>
                         <span className="trace__asset-meta">
                           <i style={{ background: pal.deep }} />

@@ -296,7 +296,7 @@
     "example": "<ComparisonBars name={c.name} rate={4.9} clicks={490} views={10000} reference={{ rate: 2, clicks: 20, views: 1000 }} max={8} minViews={3000} />"
   },
   "EmptyState": {
-    "usage": "Why there is nothing to show, and what to change. DataTable, CaseList and ProductGrid bring it with empty. Guide: design/components/DataTable.md",
+    "usage": "Why there is nothing to show, and what to change. DataTable, CaseList and ProductGrid bring it with empty. Guide: design/components/EmptyState.md",
     "import": "src/components/EmptyState",
     "files": ["src/components/EmptyState.tsx"],
     "owns": ["empty-state", "empty-copy"],
@@ -323,7 +323,7 @@
     "example": "<Fields>…</Fields>"
   },
   "TextField": {
-    "usage": "One line or a few lines of text, with a length limit. Guide: design/components/FormField.md",
+    "usage": "One line or a few lines of text, with a length limit and its own error. Guide: design/components/FormField.md",
     "import": "src/components/FormField",
     "files": ["src/components/FormField.tsx"],
     "owns": ["field"],
@@ -404,5 +404,19 @@
       "shape": ["products", "rows", "text"]
     },
     "example": "<Skeleton shape=\"products\" label=\"Loading products\" />"
+  },
+  "Tooltip": {
+    "usage": "A few words on hover and keyboard focus, such as the name of an icon button. Never the only place that says it. Guide: design/components/Tooltip.md",
+    "import": "src/components/Tooltip",
+    "files": ["src/components/Tooltip.tsx"],
+    "owns": ["tooltip", "tooltip-anchor"],
+    "example": "<Tooltip text=\"Search\"><button aria-label=\"Search\"><Icon d={icons.search} /></button></Tooltip>"
+  },
+  "ActionMenu": {
+    "usage": "Three or more less-used actions on one thing, behind a ⋯ button. The main action stays a Button. Guide: design/components/ActionMenu.md",
+    "import": "src/components/ActionMenu",
+    "files": ["src/components/ActionMenu.tsx"],
+    "owns": ["menu", "menu__list", "menu__item"],
+    "example": "<ActionMenu label=\"More actions for Running low\" actions={[{ label: 'Move up', onSelect: up }, { label: 'Move down', onSelect: down }]} destructive={{ label: 'Reset this case', onSelect: ask }} />"
   }
 }

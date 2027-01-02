@@ -7,6 +7,7 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 
 | Component | Also called | Belongs to | Use it when | Code |
 |---|---|---|---|---|
+| [ActionMenu](components/ActionMenu.md) | dropdown menu, overflow menu, kebab menu, more menu, context menu | admin | One thing has three or more actions that people need now and then: move, copy, reset. | `src/components/ActionMenu.tsx` |
 | [AppBar](components/AppBar.md) | top bar, demo bar | the frame around both faces | You change what the demo frame shows: the view, the shopper or the decision trace chip. | `src/components/AppBar.tsx` |
 | [AttentionCallout](components/AttentionCallout.md) | alert list, to-do banner, warning box | admin | At least one thing is blocked or misleading until a person acts. Each item has one clear next step. | `src/blocks/AttentionCallout.tsx` |
 | [BundleSection](components/BundleSection.md) | routine, set builder, shop the look | storefront | Products only make sense together, in an order, and the shopper may already own some of them. | `src/components/BundleSection.tsx` |
@@ -14,8 +15,9 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | [CaseList](components/CaseList.md) | master list, side list, inbox | admin | A person works through many things one at a time and edits the chosen one beside the list. | `src/components/CaseList.tsx` |
 | [ChoiceChips](components/ChoiceChips.md) | multi-select chips, filter chips, checkbox group | admin | Any number of a few short options can be on at once: pages, categories. | `src/components/ChoiceChips.tsx` |
 | [ConfirmDialog](components/ConfirmDialog.md) | dialog, modal, alert dialog, confirmation, delete prompt | admin and app bar | The next press destroys something for good: a draft is deleted, every change is reset. | `src/components/ConfirmDialog.tsx` |
-| [DataTable](components/DataTable.md) | table, grid, report | admin | People compare rows on the same columns, or look for the highest and the lowest. | `src/components/SortTh.tsx`, `src/components/DataTable.tsx`, `src/components/ComparisonBars.tsx`, `src/components/EmptyState.tsx` |
+| [DataTable](components/DataTable.md) | table, grid, report | admin | People compare rows on the same columns, or look for the highest and the lowest. | `src/components/SortTh.tsx`, `src/components/DataTable.tsx`, `src/components/ComparisonBars.tsx` |
 | [DecisionTrace](components/DecisionTrace.md) | debug panel, explanation panel | app bar, internal | A colleague needs to see why the engine chose this banner, case by case. | `src/components/DecisionTrace.tsx` |
+| [EmptyState](components/EmptyState.md) | blank slate, zero state, no results, no data | storefront and admin | Nothing has been made yet. A search or a filter has no match. Nothing is left to do. | `src/components/EmptyState.tsx` |
 | [FilterBar](components/FilterBar.md) | filter row, sort bar, toolbar | storefront | A shopper narrows or sorts a category grid. | `src/components/FilterBar.tsx` |
 | [FormField](components/FormField.md) | input, text field, select, switch, number field | admin | A person changes a value: text, a number with a unit, one of many, on or off. | `src/components/FormField.tsx` |
 | [LanguageFlag](components/LanguageFlag.md) | flag, language marker | admin | A language is named and people scan for it. | `src/components/Flag.tsx` |
@@ -37,6 +39,7 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | [StatCard](components/StatCard.md) | KPI, metric tile, scorecard | admin | One number answers one of the page's main questions and has something to be compared with. | `src/components/StatCard.tsx` |
 | [StatusPill](components/StatusPill.md) | badge, tag, label, chip | admin | A thing has a state people scan for: live, waiting, off. A count says how much waits behind a navigation item. | `src/components/StatusPill.tsx` |
 | [Toast](components/Toast.md) | snackbar, notification, flash message, confirmation message | storefront and admin | A press worked, and the result is easy to miss: a product is in the bag, copy went offline. A step can be taken back, and Undo is kinder than a question beforehand. | `src/components/Toast.tsx` |
+| [Tooltip](components/Tooltip.md) | hint, hover text, title, info tip | storefront and admin | A button has only an icon, and its name should be readable too. A word or a column head raises a small question, such as why *Too early*. | `src/components/Tooltip.tsx` |
 | [TrendChart](components/TrendChart.md) | line chart, time series | admin | The question is how a rate moves day by day against its reference. | `src/components/TrendChart.tsx` |
 | [VariantCard](components/VariantCard.md) | draft card, copy editor | admin | A piece of copy is written, checked and approved before shoppers see it. | `src/components/VariantCard.tsx` |
 | [WhyPopover](components/WhyPopover.md) | info popover, tooltip, explanation | storefront | A banner is personalised. It always comes with one. | `src/components/WhyPopover.tsx` |
@@ -45,11 +48,16 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 
 | You reached for | But you need | Use |
 |---|---|---|
+| ActionMenu | The main action, or only one or two actions | Button, in plain sight |
+| ActionMenu | Picking a value | SelectField, part of FormField |
+| ActionMenu | Switching between views | SegmentedControl |
+| ActionMenu | Moving between pages | SideNav in admin, MegaMenu in the store |
+| ActionMenu | On or off | Switch, part of FormField |
 | AppBar | Store navigation | SiteHeader |
 | AppBar | Admin navigation | SideNav |
 | AppBar | A page's title and filters | PageHeader |
 | AttentionCallout | Good news or a confirmation | Toast, or nothing when a changed StatusPill already says it |
-| AttentionCallout | One field's error | FormField, with the message beside the field |
+| AttentionCallout | One field's error | FormField, which shows the message under the field |
 | AttentionCallout | A single row's state | StatusPill in that row |
 | BundleSection | Products that stand alone | ProductCard in a grid |
 | BundleSection | One suggested product | PersonalisedBanner |
@@ -58,6 +66,7 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | Button | Picking any number of many | ChoiceChips |
 | Button | The call to action on a banner | `promo__cta` or `slide__cta`, part of PersonalisedBanner |
 | Button | Asking before something that can't be undone | ConfirmDialog, which brings its own Buttons |
+| Button | Three or more less-used actions on one thing | ActionMenu |
 | Button | A list of things that need a person | the AttentionCallout block, which brings its own Buttons |
 | CaseList | Comparing things on the same columns | DataTable |
 | CaseList | Seeing what a row looks like, not editing it | DataTable with a PreviewPane |
@@ -66,6 +75,7 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | ChoiceChips | One setting that is on or off | the switch in FormField |
 | ChoiceChips | A word that only describes | StatusPill |
 | ChoiceChips | Filters on a store category page | FilterBar |
+| ConfirmDialog | A list of actions to pick from | ActionMenu |
 | ConfirmDialog | A step that can be taken back | just do it, and offer Undo in a Toast |
 | ConfirmDialog | Saying that something is done | Toast |
 | ConfirmDialog | Something a person must fix or decide later | AttentionCallout |
@@ -73,10 +83,15 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | ConfirmDialog | A form or a list in front of the page | there is no general dialog in Mavera, on purpose: give it a place on the page |
 | DataTable | Working through things one at a time | CaseList |
 | DataTable | Change over time | TrendChart |
+| DataTable | Saying why there are no rows | its own `empty`, which is an EmptyState |
 | DataTable | Three or four headline numbers | StatCard |
 | DataTable | Every shopper on every page | PreviewTable |
 | DecisionTrace | Explaining a banner to a shopper | WhyPopover |
 | DecisionTrace | Who a case reaches | DataTable in Cases |
+| EmptyState | Content that is still on its way | Skeleton |
+| EmptyState | One cell without a value | `NoValue`, part of DataTable |
+| EmptyState | Too few numbers to trust | StatusPill with `status="warning"`: *Too early* |
+| EmptyState | Loading failed | a line with `role="alert"`, and a quiet Button to try again |
 | FilterBar | Filters on an admin page | the FilterRow in PageHeader |
 | FilterBar | One choice a shopper makes first ("Under $20", "For lips") | SectionTabs, not SegmentedControl, which belongs to the admin |
 | FilterBar | Switching between three curated lists on Home | SectionTabs |
@@ -84,10 +99,11 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | FormField | Any number of a few options | ChoiceChips |
 | FormField | On or off in a form, or narrowing a list ("Personalised only") | Checkbox, in this same file |
 | FormField | Two to six options that change the view, not a value | SegmentedControl |
+| FormField | An error that isn't about one field | a line with `role="alert"` beside what failed |
 | FormField | Showing a value nobody can change here | plain text, or the read-only field for live copy |
 | LanguageFlag | A country, a market or a currency | words |
 | LanguageFlag | Switching language | SegmentedControl |
-| MegaMenu | A short list of actions | there is no action menu in Mavera yet: propose one |
+| MegaMenu | A short list of actions | ActionMenu, in admin |
 | MegaMenu | Moving between admin pages | SideNav |
 | NowPreview | What one chosen shopper sees | PreviewPane |
 | NowPreview | All shoppers at once | PreviewTable |
@@ -137,6 +153,7 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | StatusPill | Something people can press | Button or ChoiceChips: a pill is never interactive |
 | StatusPill | Something a person must act on now | AttentionCallout |
 | StatusPill | Saying that a press worked | Toast |
+| StatusPill | A reason longer than a sentence | a line of text beside it |
 | StatusPill | A product on sale | the price in ProductCard: cards carry no badges |
 | StatusPill | A category or a series in a chart | plain text, or the chart's own colours |
 | Toast | Asking before something that can't be undone | ConfirmDialog |
@@ -144,12 +161,17 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | Toast | Something that needs a person | AttentionCallout |
 | Toast | A state that lasts | StatusPill |
 | Toast | Waiting for content | Skeleton |
+| Tooltip | Something people must know, on a phone too | a line of text on the page |
+| Tooltip | A link, a Button or more than two lines | WhyPopover on the storefront, a line on the page in admin |
+| Tooltip | What is wrong with a field | FormField, which shows it under the field |
+| Tooltip | The numbers behind a chart | the chart's own tip in TrendChart and ComparisonBars |
 | TrendChart | One number for the whole period | StatCard |
 | TrendChart | Comparing cases with each other | DataTable with its ComparisonBars |
 | TrendChart | More than two series | ask first: the chart is built for two |
 | VariantCard | Showing what is live | NowPreview |
 | VariantCard | Editing a rule | FormField |
 | VariantCard | Choosing which set to open | CaseList |
+| WhyPopover | A few words about an icon or a label | Tooltip |
 | WhyPopover | Explaining the engine to a colleague | DecisionTrace |
 | WhyPopover | Explaining a number in the admin | the hint in Panel or the note in StatCard |
 | WhyPopover | A message that must be answered | ConfirmDialog, if it can't be undone |

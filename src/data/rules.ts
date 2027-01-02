@@ -60,13 +60,13 @@ export const defaultRules: CaseRule[] = [
 ]
 
 /** Human labels for rule params, used by the admin editor. */
-export const paramLabels: Record<string, { label: string; unit: string }> = {
-  minDays: { label: 'Earliest after try-on', unit: 'days' },
-  maxDays: { label: 'Latest after try-on', unit: 'days' },
-  minDaysAfterDelivery: { label: 'Earliest after delivery', unit: 'days' },
-  maxDaysAfterDelivery: { label: 'Latest after delivery', unit: 'days' },
-  lifespanShare: { label: 'Show at lifespan', unit: '%' },
-  maxOverdueDays: { label: 'Stop when overdue by', unit: 'days' },
-  minViews: { label: 'Minimum views', unit: 'views' },
-  windowDays: { label: 'Within the last', unit: 'days' },
+export const paramLabels: Record<string, { label: string; unit: string; min?: number; max: number }> = {
+  minDays: { label: 'Earliest after try-on', unit: 'days', max: 90 },
+  maxDays: { label: 'Latest after try-on', unit: 'days', max: 90 },
+  minDaysAfterDelivery: { label: 'Earliest after delivery', unit: 'days', max: 180 },
+  maxDaysAfterDelivery: { label: 'Latest after delivery', unit: 'days', max: 180 },
+  lifespanShare: { label: 'Show at lifespan', unit: '%', max: 100 },
+  maxOverdueDays: { label: 'Stop when overdue by', unit: 'days', max: 365 },
+  minViews: { label: 'Minimum views', unit: 'views', min: 1, max: 50 },
+  windowDays: { label: 'Within the last', unit: 'days', min: 1, max: 90 },
 }

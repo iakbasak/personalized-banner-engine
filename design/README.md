@@ -91,6 +91,8 @@ Line icons on a 24px grid with round caps and joins, drawn in the current text c
 - **QuizPanel:** editorial band on `surface-blush` with packshot tiles and a centred call to action.
 - **Button**.
 - **Toast:** says that a press worked and leaves by itself, with Undo when the step can be taken back. The same on both faces.
+- **Tooltip:** a few words on hover and keyboard focus, for icon buttons and short labels. Dark, on both faces.
+- **EmptyState:** why there is nothing, and one quiet step if there is one. No illustrations.
 - **Skeleton:** holds the place of products, rows or text while they load. No spinners.
 - **Badge:** removed; product cards carry no merch badges, so the component and its colours left the system.
 - **CollectionHeader**, **CategoryTile:** retired from category pages; kept in the design system's archive for reference.
@@ -101,9 +103,10 @@ Line icons on a 24px grid with round caps and joins, drawn in the current text c
 - **DecisionTrace:** the engine explaining which case won and why, folded as a chip, open as a dark panel with Cases, Shopper and Copy (with the banner's **Auto** image and background).
 - **SideNav**, **PageHeader** (with the **FilterRow**), **SegmentedControl** (one of many, dark and light; date-range presets), **ChoiceChips** (any number of many: pages a case shows on, Preview's page filter).
 - **ConfirmDialog:** asks before something that can't be undone. The only place where `negative` is a fill.
+- **ActionMenu:** three or more less-used actions on one thing, behind a ⋯ button. The main action never hides in it.
 - **AttentionCallout**, **StatCard** (with **Delta**), **Panel**, **TrendChart**, **DataTable** (with **ComparisonBars**), **StatusPill**.
 - **PreviewTable:** every shopper on every page, filterable by page and banner type.
-- **CaseList** (with the case editor), **FormField** (InputGroup with units and stepper, select, range, ChoiceChips, switch), **VariantCard** (a collapsible copy variant with its checks and the actions that change its status).
+- **CaseList** (with the case editor), **FormField** (InputGroup with units and stepper, select, range, ChoiceChips, switch, and an error under the field that says how to fix it), **VariantCard** (a collapsible copy variant with its checks and the actions that change its status).
 - **NowPreview:** what shoppers see right now for a copy set: the banner itself, English and Turkish side by side on a `surface-muted` panel, each marked **Live** or **Auto** (the system's template). **LanguageFlag:** the flag that marks a language.
 - **SearchField:** a text input with a leading search icon, styled as a FormField input; filters a long list as you type, with a live count under it ("9 of 58 copy sets").
 - **PreviewPane:** the sticky column beside a selectable DataTable (a **SplitView**) that shows what the selected shopper sees.

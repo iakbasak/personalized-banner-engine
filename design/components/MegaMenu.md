@@ -13,7 +13,7 @@ The panel under *Shop*: three big links, two category columns and a strip of tre
 
 | When you need | Use |
 |---|---|
-| A short list of actions | there is no action menu in Mavera yet: propose one |
+| A short list of actions | ActionMenu, in admin |
 | Moving between admin pages | SideNav |
 
 ## In code

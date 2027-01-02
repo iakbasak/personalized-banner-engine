@@ -1,7 +1,9 @@
 import { useMemo, useState } from 'react'
+import { ActionMenu } from '../../components/ActionMenu'
 import { Banner } from '../../components/Banner'
 import { CaseList, Editor, ListAndEditor } from '../../components/CaseList'
 import { ChoiceChips } from '../../components/ChoiceChips'
+import { ConfirmDialog } from '../../components/ConfirmDialog'
 import { DataTable, NoValue, TwoLines, type SortState } from '../../components/DataTable'
 import { FieldGroup, Fields, NumberField, RangeField, SelectField, Switch } from '../../components/FormField'
 import { Panel } from '../../components/Panel'
@@ -9,9 +11,11 @@ import { PromoCard } from '../../components/PromoCard'
 import { SegmentedControl } from '../../components/SegmentedControl'
 import { sortRows } from '../../components/sortRows'
 import { StatusPill } from '../../components/StatusPill'
+import { useToast } from '../../components/useToast'
 import { productById, products } from '../../data/catalog'
-import { paramLabels } from '../../data/rules'
+import { defaultRules, paramLabels } from '../../data/rules'
 import { evaluate } from '../../engine/evaluate'
+import { byPriority, moveRule } from '../../engine/moveRule'
 import type { BannerLayout, CaseType, PageContext, Shopper, TraceEntry } from '../../engine/types'
 import { PAGES, pageLabels } from '../../state/pages'
 import { useBanner } from '../../state/useBanner'
@@ -54,12 +58,16 @@ type SortKey = 'name' | 'reason' | 'product' | 'date'
 type Show = 'all' | 'gets' | 'not'
 
 export function Cases() {
-  const { rules, updateRule, shoppers } = useStore()
-  const sorted = [...rules].sort((a, b) => b.priority - a.priority)
+  const { rules, updateRule, setRules, shoppers } = useStore()
+  const sorted = byPriority(rules)
   const [selected, setSelected] = useState<CaseType>(sorted[0].id)
   const rule = rules.find((r) => r.id === selected)!
   const [show, setShow] = useState<Show>('all')
   const [sort, setSort] = useState<SortState<SortKey>>({ key: 'reason', desc: true })
+  const [asking, setAsking] = useState(false)
+  // Also clears what was typed but not in use
+  const [resets, setResets] = useState(0)
+  const toast = useToast()
   const [picked, setPicked] = useState<string | null>(null)
 
   // Who does this case reach right now, where, and on what signal?
@@ -94,6 +102,20 @@ export function Cases() {
   // The previewed shopper: the one picked in the table, else the first who gets this case.
   const current = rows.find((r) => r.shopper.id === picked) ?? gets[0] ?? rows[0]
 
+  const place = sorted.indexOf(rule)
+  const move = (by: -1 | 1) => {
+    const before = new Map(rules.map((r) => [r.id, r.priority]))
+    setRules((rs) => moveRule(rs, rule.id, by))
+    toast(`${rule.name} is now number ${place + by + 1}`, () => setRules((rs) => rs.map((r) => ({ ...r, priority: before.get(r.id)! }))))
+  }
+  const start = defaultRules.find((r) => r.id === rule.id)!
+  const reset = () => {
+    setAsking(false)
+    updateRule(rule.id, start)
+    setResets((n) => n + 1)
+    toast(`${rule.name} is back to its start`)
+  }
+
   const set = (patch: Partial<typeof rule>) => updateRule(rule.id, patch)
 
   return (
@@ -112,19 +134,48 @@ export function Cases() {
         />
       }
     >
-      <Editor title={rule.name} intro={rule.description} status={<Switch label={rule.name} checked={rule.enabled} onChange={(enabled) => set({ enabled })} />}>
-        <Fields>
+      <Editor
+        title={rule.name}
+        intro={rule.description}
+        status={
+          <>
+            <Switch label={rule.name} checked={rule.enabled} onChange={(enabled) => set({ enabled })} />
+            <ActionMenu
+              label={`More actions for ${rule.name}`}
+              actions={[
+                { label: 'Move up', onSelect: () => move(-1), disabled: place === 0 },
+                { label: 'Move down', onSelect: () => move(1), disabled: place === sorted.length - 1 },
+              ]}
+              destructive={{ label: 'Reset this case', onSelect: () => setAsking(true), disabled: JSON.stringify(rule) === JSON.stringify(start) }}
+            />
+          </>
+        }
+      >
+        <Fields key={`${rule.id}-${resets}`}>
           <RangeField label="Priority" value={rule.priority} onChange={(priority) => set({ priority })} />
           {Object.entries(rule.params).map(([k, v]) => (
-            <NumberField key={k} label={paramLabels[k]?.label ?? k} unit={paramLabels[k]?.unit ?? ''} value={v} onChange={(n) => set({ params: { ...rule.params, [k]: n } })} />
+            <NumberField
+              key={k}
+              label={paramLabels[k]?.label ?? k}
+              unit={paramLabels[k]?.unit ?? ''}
+              min={paramLabels[k]?.min}
+              max={paramLabels[k]?.max}
+              value={v}
+              onChange={(n) => set({ params: { ...rule.params, [k]: n } })}
+            />
           ))}
-          <NumberField label="Don’t repeat for" unit="days" value={rule.cooldownDays} onChange={(cooldownDays) => set({ cooldownDays })} />
+          <NumberField label="Don’t repeat for" unit="days" max={90} value={rule.cooldownDays} onChange={(cooldownDays) => set({ cooldownDays })} />
           <SelectField label="Banner layout" options={layouts} value={rule.layout} onChange={(layout) => set({ layout })} />
           <FieldGroup label="Show on">
             <ChoiceChips label="Show on" options={PAGES.map((p) => ({ id: p, label: pageLabels[p].en }))} value={rule.placements} onChange={(placements) => set({ placements })} />
           </FieldGroup>
         </Fields>
       </Editor>
+      {asking && (
+        <ConfirmDialog title="Reset this case?" confirmLabel="Reset case" cancelLabel="Keep my changes" onConfirm={reset} onCancel={() => setAsking(false)}>
+          Your changes to “{rule.name}” will be gone for good. Other cases stay as they are.
+        </ConfirmDialog>
+      )}
 
       <div className="split">
         <Panel

@@ -307,6 +307,111 @@ img {
   }
 }
 
+/* ========== Tooltip ========== */
+.tooltip-anchor {
+  display: contents;
+}
+.tooltip {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: max-content;
+  max-width: var(--tooltip-max);
+  margin: 0;
+  padding: var(--space-1-5) var(--space-2-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-inverse);
+  color: var(--on-inverse);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: var(--weight-regular);
+  text-align: left;
+  white-space: normal;
+  text-wrap: balance;
+  cursor: default;
+  animation: pop-in var(--duration-base) var(--ease-out);
+}
+.tooltip--waits {
+  animation-delay: var(--delay-tooltip);
+  animation-fill-mode: backwards;
+}
+
+/* ========== ActionMenu ========== */
+.menu {
+  position: relative;
+  display: inline-flex;
+}
+.menu__toggle {
+  display: inline-grid;
+  place-items: center;
+  width: var(--control-md);
+  height: var(--control-md);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 var(--stroke-hair) var(--line-strong);
+  color: var(--ink-2);
+}
+.menu__toggle:hover,
+.menu__toggle[aria-expanded='true'] {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+.menu__toggle svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.menu__list {
+  position: absolute;
+  z-index: var(--z-popover);
+  top: 100%;
+  right: 0;
+  width: var(--menu-width);
+  margin-top: var(--space-1-5);
+  padding: var(--space-1-5);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-popover);
+  animation: pop-in var(--duration-enter) var(--ease-out);
+}
+.menu__item {
+  display: block;
+  width: 100%;
+  min-height: var(--control-md);
+  padding: 0 var(--space-2-5);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  text-align: left;
+}
+.menu__item:hover,
+.menu__item:focus {
+  background: var(--surface-muted);
+}
+.menu__item:focus-visible {
+  outline-offset: calc(-1 * var(--stroke-bold));
+}
+.menu__item--danger {
+  color: var(--negative);
+}
+.menu__item[aria-disabled='true'] {
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+.menu__rule {
+  height: var(--stroke-hair);
+  margin: var(--space-1-5) var(--space-2-5);
+  background: var(--line);
+}
+@media (max-width: 700px) {
+  .menu__toggle {
+    width: var(--control-xl);
+    height: var(--control-xl);
+  }
+  .menu__item {
+    min-height: var(--control-xl);
+  }
+}
+
 /* ========== Toast ========== */
 .toasts {
   position: fixed;
@@ -3144,14 +3249,20 @@ img {
 .fields {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: var(--space-5) var(--space-6);
   margin-top: var(--space-5);
+}
+/* On the line of the controls beside it, not of their labels */
+.fields > .switch {
+  align-self: flex-end;
+  min-height: var(--control-md);
 }
 .field--range {
   width: var(--field-range);
 }
-.field {
+.field,
+.field__label {
   display: grid;
   gap: var(--space-1-5);
   min-width: 0;
@@ -3160,7 +3271,8 @@ img {
   border: 0;
   font-size: var(--text-ui);
 }
-.field > span,
+.field > span:not(.field__error),
+.field__label > span:not(.input-group),
 .field > legend {
   display: flex;
   justify-content: space-between;
@@ -3168,9 +3280,17 @@ img {
   font-weight: var(--weight-medium);
   color: var(--ink-2);
 }
+.field > legend {
+  padding-bottom: var(--space-1-5);
+}
+.field > legend + * {
+  align-items: center;
+  min-height: var(--control-md);
+}
 .field__row {
   display: flex;
   align-items: center;
+  min-height: var(--control-md);
   gap: var(--space-2-5);
 }
 .field input:not([type='range']):not([type='checkbox']):not(.input-group__input),
@@ -3206,6 +3326,28 @@ img {
 .field textarea {
   padding: var(--space-2) var(--space-2-5);
   resize: vertical;
+}
+/* A field with something wrong in it. The message wraps inside the field's width, so nothing beside it moves. */
+.field__error {
+  display: flex;
+  gap: var(--space-1-5);
+  width: 0;
+  min-width: 100%;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  color: var(--negative);
+}
+.field__error:empty {
+  position: absolute;
+}
+.field .field__label [aria-invalid='true']:not(.input-group__input):not([type='range']),
+.field .input-group:has([aria-invalid='true']) {
+  border-color: var(--negative);
+}
+.field .field__label [aria-invalid='true']:not(.input-group__input):not([type='range']):focus,
+.field .input-group:has([aria-invalid='true']):focus-within {
+  border-color: var(--negative);
+  box-shadow: 0 0 0 var(--stroke-bold) var(--negative-soft);
 }
 /* InputGroup: a number with its unit inside the field */
 .input-group {
@@ -4121,6 +4263,10 @@ img {
   .editor__head {
     flex-direction: column;
     gap: var(--space-2);
+  }
+  .editor__status {
+    align-self: stretch;
+    justify-content: space-between;
   }
   .store__bar {
     grid-template-columns: 1fr auto;

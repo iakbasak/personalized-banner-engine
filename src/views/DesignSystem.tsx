@@ -9,8 +9,11 @@ import designMd from '../../DESIGN.md?raw'
 import tokens from '../../design/tokens.json'
 import { AttentionCallout } from '../blocks/AttentionCallout'
 import { Button } from '../components/Button'
+import { ActionMenu } from '../components/ActionMenu'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { EmptyState } from '../components/EmptyState'
 import { Skeleton } from '../components/Skeleton'
+import { Tooltip } from '../components/Tooltip'
 import { useToast } from '../components/useToast'
 import { DataTable, TwoLines } from '../components/DataTable'
 import { Fields, NumberField, Switch } from '../components/FormField'
@@ -285,6 +288,24 @@ function Specimens() {
           Take offline
         </Button>
       </Specimen>
+      <Specimen name="Tooltip">
+        <Tooltip text="An example. It says a few words more.">
+          <Button variant="quiet">Hover or focus</Button>
+        </Tooltip>
+      </Specimen>
+      <Specimen name="ActionMenu">
+        <ActionMenu
+          label="More actions (example)"
+          actions={[
+            { label: 'Move up', onSelect: () => toast('Moved up') },
+            { label: 'Move down', onSelect: () => toast('Moved down') },
+          ]}
+          destructive={{ label: 'Delete', onSelect: () => setAsking(true) }}
+        />
+      </Specimen>
+      <Specimen name="EmptyState">
+        <EmptyState>Nothing is waiting for review. New drafts show up here.</EmptyState>
+      </Specimen>
       <Specimen name="Skeleton">
         <div className="sg-search">
           <Skeleton shape="text" label="Loading (example)" />
@@ -326,7 +347,7 @@ function Specimens() {
       </Specimen>
       <Specimen name="FormField">
         <Fields>
-          <NumberField label="Latest after try-on" unit="days" value={days} onChange={setDays} />
+          <NumberField label="Latest after try-on" unit="days" max={90} value={days} onChange={setDays} />
           <Switch label="Example case" checked={on} onChange={setOn} />
         </Fields>
       </Specimen>

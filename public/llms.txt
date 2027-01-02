@@ -1,6 +1,6 @@
 # Mavera
 
-> A design system written for people and for AI agents: 33 React components with typed props, tokens with usage notes, recipes for whole tasks, and checks that say what to use instead. It runs a personalised banner engine for a fictional cosmetics store.
+> A design system written for people and for AI agents: 36 React components with typed props, tokens with usage notes, recipes for whole tasks, and checks that say what to use instead. It runs a personalised banner engine for a fictional cosmetics store.
 
 To build with Mavera, clone https://github.com/iakbasak/personalized-banner-engine, run `npm ci`, and start at AGENTS.md. Work from the top layer down and stop at the first that fits: recipe, block, component, token. Run `npm run lint:system` after every UI edit. If nothing fits, say what is missing; don't invent it.
 
@@ -19,6 +19,7 @@ To build with Mavera, clone https://github.com/iakbasak/personalized-banner-engi
 
 ## Components
 
+- [ActionMenu](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/ActionMenu.md): The less-used actions on one thing, behind one ⋯ button.
 - [AppBar](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/AppBar.md): The dark frame around the demo, never part of the store: what you are looking at, as whom, and why.
 - [AttentionCallout](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/AttentionCallout.md): A short list of things that need a person, shown only when there is at least one.
 - [BundleSection](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/BundleSection.md): A three-step routine sold together, with the steps the shopper already owns marked and left out of the total.
@@ -28,6 +29,7 @@ To build with Mavera, clone https://github.com/iakbasak/personalized-banner-engi
 - [ConfirmDialog](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/ConfirmDialog.md): A short question in front of the page, before something that can't be undone.
 - [DataTable](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/DataTable.md): Rows of things compared on the same columns, sortable where a column is a measure.
 - [DecisionTrace](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/DecisionTrace.md): The engine explaining itself: which case won for this shopper on this page, and why the others didn't. Internal; never shown to shoppers.
+- [EmptyState](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/EmptyState.md): Says why there is nothing to show, and what to do about it.
 - [FilterBar](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/FilterBar.md): The row above a category grid: filter, the active filter as a chip, product count and sort.
 - [FormField](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/FormField.md): Labelled controls for editing rules and copy, laid out so a whole rule fits in two compact rows.
 - [LanguageFlag](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/LanguageFlag.md): The flag of a copy variant's language, so a list of variants can be scanned by language at a glance.
@@ -49,6 +51,7 @@ To build with Mavera, clone https://github.com/iakbasak/personalized-banner-engi
 - [StatCard](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/StatCard.md): One number that answers one question, with its context and its change against the previous period.
 - [StatusPill](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/StatusPill.md): A one- or two-word state, always as a word, never colour alone.
 - [Toast](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/Toast.md): One short message that says something is done, offers Undo when it can, and leaves by itself.
+- [Tooltip](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/Tooltip.md): A short explanation that shows when the pointer rests on something, or when the keyboard reaches it.
 - [TrendChart](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/TrendChart.md): Two lines on one axis: the personalised banner's daily click-through and the holdout's, so the gap is the story.
 - [VariantCard](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/VariantCard.md): One headline, body and button variant of a copy set: a one-line summary that opens into its fields, checks and actions.
 - [WhyPopover](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/WhyPopover.md): The *Why am I seeing this?* link under every personalised banner, and the small popover it opens. It tells the shopper plainly why they see this banner and lets them switch personalisation off.
