@@ -2,6 +2,23 @@
 
 One headline, body and button variant of a copy set: a one-line summary that opens into its fields, checks and actions.
 
+**Also called:** draft card, copy editor
+**Belongs to:** admin
+
+## Use it when
+
+- A piece of copy is written, checked and approved before shoppers see it.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| Showing what is live | NowPreview |
+| Editing a rule | FormField |
+| Choosing which set to open | CaseList |
+
+## How it looks and behaves
+
 - **Summary row** (`variant__summary`, `control-2xl` tall, the whole row toggles, `aria-expanded`): a text icon (`icon-md`, ink-muted; lines of copy, the same for every variant, since the language is in the group heading), *Variant A* (weight-semibold), the headline clipped to one line, who wrote it (*Written by Claude*, *Edited by a person*, *From the template*), a StatusPill and a chevron that turns `turn-flip` when open.
 - **Open by default:** variants that need review. Live, paused and rejected ones stay folded until opened.
 - **Card:** `surface`, `radius-md`, `shadow-raised`; a pending variant carries a `warning-line` ring. Rejected and paused summaries are ink-muted; a rejected headline is struck through.

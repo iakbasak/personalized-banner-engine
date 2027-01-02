@@ -73,6 +73,16 @@ Storefront and admin share one design system, **Mavera**: 241 tokens (colour, ty
 
 ![Design system page: token counts, colour swatches with usage notes, type styles and live component specimens](docs/screenshots/design-system.png)
 
+### Use it with AI
+
+Mavera is written so that an AI agent can build from it without guessing. Open this repository in Claude Code, or point another agent at [AGENTS.md](AGENTS.md), and ask:
+
+- *"Design a page that shows which shoppers opted out."* uses [mavera-design-screen](.claude/skills/mavera-design-screen/SKILL.md)
+- *"Review the Cases page against Mavera."* uses [mavera-review-screen](.claude/skills/mavera-review-screen/SKILL.md)
+- *"Mavera needs a dialog."* uses [mavera-add-component](.claude/skills/mavera-add-component/SKILL.md)
+
+The agent chooses from [the component index](design/INDEX.md) and [seven recipes](design/recipes/README.md), and `npm run lint:system` stops it when it leaves the system. [How that works](DESIGN.md#made-for-people-and-for-ai).
+
 ## How it works
 
 ```
@@ -127,6 +137,8 @@ npm run dev          # http://localhost:5173
 | `npm run build` | Compiles the tokens, checks them, type-checks and builds to `dist/` |
 | `npm run preview` | Serves the production build |
 | `npm run lint:tokens` | Fails on any raw colour, size, weight, duration or angle in the stylesheet |
+| `npm run lint:system` | Fails on hand-made copies of components, unknown variants, raw values in the React code, incomplete guidelines and broken contrast |
+| `npm run index` | Rebuilds `design/INDEX.md` from the component guidelines |
 | `npm run format` | Formats the code with Prettier |
 | `ANTHROPIC_API_KEY=sk-ant-... npm run copy:generate` | Optional: drafts banner copy with Claude into `drafts/copy-drafts.json` |
 
@@ -135,13 +147,16 @@ The demo keeps edits (rules, copy, consent) in the browser's local storage. Once
 ### Project structure
 
 ```text
-design/                 design system: tokens.json, brand book, component guidelines
+AGENTS.md               where an AI agent starts
+.claude/skills/         design a screen, review a screen, add a component
+design/                 design system: tokens.json, brand book, guidelines, index, recipes
 src/
   ds/                   tokens.css (generated) and mavera.css (component styles, tokens only)
   engine/               rule engine, copy resolution, guardrails, prompt, colour (pure, tested)
   data/                 catalogue, shoppers, rules, copy library, simulated metrics
   state/                store (route, rules, copy, consent) and hooks
-  components/           banner, decision trace, popovers, chart, shared admin parts
+  blocks/               ready-made combinations of components
+  components/           button, banner, decision trace, popovers, chart, shared admin parts
   views/                storefront, the four admin pages and the design system page
 tests/                  design system tests: tokens, compiled CSS, token check, guidelines
 e2e/                    Playwright: storefront and admin flows, accessibility, overflow

@@ -3420,7 +3420,7 @@ img {
 
 /* ========== Responsive ========== */
 /* ========== StyleGuide: the public design system page (#/system) ========== */
-.sg-section {
+.panel[id] {
   scroll-margin-top: calc(var(--app-bar-height) + var(--space-6));
 }
 .sg-group + .sg-group {
@@ -3629,10 +3629,14 @@ img {
 .sg-kpi,
 .sg-attention {
   width: 100%;
+}
+.sg-attention .attention {
   margin: 0;
 }
 .sg-search {
   width: 100%;
+}
+.sg-search .search-field {
   margin: 0;
 }
 .sg-banners {

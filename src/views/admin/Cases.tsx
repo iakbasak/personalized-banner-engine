@@ -1,3 +1,6 @@
+import { Panel } from '../../components/Panel'
+import { SegmentedControl } from '../../components/SegmentedControl'
+import { StatusPill } from '../../components/StatusPill'
 import { SortTh } from '../../components/SortTh'
 import { useMemo, useState } from 'react'
 import { Banner } from '../../components/Banner'
@@ -120,7 +123,7 @@ export function Cases() {
               >
                 <span className="case-list__prio">{r.priority}</span>
                 <span className="case-list__name">{r.name}</span>
-                {!r.enabled && <span className="pill">Off</span>}
+                {!r.enabled && <StatusPill status="off">Off</StatusPill>}
               </button>
             </li>
           ))}
@@ -180,28 +183,22 @@ export function Cases() {
         </section>
 
         <div className="split">
-          <section className="panel" aria-labelledby="reach-title">
-            <header className="panel__head panel__head--tools">
-              <h2 id="reach-title">Who gets it right now</h2>
-              <div className="panel__tools">
-                <div className="fseg" role="group" aria-label="Show shoppers">
-                  {(
-                    [
-                      ['all', 'All'],
-                      ['gets', 'Gets it'],
-                      ['not', 'Doesn’t'],
-                    ] as const
-                  ).map(([id, label]) => (
-                    <button key={id} aria-pressed={show === id} onClick={() => setShow(id)}>
-                      {label}
-                    </button>
-                  ))}
-                </div>
-                <span className="panel__hint">
-                  {gets.length} of {rows.length} shoppers
-                </span>
-              </div>
-            </header>
+          <Panel
+            title="Who gets it right now"
+            tools={
+              <SegmentedControl
+                label="Show shoppers"
+                options={[
+                  { id: 'all', label: 'All' },
+                  { id: 'gets', label: 'Gets it' },
+                  { id: 'not', label: 'Doesn’t' },
+                ]}
+                value={show}
+                onChange={setShow}
+              />
+            }
+            hint={`${gets.length} of ${rows.length} shoppers`}
+          >
             <table className="table table--select table--fixed">
               <colgroup>
                 <col style={{ width: '14%' }} />
@@ -235,12 +232,12 @@ export function Cases() {
                       <td>
                         {r.wonOn.length ? (
                           <>
-                            <span className="pill pill--system">Shown</span>
+                            <StatusPill status="engine">Shown</StatusPill>
                             <span className="table__sub">on {r.wonOn.map((p) => pageLabels[p].en).join(', ')}</span>
                           </>
                         ) : (
                           <>
-                            <span className="pill">{!r.shopper.consent ? 'Opted out' : r.entry.status === 'matched' ? 'Outranked' : 'Not now'}</span>
+                            <StatusPill status="off">{!r.shopper.consent ? 'Opted out' : r.entry.status === 'matched' ? 'Outranked' : 'Not now'}</StatusPill>
                             <span className="table__sub cell-clip" title={r.entry.detail}>
                               {r.entry.detail}
                             </span>
@@ -274,7 +271,7 @@ export function Cases() {
                 })}
               </tbody>
             </table>
-          </section>
+          </Panel>
 
           <PreviewPane row={current} placements={rule.placements} />
         </div>
@@ -289,19 +286,10 @@ function PreviewPane({ row, placements }: { row: Row; placements: PageContext[] 
   const [chosen, setChosen] = useState<PageContext | null>(null)
   const page = chosen && pages.includes(chosen) ? chosen : pages[0]
   return (
-    <aside className="panel preview-pane" aria-labelledby="pane-title">
-      <header className="panel__head">
-        <h2 id="pane-title">What {row.shopper.name} sees</h2>
-      </header>
-      <div className="fseg" role="group" aria-label="Page">
-        {pages.map((p) => (
-          <button key={p} aria-pressed={p === page} onClick={() => setChosen(p)}>
-            {pageLabels[p].en}
-          </button>
-        ))}
-      </div>
+    <Panel kind="preview" title={`What ${row.shopper.name} sees`}>
+      <SegmentedControl label="Page" options={pages.map((p) => ({ id: p, label: pageLabels[p].en }))} value={page} onChange={setChosen} />
       <PaneBanner shopper={row.shopper} page={page} />
-    </aside>
+    </Panel>
   )
 }
 

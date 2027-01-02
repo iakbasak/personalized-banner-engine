@@ -4,6 +4,22 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Made for AI
+
+- `AGENTS.md`: one entry point that sends an AI agent to the right skill, recipe, guideline or token.
+- Three skills in `.claude/skills/`: design a screen, review a screen, add a component.
+- All 30 guidelines now say what else the component is called, when to use it and what to use instead. `design/INDEX.md`, the page an agent chooses from, is generated from them.
+- Seven recipes in `design/recipes/`: whole tasks solved with Mavera's components, each running in the demo.
+
+### Design system
+
+- Seven components that pages used to draw by hand are now React components with fixed variants: Button, StatusPill, SegmentedControl, SearchField, PageHeader, Panel and StatCard. `src/blocks/` starts with AttentionCallout.
+- `npm run lint:system`, in `npm run check` and CI: Tokenrails (rebuilt components, unknown variants, raw values), a check for hand-made copies and incomplete guidelines, and a check that recalculates every promised contrast ratio.
+- Fixed three usage notes whose contrast ratio was wrong: `ink` (18.7:1), `brand` (6.9:1) and `info` (5.2:1). The colours did not change.
+- The view switch in the app bar now tells screen readers which view is selected.
+
+The structure learns from Clerk's Mosaic design system and the skills of [wA11y UI Kit](https://github.com/claudiak/wa11y-ai) (MIT); the text and the checks are Mavera's own.
+
 ## [1.0.0] - 2026-12-17
 
 The first release. Built between 15 and 17 December 2026.

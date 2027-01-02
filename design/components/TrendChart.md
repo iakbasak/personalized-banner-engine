@@ -2,6 +2,23 @@
 
 Two lines on one axis: the personalised banner's daily click-through and the holdout's, so the gap is the story.
 
+**Also called:** line chart, time series
+**Belongs to:** admin
+
+## Use it when
+
+- The question is how a rate moves day by day against its reference.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| One number for the whole period | StatCard |
+| Comparing cases with each other | DataTable with its ComparisonBars |
+| More than two series | ask first: the chart is built for two |
+
+## How it looks and behaves
+
 - Personalised in `chart-primary` (system), `stroke-bold`; holdout in `chart-reference`, dashed. Both are named at their right ends, so there is no legend.
 - Gridlines `chart-grid` at five even steps from 0%; ticks `text-xs` ink-muted, tabular.
 - **Hover and keyboard:** a `chart-grid` crosshair snaps to the nearest day; one tooltip (`surface`, `shadow-popover`, `radius-sm`) lists both values, value first. Arrow keys move day by day when the chart has focus.

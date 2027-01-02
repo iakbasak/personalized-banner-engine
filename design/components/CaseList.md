@@ -2,6 +2,23 @@
 
 The master list beside an editor: cases in Cases, copy sets in Copy. Ordered, with the current item raised.
 
+**Also called:** master list, side list, inbox
+**Belongs to:** admin
+
+## Use it when
+
+- A person works through many things one at a time and edits the chosen one beside the list.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| Comparing things on the same columns | DataTable |
+| Seeing what a row looks like, not editing it | DataTable with a PreviewPane |
+| Moving between pages | SideNav |
+
+## How it looks and behaves
+
 - Items are `control-lg` tall, `radius-sm`, `text-ui`; an optional second line in `text-xs` ink-muted, and a StatusPill on the right.
 - Hover: `surface-muted`. Current: lifts onto `surface` with `shadow-raised` and weight-medium, with `aria-current`.
 - Stacks above the editor under 820px.

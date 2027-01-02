@@ -2,6 +2,22 @@
 
 Every shopper on every page at once, so a rule change can be checked in one look.
 
+**Also called:** matrix, overview grid
+**Belongs to:** admin
+
+## Use it when
+
+- A rule changed and its effect on every shopper and page must be checked in one look.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| Comparing numbers | DataTable |
+| One shopper | PreviewPane |
+
+## How it looks and behaves
+
 - Lined table in a `surface` card (`radius-md`, `shadow-raised`): `line` rules between every row and column. Head on `surface-subtle`; each page head names its banner type (Home slider, Category banner).
 - The shopper column is sticky on the left (`column-min`), with name, one-line history and a warning pill when personalisation is off.
 - **Cells** show what the shopper would see: the hero slide on Home; on a category page, the start of the first row, the vertical banner and the next product, rendered at full size and scaled to the column (`column-preview` minimum). A cell where a case fired is tinted `system-tint` and labelled with a `system` dot and the case name; a cell with no banner shows its products at `opacity-faint` and "No banner".

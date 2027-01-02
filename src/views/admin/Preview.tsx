@@ -1,3 +1,6 @@
+import { PageHeader } from '../../components/PageHeader'
+import { SegmentedControl } from '../../components/SegmentedControl'
+import { StatusPill } from '../../components/StatusPill'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Banner } from '../../components/Banner'
 import { products } from '../../data/catalog'
@@ -33,12 +36,7 @@ export function Preview() {
 
   return (
     <div className="admin-page admin-page--wide">
-      <header className="admin-page__head">
-        <div>
-          <h1>Preview</h1>
-          <p className="muted">What each shopper sees on each page, with the rules as they are set now. Select a cell to open it in the storefront.</p>
-        </div>
-      </header>
+      <PageHeader title="Preview">What each shopper sees on each page, with the rules as they are set now. Select a cell to open it in the storefront.</PageHeader>
 
       <div className="filter-row" role="group" aria-label="Filters">
         <div className="filter-row__group">
@@ -47,19 +45,16 @@ export function Preview() {
         </div>
         <div className="filter-row__group">
           <span className="filter-row__label">Banner</span>
-          <div className="fseg">
-            {(
-              [
-                ['all', 'All'],
-                ['slider', 'Home slider'],
-                ['vertical', 'Category banner'],
-              ] as const
-            ).map(([id, label]) => (
-              <button key={id} aria-pressed={type === id} onClick={() => setType(id)}>
-                {label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            label="Banner"
+            options={[
+              { id: 'all', label: 'All' },
+              { id: 'slider', label: 'Home slider' },
+              { id: 'vertical', label: 'Category banner' },
+            ]}
+            value={type}
+            onChange={setType}
+          />
         </div>
         <label className="check">
           <input type="checkbox" checked={onlyPersonal} onChange={(e) => setOnlyPersonal(e.target.checked)} />
@@ -94,7 +89,7 @@ export function Preview() {
                   <th scope="row" className="ptable__who">
                     <strong>{s.name}</strong>
                     <small>{s.summary}</small>
-                    {!s.consent && <span className="pill pill--warn">Personalisation off</span>}
+                    {!s.consent && <StatusPill status="warning">Personalisation off</StatusPill>}
                   </th>
                   {cols.map((p) => (
                     <Cell key={p} shopper={s} page={p} onlyPersonal={onlyPersonal} />

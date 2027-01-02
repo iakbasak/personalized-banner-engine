@@ -1,0 +1,279 @@
+{
+  "Button": {
+    "usage": "Every action a person takes: approve, add to bag, review copy. Not for menus, tabs, filters or a banner's call to action. Guide: design/components/Button.md",
+    "import": "src/components/Button",
+    "files": [
+      "src/components/Button.tsx"
+    ],
+    "replaces": [
+      "button"
+    ],
+    "props": {
+      "variant": [
+        "system",
+        "quiet",
+        "storefront"
+      ],
+      "size": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "locked": [
+      "background",
+      "color",
+      "padding",
+      "border-radius",
+      "min-height"
+    ],
+    "example": "<Button variant=\"quiet\" onClick={reject}>Reject</Button>",
+    "owns": [
+      "btn"
+    ]
+  },
+  "AttentionCallout": {
+    "usage": "Ready-made block: up to three things that need a person, each with one quiet Button. Not for success messages. Guide: design/components/AttentionCallout.md",
+    "import": "src/blocks/AttentionCallout",
+    "files": [
+      "src/blocks/AttentionCallout.tsx"
+    ],
+    "example": "<AttentionCallout items={[{ text: '1 copy draft waiting for review.', action: 'Review copy', onAction: open }]} />",
+    "owns": [
+      "attention"
+    ]
+  },
+  "Banner": {
+    "usage": "The engine's banner on the home hero and in admin thumbnails. Guide: design/components/PersonalisedBanner.md",
+    "files": [
+      "src/components/Banner.tsx"
+    ]
+  },
+  "HeroSlider": {
+    "usage": "The home hero that holds banner slides and their dots. Guide: design/components/PersonalisedBanner.md",
+    "files": [
+      "src/components/HeroSlider.tsx"
+    ]
+  },
+  "WhyPopover": {
+    "usage": "Why am I seeing this? under every personalised banner. Its links are its own parts. Guide: design/components/WhyPopover.md",
+    "files": [
+      "src/components/WhyPopover.tsx"
+    ]
+  },
+  "DecisionTrace": {
+    "usage": "The dark panel that explains which case won. Guide: design/components/DecisionTrace.md",
+    "files": [
+      "src/components/DecisionTrace.tsx"
+    ]
+  },
+  "ChoiceChips": {
+    "usage": "Pick any number of many. For exactly one, use a SegmentedControl. Guide: design/components/ChoiceChips.md",
+    "files": [
+      "src/components/ChoiceChips.tsx"
+    ]
+  },
+  "Flag": {
+    "usage": "Marks a language, nothing else. Guide: design/components/LanguageFlag.md",
+    "files": [
+      "src/components/Flag.tsx"
+    ]
+  },
+  "SortTh": {
+    "usage": "A sortable table head with aria-sort. Guide: design/components/DataTable.md",
+    "files": [
+      "src/components/SortTh.tsx"
+    ]
+  },
+  "TrendChart": {
+    "usage": "Click-through per day against the holdout. Guide: design/components/TrendChart.md",
+    "files": [
+      "src/components/TrendChart.tsx"
+    ]
+  },
+  "ShopperPicker": {
+    "usage": "The shopper names in the app bar. Guide: design/components/AppBar.md",
+    "class": "shoppers",
+    "parts": [
+      "button"
+    ]
+  },
+  "SideNav": {
+    "usage": "Admin and design system navigation. Guide: design/components/SideNav.md",
+    "class": "admin__nav",
+    "parts": [
+      "button"
+    ]
+  },
+  "SiteHeader": {
+    "usage": "Store navigation and its icon buttons. Guide: design/components/SiteHeader.md",
+    "class": "store__header",
+    "parts": [
+      "button"
+    ]
+  },
+  "MegaMenuPanel": {
+    "usage": "The Shop dropdown's links and product strip. Guide: design/components/MegaMenu.md",
+    "class": "mega",
+    "parts": [
+      "button"
+    ]
+  },
+  "FilterBar": {
+    "usage": "Filter pill, active filters and sort on category pages. Guide: design/components/FilterBar.md",
+    "class": "toolbar",
+    "parts": [
+      "button"
+    ]
+  },
+  "SectionTabs": {
+    "usage": "Large tab titles with a Shop all link on the home page. Guide: design/components/SectionTabs.md",
+    "class": "section-head",
+    "parts": [
+      "button"
+    ]
+  },
+  "ProductCard": {
+    "usage": "A product in a grid, with its own Add to bag pill. Guide: design/components/ProductCard.md",
+    "class": "card"
+  },
+  "CaseList": {
+    "usage": "The selectable master list in Cases and Copy. Guide: design/components/CaseList.md",
+    "class": "case-list",
+    "parts": [
+      "button"
+    ]
+  },
+  "VariantCard": {
+    "usage": "A copy variant. Its summary row toggles it; its actions are Buttons. Guide: design/components/VariantCard.md",
+    "class": "variant"
+  },
+  "DataTable": {
+    "usage": "Admin tables, with a link in the first cell. Guide: design/components/DataTable.md",
+    "class": "table"
+  },
+  "PreviewTable": {
+    "usage": "Every shopper on every page; each cell opens that page. Guide: design/components/PreviewTable.md",
+    "class": "ptable"
+  },
+  "SegmentedControl": {
+    "usage": "Exactly one of two to six short options. Not for several at once: ChoiceChips. Guide: design/components/SegmentedControl.md",
+    "import": "src/components/SegmentedControl",
+    "files": [
+      "src/components/SegmentedControl.tsx"
+    ],
+    "owns": [
+      "fseg",
+      "seg"
+    ],
+    "props": {
+      "ground": [
+        "light",
+        "dark"
+      ]
+    },
+    "example": "<SegmentedControl label=\"Date range\" options={ranges} value={range} onChange={setRange} />"
+  },
+  "StatusPill": {
+    "usage": "A state in one or two words, never pressable. The status prop is the meaning, not the colour. Guide: design/components/StatusPill.md",
+    "import": "src/components/StatusPill",
+    "files": [
+      "src/components/StatusPill.tsx"
+    ],
+    "owns": [
+      "pill"
+    ],
+    "props": {
+      "status": [
+        "live",
+        "review",
+        "auto",
+        "paused",
+        "rejected",
+        "warning",
+        "engine",
+        "off"
+      ]
+    },
+    "example": "<StatusPill status=\"live\">Live</StatusPill>"
+  },
+  "SearchField": {
+    "usage": "Filters a list longer than one screen, with a live count under it. Guide: design/components/SearchField.md",
+    "import": "src/components/SearchField",
+    "files": [
+      "src/components/SearchField.tsx"
+    ],
+    "owns": [
+      "search-field"
+    ],
+    "example": "<SearchField label=\"Search copy sets\" placeholder=\"Search products or cases\" value={query} onChange={setQuery} />"
+  },
+  "PageHeader": {
+    "usage": "Title and one sentence at the top of every admin page, once. Guide: design/components/PageHeader.md",
+    "import": "src/components/PageHeader",
+    "files": [
+      "src/components/PageHeader.tsx"
+    ],
+    "owns": [
+      "admin-page__head"
+    ],
+    "example": "<PageHeader title=\"Overview\">How banners perform against a 10% holdout.</PageHeader>"
+  },
+  "Panel": {
+    "usage": "One chart or one table that answers one question. Not for a single number: StatCard. Guide: design/components/Panel.md",
+    "import": "src/components/Panel",
+    "files": [
+      "src/components/Panel.tsx"
+    ],
+    "owns": [
+      "panel"
+    ],
+    "props": {
+      "kind": [
+        "content",
+        "preview"
+      ]
+    },
+    "example": "<Panel title=\"By case\" hint=\"Select a column to sort\">…</Panel>"
+  },
+  "StatCard": {
+    "usage": "One number with its context and its change. Not for change over time: TrendChart. Guide: design/components/StatCard.md",
+    "import": "src/components/StatCard",
+    "files": [
+      "src/components/StatCard.tsx"
+    ],
+    "owns": [
+      "kpi",
+      "delta"
+    ],
+    "props": {
+      "icon": [
+        "click",
+        "uplift",
+        "views",
+        "revenue"
+      ]
+    },
+    "example": "<StatCard label=\"Click-through\" icon=\"click\" value=\"4.9%\" note=\"Holdout 2.0%\" change={{ now: 4.9, before: 4.7, points: true }} />"
+  },
+  "BundleSection": {
+    "usage": "A routine sold together, with owned steps left out of the total. Guide: design/components/BundleSection.md",
+    "class": "bundle"
+  },
+  "QuizPanel": {
+    "usage": "One editorial band on Home. Guide: design/components/QuizPanel.md",
+    "class": "quiz"
+  },
+  "FormField": {
+    "usage": "Labelled controls that change a value. Not for filtering a list: SearchField. Guide: design/components/FormField.md",
+    "class": "field"
+  },
+  "NowPreview": {
+    "usage": "What shoppers get right now for a copy set, per language. Guide: design/components/NowPreview.md",
+    "class": "now-preview"
+  },
+  "PreviewPane": {
+    "usage": "What the selected row looks like to a shopper. In code it is Panel with kind preview. Guide: design/components/PreviewPane.md",
+    "class": "preview-pane"
+  }
+}

@@ -2,6 +2,23 @@
 
 The product tile in every grid: packshot on `surface-muted`, then category, name, price and shade.
 
+**Also called:** product tile, item card
+**Belongs to:** storefront
+
+## Use it when
+
+- A product appears in a grid and can be bought.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| The product the engine picked | PersonalisedBanner |
+| A step in a routine | BundleSection |
+| A chart, a table or a number | Panel or StatCard |
+
+## How it looks and behaves
+
 - **Container:** `card`, `radius-lg`, `surface-muted`; four columns at desktop, three under 1100px, two under 700px, `space-4` gap (`space-2` on mobile).
 - **Media:** square `card__media`; the packshot is contained at 76% so tall and flat products sit at the same visual weight.
 - **Text:** `card__cat` (`text-ui`, ink-muted), `card__title` (`text-lg`/`leading-lg`, weight-medium, tracking-tight), `card__price` (`text-md`).

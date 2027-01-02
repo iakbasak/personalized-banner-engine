@@ -2,6 +2,23 @@
 
 The admin's left navigation: four destinations, each with a line icon.
 
+**Also called:** sidebar, left menu
+**Belongs to:** admin
+
+## Use it when
+
+- People move between the admin's pages.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| Choosing what to edit on a page | CaseList |
+| Changing the view of the same data | SegmentedControl |
+| Store categories | SiteHeader |
+
+## How it looks and behaves
+
 - `nav-width`, `surface`, a `line` hairline on the right; items are `control-md` tall, `radius-sm`, `text-ui`, weight-medium, `ink-2`.
 - Hover: `surface-muted`. Current page: `system-soft` fill with `system` text and icon, and `aria-current="page"`.
 - Icons: 16px (`icon-sm`) line icons drawn on a 24px grid with a 1.5px stroke, in the current text colour.

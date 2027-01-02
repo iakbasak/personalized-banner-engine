@@ -1,0 +1,7 @@
+{
+  "tokens": "design/tokens.json",
+  "components": "design/components.json",
+  "include": ["src"],
+  "exclude": ["src/ds/tokens.css"],
+  "runtime": ["bn-deep", "bn-glow", "sg-colour"]
+}

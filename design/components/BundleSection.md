@@ -2,6 +2,22 @@
 
 A three-step routine sold together, with the steps the shopper already owns marked and left out of the total.
 
+**Also called:** routine, set builder, shop the look
+**Belongs to:** storefront
+
+## Use it when
+
+- Products only make sense together, in an order, and the shopper may already own some of them.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| Products that stand alone | ProductCard in a grid |
+| One suggested product | PersonalisedBanner |
+
+## How it looks and behaves
+
 - Two columns: a routine image on a product-derived gradient (`--bn-deep`/`--bn-glow` from the shade, as on banners) with numbered `bundle__spot` markers, and the numbered list.
 - Title `text-7xl`/`leading-7xl` (`text-6xl` on mobile), tracking-display.
 - Each step: number circle (control-lg, `line` ring), thumbnail (`thumb-md` on `surface-muted`, `radius-md`), name `text-xl`, kind or *Already in your routine* (`positive`, weight-medium), price `text-lg`.

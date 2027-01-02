@@ -2,6 +2,23 @@
 
 The *Why am I seeing this?* link under every personalised banner, and the small popover it opens. It tells the shopper plainly why they see this banner and lets them switch personalisation off.
 
+**Also called:** info popover, tooltip, explanation
+**Belongs to:** storefront
+
+## Use it when
+
+- A banner is personalised. It always comes with one.
+
+## Use something else
+
+| When you need | Use |
+|---|---|
+| Explaining the engine to a colleague | DecisionTrace |
+| Explaining a number in the admin | the hint in Panel or the note in StatCard |
+| A message that must be answered | there is no dialog in Mavera yet: propose one |
+
+## How it looks and behaves
+
 - **Trigger:** a muted, underlined `text-xs` link (`text-2xs` in on-inverse at `opacity-soft` on a vertical banner card). It opens on click and closes on Escape, a click outside, or *Got it*.
 - **Panel:** `popover-width`, `surface`, `radius-md`, `shadow-popover`, with a `caret` arrow turned `turn-caret`, `popover-offset` from the link; enters over `duration-enter` with `ease-out`. It opens below the hero slider (right-aligned) and above a vertical banner card (left-aligned).
 - **Content, in order:**

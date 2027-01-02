@@ -1,0 +1,134 @@
+<!-- Generated from design/components/*.md by `npm run index`. Edit those, not this file. -->
+# Choose a component
+
+Find the need, open the guideline, then build. If none fits, say what is missing instead of inventing one.
+
+## By component
+
+| Component | Also called | Belongs to | Use it when | Code |
+|---|---|---|---|---|
+| [AppBar](components/AppBar.md) | top bar, demo bar | the frame around both faces | You change what the demo frame shows: the view, the shopper or the decision trace chip. | class `shoppers` in `src/App.tsx` |
+| [AttentionCallout](components/AttentionCallout.md) | alert list, to-do banner, warning box | admin | At least one thing is blocked or misleading until a person acts. Each item has one clear next step. | `src/blocks/AttentionCallout.tsx` |
+| [BundleSection](components/BundleSection.md) | routine, set builder, shop the look | storefront | Products only make sense together, in an order, and the shopper may already own some of them. | class `bundle` in `src/views/Storefront.tsx` |
+| [Button](components/Button.md) | CTA, action, primary button, submit | storefront and admin | A person does something: approve, add to bag, review copy, reset. An AttentionCallout, a VariantCard or a form needs an action. Those blocks use this same Button. | `src/components/Button.tsx` |
+| [CaseList](components/CaseList.md) | master list, side list, inbox | admin | A person works through many things one at a time and edits the chosen one beside the list. | class `case-list` in `src/views/admin/Cases.tsx` |
+| [ChoiceChips](components/ChoiceChips.md) | multi-select chips, filter chips, checkbox group | admin | Any number of a few short options can be on at once: pages, categories. | `src/components/ChoiceChips.tsx` |
+| [DataTable](components/DataTable.md) | table, grid, report | admin | People compare rows on the same columns, or look for the highest and the lowest. | `src/components/SortTh.tsx`, class `table` in `src/views/admin/Cases.tsx` |
+| [DecisionTrace](components/DecisionTrace.md) | debug panel, explanation panel | app bar, internal | A colleague needs to see why the engine chose this banner, case by case. | `src/components/DecisionTrace.tsx` |
+| [FilterBar](components/FilterBar.md) | filter row, sort bar, toolbar | storefront | A shopper narrows or sorts a category grid. | class `toolbar` in `src/views/Storefront.tsx` |
+| [FormField](components/FormField.md) | input, text field, select, switch, number field | admin | A person changes a value: text, a number with a unit, one of many, on or off. | class `field` in `src/views/admin/Cases.tsx` |
+| [LanguageFlag](components/LanguageFlag.md) | flag, language marker | admin | A language is named and people scan for it. | `src/components/Flag.tsx` |
+| [MegaMenu](components/MegaMenu.md) | dropdown, shop menu, flyout | storefront | The shopper opens Shop in the header. | class `mega` in `src/views/Storefront.tsx` |
+| [NowPreview](components/NowPreview.md) | live preview, current state | admin | Before editing, people need to see what shoppers get right now, in each language. | class `now-preview` in `src/views/admin/Copy.tsx` |
+| [PageHeader](components/PageHeader.md) | title bar, page title, hero of an admin page | admin | Every admin page, once, at the top. | `src/components/PageHeader.tsx` |
+| [Panel](components/Panel.md) | card, section, box, container | admin | One chart or one table answers one question and needs a title. | `src/components/Panel.tsx` |
+| [PersonalisedBanner](components/PersonalisedBanner.md) | hero, promo card, slide | storefront | The engine has a case for this shopper on this page, or the home slider needs its editorial slide. | `src/components/Banner.tsx`, `src/components/HeroSlider.tsx` |
+| [PreviewPane](components/PreviewPane.md) | side preview, detail pane | admin | Choosing a row should show what that row looks like to a shopper. | class `preview-pane` in `src/components/Panel.tsx` |
+| [PreviewTable](components/PreviewTable.md) | matrix, overview grid | admin | A rule changed and its effect on every shopper and page must be checked in one look. | class `ptable` in `src/views/admin/Preview.tsx` |
+| [ProductCard](components/ProductCard.md) | product tile, item card | storefront | A product appears in a grid and can be bought. | class `card` in `src/views/Storefront.tsx` |
+| [QuizPanel](components/QuizPanel.md) | editorial band, call-to-action section | storefront | One editorial invitation breaks up the home page. One per page. | class `quiz` in `src/views/Storefront.tsx` |
+| [SearchField](components/SearchField.md) | search box, filter input | admin | A list is longer than one screen and people know part of the name. | `src/components/SearchField.tsx` |
+| [SectionTabs](components/SectionTabs.md) | tabs, big tabs | storefront | Two or three curated product lists share one place on Home. | class `section-head` in `src/views/Storefront.tsx` |
+| [SegmentedControl](components/SegmentedControl.md) | toggle group, tabs, button group, radio group | admin and app bar | Exactly one of two to six short options is on, and the change shows at once. | `src/components/SegmentedControl.tsx` |
+| [SideNav](components/SideNav.md) | sidebar, left menu | admin | People move between the admin's pages. | class `admin__nav` in `src/App.tsx` |
+| [SiteHeader](components/SiteHeader.md) | navbar, top navigation, store header | storefront | Every store page, once, at the top. | class `store__header` in `src/views/Storefront.tsx` |
+| [StatCard](components/StatCard.md) | KPI, metric tile, scorecard | admin | One number answers one of the page's main questions and has something to be compared with. | `src/components/StatCard.tsx` |
+| [StatusPill](components/StatusPill.md) | badge, tag, label, chip | admin | A thing has a state people scan for: live, waiting, off. A count says how much waits behind a navigation item. | `src/components/StatusPill.tsx` |
+| [TrendChart](components/TrendChart.md) | line chart, time series | admin | The question is how a rate moves day by day against its reference. | `src/components/TrendChart.tsx` |
+| [VariantCard](components/VariantCard.md) | draft card, copy editor | admin | A piece of copy is written, checked and approved before shoppers see it. | class `variant` in `src/views/admin/Copy.tsx` |
+| [WhyPopover](components/WhyPopover.md) | info popover, tooltip, explanation | storefront | A banner is personalised. It always comes with one. | `src/components/WhyPopover.tsx` |
+
+## Often confused
+
+| You reached for | But you need | Use |
+|---|---|---|
+| AppBar | Store navigation | SiteHeader |
+| AppBar | Admin navigation | SideNav |
+| AppBar | A page's title and filters | PageHeader |
+| AttentionCallout | Good news or a confirmation | nothing: the changed StatusPill already says it |
+| AttentionCallout | One field's error | FormField, with the message beside the field |
+| AttentionCallout | A single row's state | StatusPill in that row |
+| BundleSection | Products that stand alone | ProductCard in a grid |
+| BundleSection | One suggested product | PersonalisedBanner |
+| Button | A menu entry or a link whose label is a place ("Cases", "Lips") | SiteHeader, SideNav or a link |
+| Button | Picking exactly one of a few | SegmentedControl |
+| Button | Picking any number of many | ChoiceChips |
+| Button | The call to action on a banner | `promo__cta` or `slide__cta`, part of PersonalisedBanner |
+| Button | A list of things that need a person | the AttentionCallout block, which brings its own Buttons |
+| CaseList | Comparing things on the same columns | DataTable |
+| CaseList | Seeing what a row looks like, not editing it | DataTable with a PreviewPane |
+| CaseList | Moving between pages | SideNav |
+| ChoiceChips | Exactly one option | SegmentedControl |
+| ChoiceChips | One setting that is on or off | the switch in FormField |
+| ChoiceChips | A word that only describes | StatusPill |
+| ChoiceChips | Filters on a store category page | FilterBar |
+| DataTable | Working through things one at a time | CaseList |
+| DataTable | Change over time | TrendChart |
+| DataTable | Three or four headline numbers | StatCard |
+| DataTable | Every shopper on every page | PreviewTable |
+| DecisionTrace | Explaining a banner to a shopper | WhyPopover |
+| DecisionTrace | Who a case reaches | DataTable in Cases |
+| FilterBar | Filters on an admin page | the FilterRow in PageHeader |
+| FilterBar | Switching between three curated lists on Home | SectionTabs |
+| FormField | Filtering a list while typing | SearchField |
+| FormField | Any number of a few options | ChoiceChips |
+| FormField | Two to six options that change the view, not a value | SegmentedControl |
+| FormField | Showing a value nobody can change here | plain text, or the read-only field for live copy |
+| LanguageFlag | A country, a market or a currency | words |
+| LanguageFlag | Switching language | SegmentedControl |
+| MegaMenu | A short list of actions | there is no action menu in Mavera yet: propose one |
+| MegaMenu | Moving between admin pages | SideNav |
+| NowPreview | What one chosen shopper sees | PreviewPane |
+| NowPreview | All shoppers at once | PreviewTable |
+| NowPreview | A draft's fields and checks | VariantCard |
+| PageHeader | The title of a chart or table | Panel |
+| PageHeader | The top of a store page | SiteHeader: category pages have no title band |
+| Panel | One number | StatCard |
+| Panel | A product | ProductCard |
+| Panel | Something a person must act on | AttentionCallout |
+| Panel | Grouping everything on a page | nothing: panels never sit inside panels |
+| PersonalisedBanner | A product in a grid | ProductCard |
+| PersonalisedBanner | An editorial band the engine doesn't choose | QuizPanel |
+| PersonalisedBanner | A message about the site, such as delivery | there is no announcement bar in Mavera, on purpose |
+| PreviewPane | Editing the chosen thing | CaseList with an editor |
+| PreviewPane | What is live for a copy set | NowPreview |
+| PreviewPane | Comparing all rows at once | PreviewTable |
+| PreviewTable | Comparing numbers | DataTable |
+| PreviewTable | One shopper | PreviewPane |
+| ProductCard | The product the engine picked | PersonalisedBanner |
+| ProductCard | A step in a routine | BundleSection |
+| ProductCard | A chart, a table or a number | Panel or StatCard |
+| QuizPanel | A suggestion for this shopper | PersonalisedBanner |
+| QuizPanel | Products to buy now | ProductCard in a grid |
+| SearchField | Entering a value that is saved | FormField |
+| SearchField | Under about ten rows | nothing: the list is short enough to scan |
+| SearchField | Narrowing by a few known states | SegmentedControl |
+| SectionTabs | Switching a view or a range in the admin | SegmentedControl |
+| SectionTabs | Filtering a category | FilterBar |
+| SectionTabs | Going to another page | SiteHeader |
+| SegmentedControl | Any number of options | ChoiceChips |
+| SegmentedControl | More than six options, or long labels | the select in FormField |
+| SegmentedControl | One setting that is on or off | the switch in FormField |
+| SegmentedControl | Doing something | Button |
+| SegmentedControl | Product lists on Home | SectionTabs |
+| SideNav | Choosing what to edit on a page | CaseList |
+| SideNav | Changing the view of the same data | SegmentedControl |
+| SideNav | Store categories | SiteHeader |
+| SiteHeader | The demo frame | AppBar |
+| SiteHeader | Admin pages | SideNav with PageHeader |
+| StatCard | Change day by day | TrendChart |
+| StatCard | The same number for several things | DataTable |
+| StatCard | A count of things waiting | StatusPill, or AttentionCallout if it blocks something |
+| StatusPill | Something people can press | Button or ChoiceChips: a pill is never interactive |
+| StatusPill | Something a person must act on now | AttentionCallout |
+| StatusPill | A product on sale | the price in ProductCard: cards carry no badges |
+| StatusPill | A category or a series in a chart | plain text, or the chart's own colours |
+| TrendChart | One number for the whole period | StatCard |
+| TrendChart | Comparing cases with each other | DataTable with its ComparisonBars |
+| TrendChart | More than two series | ask first: the chart is built for two |
+| VariantCard | Showing what is live | NowPreview |
+| VariantCard | Editing a rule | FormField |
+| VariantCard | Choosing which set to open | CaseList |
+| WhyPopover | Explaining the engine to a colleague | DecisionTrace |
+| WhyPopover | Explaining a number in the admin | the hint in Panel or the note in StatCard |
+| WhyPopover | A message that must be answered | there is no dialog in Mavera yet: propose one |
