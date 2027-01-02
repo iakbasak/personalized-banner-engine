@@ -63,7 +63,8 @@ CaseListItem
 Editor
   title: string
   intro?: ReactNode // One sentence on what this thing is or does.
-  status?: ReactNode // On the right of the title: the Switch or the StatusPill.
+  status?: ReactNode // On the right of the title: the Switch or the StatusPill. Both fit side by side when a thing is switched on and off and also has a state.
+  actions?: ReactNode // Buttons for the whole item, in a row at the bottom: one main action, quiet ones after it.
   children: ReactNode
 
 ListAndEditor
@@ -77,7 +78,7 @@ ListAndEditor
 
 - Items are `control-lg` tall, `radius-sm`, `text-ui`; an optional second line in `text-xs` ink-muted, and a StatusPill on the right.
 - Hover: `surface-muted`. Current: lifts onto `surface` with `shadow-raised` and weight-medium, with `aria-current`.
-- Stacks above the editor under 820px.
+- Stacks above the editor under 1000px.
 - **Keyboard:** Tab reaches each item, Enter or Space opens it in the editor.
 
 ## Cases

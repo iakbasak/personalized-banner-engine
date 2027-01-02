@@ -3,9 +3,11 @@
 //   :root, [data-theme="<first>"] { colours; shadows }
 //   :root { spacing; radius; every other family; --font-<key> }
 //   .<style> per type style
-// Run: node scripts/build-tokens.mjs [out.css]
+// It also writes design/mavera.tokens.json, the same tokens in the shared DTCG format (scripts/dtcg.mjs).
+// Run: node scripts/build-tokens.mjs [out.css] [out.tokens.json]
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { toDtcg } from './dtcg.mjs'
 
 const root = resolve(dirname(new URL(import.meta.url).pathname), '..')
 const tokens = JSON.parse(readFileSync(resolve(root, 'design/tokens.json'), 'utf8'))
@@ -40,3 +42,8 @@ for (const g of tokens.type.groups)
 mkdirSync(dirname(out), { recursive: true })
 writeFileSync(out, lines.join('\n') + '\n')
 console.log(`tokens.css: ${lines.length} lines → ${out}`)
+
+const dtcg = toDtcg(tokens)
+const shared = resolve(root, process.argv[3] ?? (process.argv[2] ? `${out}.tokens.json` : 'design/mavera.tokens.json'))
+writeFileSync(shared, JSON.stringify(dtcg.file, null, 2) + '\n')
+console.log(`mavera.tokens.json: ${dtcg.kept} of ${dtcg.total} tokens in the DTCG format`)

@@ -9,7 +9,9 @@ For many things of one kind that are opened and changed one at a time. Working e
 
 In code: `ListAndEditor` places the two columns, `CaseList` and `Editor` fill them, `Fields` lays out the form.
 
-The first item is open when the page loads, so the right side is never empty. Under 820px the list comes first, then the editor.
+An action on the whole item, such as *Approve and go live*, goes in `actions` on the Editor, under the fields.
+
+The first item is open when the page loads, so the right side is never empty. Under 1000px the list comes first, then the editor.
 
 **Avoid**
 

@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { editorialRoutine } from '../data/copy'
 import { productById, productImage } from '../data/catalog'
+import { buys } from '../data/storeText'
 import { bannerPalette } from '../engine/color'
 import type { ResolvedCopy } from '../engine/copy'
 import type { BannerLayout, CaseMatch, Lang } from '../engine/types'
@@ -42,9 +43,11 @@ interface Props {
   editorial?: Editorial
   /** The shopper's store address, such as #/store/emma: the links open the product's category. Without it the banner is a picture of itself. */
   store?: string
+  /** Called when the button's words promise the bag: Add to bag, Reorder. */
+  onAdd?: (productId: string) => void
 }
 
-export function Banner({ match, layout, copy, lang, editorial = 'collection', store }: Props) {
+export function Banner({ match, layout, copy, lang, editorial = 'collection', store, onAdd }: Props) {
   const product = match ? productById.get(match.productId) : undefined
   const anchor = match?.anchorProductId ? productById.get(match.anchorProductId) : undefined
   const href = store && `${store}/${product?.category ?? (editorial === 'routine' ? 'face' : 'lips')}`
@@ -93,9 +96,15 @@ export function Banner({ match, layout, copy, lang, editorial = 'collection', st
       <div className="slide__copy">
         <span className="slide__tag">{tag}</span>
         <h2 className="slide__headline">{headline}</h2>
-        <a className="slide__cta" href={href}>
-          {cta}
-        </a>
+        {store && onAdd && product && buys(cta) ? (
+          <button className="slide__cta" onClick={() => onAdd(product.id)}>
+            {cta}
+          </button>
+        ) : (
+          <a className="slide__cta" href={href}>
+            {cta}
+          </a>
+        )}
       </div>
 
       <div className="slide__stage" aria-hidden={!product}>

@@ -1,0 +1,2425 @@
+{
+  "$description": "Mavera: 184 of 241 tokens, in the Design Tokens Community Group format. Generated from tokens.json by npm run tokens. Left out, because the format has no unit for them: tracking-tight, tracking-tighter, tracking-display, tracking-hero, measure, slide-inset, slide-dots-bottom, slide-radius, slide-tag-text, slide-tag-pad-y, slide-tag-pad-x, slide-headline, slide-gap, slide-cta-gap, slide-cta-text, slide-cta-pad-y, slide-cta-pad-x, slide-chip-inset, slide-chip-pad, slide-chip-gap, slide-thumb, slide-chip-text, slide-chip-sub, slide-chip-end, slide-go, slide-go-icon, slide-shadow, slide-m-pad-top, slide-m-pad-x, slide-m-pad-bottom, slide-m-tag-text, slide-m-tag-pad-y, slide-m-tag-pad-x, slide-m-headline, slide-m-gap, slide-m-cta-text, slide-m-cta-pad-y, slide-m-cta-pad-x, slide-m-cta-gap, slide-m-stage, slide-m-chip-pad, slide-m-chip-gap, slide-m-thumb, slide-m-chip-text, slide-m-chip-sub, slide-m-chip-end, slide-m-go, slide-m-go-icon, slide-m-dots-top, slide-m-dots-end, tilt-promo, tilt-anchor, tilt-sm, tilt-md, turn-caret, turn-flip, blur-glass.",
+  "color": {
+    "surface": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Page background, header, cards and popovers. Fill of white chips and buttons on dark or coloured grounds."
+    },
+    "surface-canvas": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9686,
+          0.9686,
+          0.9725
+        ],
+        "hex": "#f7f7f8"
+      },
+      "$description": "Admin page background. Cards (surface) sit on it so panels read without heavy borders. ink is 17.3:1 on it."
+    },
+    "surface-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9804,
+          0.9804,
+          0.9804
+        ],
+        "hex": "#fafafa"
+      },
+      "$description": "Table header rows and the sticky shopper column head in admin tables."
+    },
+    "surface-muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9569,
+          0.9569,
+          0.9569
+        ],
+        "hex": "#f4f4f4"
+      },
+      "$description": "Product card and media wells: packshots sit on it, never on white. Track of segmented controls and hover fill of rows and nav items."
+    },
+    "surface-blush": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9255,
+          0.8392,
+          0.8118
+        ],
+        "hex": "#ecd6cf"
+      },
+      "$description": "Ground of the quiz panel and other editorial bands. ink on it is 13.4:1."
+    },
+    "surface-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0706,
+          0.0706,
+          0.0706
+        ],
+        "hex": "#121212"
+      },
+      "$description": "App bar, primary storefront button, footer and the decision trace chip."
+    },
+    "surface-inverse-raised": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1098,
+          0.1098,
+          0.1294
+        ],
+        "hex": "#1c1c21"
+      },
+      "$description": "The decision trace panel and other dark popovers laid over the page."
+    },
+    "surface-inverse-hover": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1647,
+          0.1647,
+          0.1922
+        ],
+        "hex": "#2a2a31"
+      },
+      "$description": "Hover and selected fills on dark surfaces: trace tabs, cards inside the trace."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0706,
+          0.0706,
+          0.0706
+        ],
+        "hex": "#121212"
+      },
+      "$description": "All body text and headings on surface, surface-muted and surface-canvas (18.7:1 on surface)."
+    },
+    "ink-2": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2392,
+          0.2392,
+          0.2392
+        ],
+        "hex": "#3d3d3d"
+      },
+      "$description": "Secondary labels in admin: field labels, inactive nav items, popover detail (10.9:1 on surface)."
+    },
+    "ink-muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.4196,
+          0.4196,
+          0.4196
+        ],
+        "hex": "#6b6b6b"
+      },
+      "$description": "Helper text: product category, shade names, table captions, deltas with no change (5.3:1 on surface, 4.9:1 on surface-muted)."
+    },
+    "ink-subtle": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.549,
+          0.549,
+          0.549
+        ],
+        "hex": "#8c8c8c"
+      },
+      "$description": "Inactive section tabs and chart ticks only. 3.4:1 on surface, so only at 24px and above, or for non-text marks."
+    },
+    "on-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Text and icons on surface-inverse, on personalised banners and on system fills."
+    },
+    "on-inverse-muted": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6314,
+          0.6314,
+          0.6588
+        ],
+        "hex": "#a1a1a8"
+      },
+      "$description": "Secondary text on surface-inverse and surface-inverse-raised (7.3:1 and 6.6:1)."
+    },
+    "line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.902,
+          0.902,
+          0.902
+        ],
+        "hex": "#e6e6e6"
+      },
+      "$description": "Hairlines: header bottom edge, card and table borders, dividers."
+    },
+    "line-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8118,
+          0.8118,
+          0.8118
+        ],
+        "hex": "#cfcfcf"
+      },
+      "$description": "Control borders: outline buttons, inputs, filter pills (rests at 1.5:1 beside surface; the label carries the meaning)."
+    },
+    "line-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2039,
+          0.2039,
+          0.2314
+        ],
+        "hex": "#34343b"
+      },
+      "$description": "Hairlines on dark surfaces: trace dividers, timeline rail."
+    },
+    "on-colour-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.85,
+        "hex": "#ffffff"
+      },
+      "$description": "Outline of the 'Picked for you' tag on banners."
+    },
+    "on-colour-faint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.5,
+        "hex": "#ffffff"
+      },
+      "$description": "Inactive slider dots on a banner."
+    },
+    "on-colour-ring": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.6,
+        "hex": "#ffffff"
+      },
+      "$description": "Ring around a hovered white button on a banner, so it keeps its edge after it turns dark."
+    },
+    "on-colour-halo": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.35,
+        "hex": "#ffffff"
+      },
+      "$description": "Halo around numbered spots on the routine image."
+    },
+    "inverse-ghost": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.08,
+        "hex": "#ffffff"
+      },
+      "$description": "Track of segmented controls and fills of quiet cards on dark surfaces."
+    },
+    "inverse-ghost-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "alpha": 0.16,
+        "hex": "#ffffff"
+      },
+      "$description": "Outlines of shopper pills and quiet buttons on the app bar."
+    },
+    "brand": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.702,
+          0.0706,
+          0.1804
+        ],
+        "hex": "#b3122e"
+      },
+      "$description": "Mavera red, taken from 007 Bold Red. The default banner when no product shade applies. 6.9:1 on surface."
+    },
+    "sale-ink": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7216,
+          0.1569,
+          0.1216
+        ],
+        "hex": "#b8281f"
+      },
+      "$description": "A reduced price set as text on surface or surface-muted (6.3:1 and 5.7:1)."
+    },
+    "system": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2314,
+          0.2471,
+          0.8471
+        ],
+        "hex": "#3b3fd8"
+      },
+      "$description": "The engine's own colour, internal tools only: admin selection, primary admin actions, the personalised series in charts, focus rings. Never shown to shoppers. 7.3:1 on surface."
+    },
+    "system-strong": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1725,
+          0.1843,
+          0.6902
+        ],
+        "hex": "#2c2fb0"
+      },
+      "$description": "Hover and pressed fill of system buttons."
+    },
+    "system-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9255,
+          0.9294,
+          0.9922
+        ],
+        "hex": "#ecedfd"
+      },
+      "$description": "Selected rows in admin lists and the winning reach row."
+    },
+    "system-tint": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9647,
+          0.9647,
+          1
+        ],
+        "hex": "#f6f6ff"
+      },
+      "$description": "Background of a Preview table cell where a case fired."
+    },
+    "system-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7882,
+          0.7961,
+          0.9686
+        ],
+        "hex": "#c9cbf7"
+      },
+      "$description": "Border of a selected admin card or variant."
+    },
+    "on-system": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Text on system fills (7.3:1)."
+    },
+    "system-on-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6196,
+          0.6314,
+          1
+        ],
+        "hex": "#9ea1ff"
+      },
+      "$description": "The system accent on dark surfaces: the trace ring, active trace labels, winning case (7.3:1 on surface-inverse-raised)."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.system}",
+      "$description": "Focus outline on every interactive element, 2px solid, 2px offset. 7.3:1 on surface, 6.8:1 on surface-canvas."
+    },
+    "positive": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1216,
+          0.4784,
+          0.2902
+        ],
+        "hex": "#1f7a4a"
+      },
+      "$description": "Good news as text: an upward delta, an approved copy check, 'Live'. 5.3:1 on surface, 4.6:1 on positive-soft. Always with an arrow or a word."
+    },
+    "positive-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8902,
+          0.949,
+          0.9137
+        ],
+        "hex": "#e3f2e9"
+      },
+      "$description": "Fill of positive pills ('Live')."
+    },
+    "positive-on-inverse": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2902,
+          0.8706,
+          0.502
+        ],
+        "hex": "#4ade80"
+      },
+      "$description": "Positive marks on dark surfaces: the winning case dot, the 'Auto' tag in the trace."
+    },
+    "negative": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7059,
+          0.1373,
+          0.0941
+        ],
+        "hex": "#b42318"
+      },
+      "$description": "Bad news as text: a downward delta, a failing copy check, 'Rejected'. 6.6:1 on surface, 5.8:1 on negative-soft. Always with an arrow or a word."
+    },
+    "negative-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9922,
+          0.9255,
+          0.9176
+        ],
+        "hex": "#fdecea"
+      },
+      "$description": "Fill of negative pills."
+    },
+    "warning": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5412,
+          0.3255,
+          0
+        ],
+        "hex": "#8a5300"
+      },
+      "$description": "Text that needs attention: 'Needs review', 'Too early'. 5.9:1 on warning-soft."
+    },
+    "warning-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          0.9647,
+          0.902
+        ],
+        "hex": "#fff6e6"
+      },
+      "$description": "Fill of warning pills and the Needs attention callout."
+    },
+    "warning-line": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.949,
+          0.8745,
+          0.7098
+        ],
+        "hex": "#f2dfb5"
+      },
+      "$description": "Border of the Needs attention callout."
+    },
+    "info": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0902,
+          0.3608,
+          0.8275
+        ],
+        "hex": "#175cd3"
+      },
+      "$description": "Auto status: the copy the system writes itself from the template. The blue dot in the copy library and Auto pill text. 5.2:1 on info-soft."
+    },
+    "info-soft": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9098,
+          0.9412,
+          0.9922
+        ],
+        "hex": "#e8f0fd"
+      },
+      "$description": "Auto pill background."
+    },
+    "attention": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9137,
+          0.6353,
+          0.2314
+        ],
+        "hex": "#e9a23b"
+      },
+      "$description": "The small dot on a shopper pill whose personalisation is off. A mark, never text."
+    },
+    "chart-primary": {
+      "$type": "color",
+      "$value": "{color.system}",
+      "$description": "The personalised series: lines and bars."
+    },
+    "chart-reference": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.5608,
+          0.5608,
+          0.6
+        ],
+        "hex": "#8f8f99"
+      },
+      "$description": "The holdout series, always dashed or paired with a label, so it never relies on colour alone. 3.2:1 on surface, so it is a mark, not text."
+    },
+    "chart-reference-fill": {
+      "$type": "color",
+      "$value": "{color.line-strong}",
+      "$description": "Holdout bars beside personalised bars."
+    },
+    "chart-grid": {
+      "$type": "color",
+      "$value": "{color.line}",
+      "$description": "Gridlines and the crosshair in charts."
+    },
+    "flag-tr-red": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8902,
+          0.0392,
+          0.0902
+        ],
+        "hex": "#e30a17"
+      },
+      "$description": "Turkish flag in the language marker. Flags keep their official colours and appear only as language markers."
+    },
+    "flag-gb-blue": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0039,
+          0.1294,
+          0.4118
+        ],
+        "hex": "#012169"
+      },
+      "$description": "British flag in the language marker (English)."
+    },
+    "flag-gb-red": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7843,
+          0.0627,
+          0.1804
+        ],
+        "hex": "#c8102e"
+      },
+      "$description": "British flag in the language marker (English)."
+    },
+    "flag-white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1,
+          1,
+          1
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "White in both flags."
+    }
+  },
+  "spacing": {
+    "space-0-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Gaps inside segmented controls and between stacked bars."
+    },
+    "space-1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Icon to label, tight stacks."
+    },
+    "space-1-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Pill padding, gaps inside small chips."
+    },
+    "space-2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Gap between product cards on mobile, default inline gap."
+    },
+    "space-2-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Inner padding of compact controls."
+    },
+    "space-3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Gaps between controls in a row, table cell padding."
+    },
+    "space-3-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Card padding in the trace, compact panels."
+    },
+    "space-4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Gap between product cards, mobile page gutter, card padding in admin."
+    },
+    "space-5": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Card text padding, panel padding."
+    },
+    "space-6": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Gap between headline and button, between admin sections."
+    },
+    "space-8": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "Banner inner padding on mobile, space before a section title."
+    },
+    "space-10": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Desktop page gutter, banner inner padding."
+    },
+    "space-12": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Empty states, large section breaks in admin."
+    },
+    "space-14": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Mega menu top padding."
+    },
+    "space-16": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Space between storefront sections on mobile, bottom of admin pages."
+    },
+    "space-20": {
+      "$type": "dimension",
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      },
+      "$description": "Space above a storefront section title."
+    },
+    "space-24": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "Space between storefront sections on desktop."
+    }
+  },
+  "radius": {
+    "radius-2xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Swatch squares in the trace, chart bars' ends."
+    },
+    "radius-xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "Comparison bars, the BarTip key and small tags."
+    },
+    "radius-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$description": "Segmented control buttons, inputs, tooltips, thumbnails in the trace."
+    },
+    "radius-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Panels, admin cards, popovers, inner media."
+    },
+    "radius-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Product cards, personalised banners, the trace panel."
+    },
+    "radius-pill": {
+      "$type": "dimension",
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      },
+      "$description": "Buttons, tags, chips, swatch dots, the trace chip."
+    }
+  },
+  "shadow": {
+    "shadow-chip": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.0706,
+            0.0706
+          ],
+          "alpha": 0.12,
+          "hex": "#121212"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 8,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 24,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "The white product chip floating on a banner."
+    },
+    "shadow-raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0706,
+              0.0706,
+              0.0706
+            ],
+            "alpha": 0.06,
+            "hex": "#121212"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.902,
+              0.902
+            ],
+            "hex": "#e6e6e6"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "The selected button in a segmented control; admin cards on surface-canvas."
+    },
+    "shadow-card-hover": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.902,
+              0.902
+            ],
+            "hex": "#e6e6e6"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0706,
+              0.0706,
+              0.0706
+            ],
+            "alpha": 0.08,
+            "hex": "#121212"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 6,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 16,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "The Add to bag button resting on a product card."
+    },
+    "shadow-popover": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.902,
+              0.902,
+              0.902
+            ],
+            "hex": "#e6e6e6"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0706,
+              0.0706,
+              0.0706
+            ],
+            "alpha": 0.16,
+            "hex": "#121212"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 16,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 40,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Light popovers: Why am I seeing this?, chart tooltips."
+    },
+    "shadow-menu": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0706,
+            0.0706,
+            0.0706
+          ],
+          "alpha": 0.06,
+          "hex": "#121212"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 24,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 40,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "The mega menu's lower edge."
+    },
+    "shadow-trace": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6196,
+              0.6314,
+              1
+            ],
+            "hex": "#9ea1ff"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1.5,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.35,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 24,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 60,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.2,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 14,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "The open decision trace: a system-on-inverse ring plus a deep drop."
+    },
+    "shadow-trace-chip": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6196,
+              0.6314,
+              1
+            ],
+            "hex": "#9ea1ff"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 1.5,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6196,
+              0.6314,
+              1
+            ],
+            "alpha": 0.35,
+            "hex": "#9ea1ff"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 0,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 18,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.3,
+            "hex": "#000000"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "The folded decision trace chip: ring plus a soft system glow."
+    },
+    "shadow-nudge": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6196,
+            0.6314,
+            1
+          ],
+          "alpha": 0.35,
+          "hex": "#9ea1ff"
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "$description": "Peak of the trace chip's two-pulse nudge on load."
+    },
+    "shadow-packshot": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.22,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 8,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 12,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 10,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "drop-shadow() under packshots on banners and quiz tiles."
+    },
+    "shadow-packshot-lg": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.32,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 14,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 22,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 18,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "drop-shadow() under the tilted packshot on a vertical banner."
+    },
+    "shadow-packshot-sm": {
+      "$type": "shadow",
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0.18,
+          "hex": "#000000"
+        },
+        "offsetX": {
+          "value": 10,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 16,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 14,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "drop-shadow() under packshots on the routine image."
+    }
+  },
+  "text": {
+    "text-2xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 11,
+        "unit": "px"
+      },
+      "$description": "Eyebrows and micro labels in the trace; slide ticks."
+    },
+    "text-xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Pills, table sub-labels, chart ticks, captions."
+    },
+    "text-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 13,
+        "unit": "px"
+      },
+      "$description": "Dense admin text: table heads, toolbar labels, trace body."
+    },
+    "text-ui": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Default admin text, buttons, cells."
+    },
+    "text-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 15,
+        "unit": "px"
+      },
+      "$description": "Storefront body, navigation, product names on mobile."
+    },
+    "text-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 17,
+        "unit": "px"
+      },
+      "$description": "Product names on cards, intro copy."
+    },
+    "text-xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 19,
+        "unit": "px"
+      },
+      "$description": "Routine step names."
+    },
+    "text-2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "Mega menu column titles, vertical banner price, section tabs on mobile."
+    },
+    "text-3xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Admin page titles, mega menu big links."
+    },
+    "text-4xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "KPI values, admin hero numbers."
+    },
+    "text-5xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      },
+      "$description": "Section tabs on desktop."
+    },
+    "text-6xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$description": "Vertical banner headline; section titles on mobile."
+    },
+    "text-7xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$description": "Routine section title."
+    },
+    "text-8xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Quiz headline."
+    },
+    "text-wordmark": {
+      "$type": "dimension",
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$description": "The Mavera wordmark."
+    },
+    "leading-2xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Line height for text-2xs."
+    },
+    "leading-xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Line height for text-xs."
+    },
+    "leading-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      },
+      "$description": "Line height for text-sm."
+    },
+    "leading-ui": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Line height for text-ui and text-md in dense layouts."
+    },
+    "leading-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "Line height for text-md body."
+    },
+    "leading-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 26,
+        "unit": "px"
+      },
+      "$description": "Line height for text-lg and text-xl."
+    },
+    "leading-2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 26,
+        "unit": "px"
+      },
+      "$description": "Line height for text-2xl."
+    },
+    "leading-3xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 30,
+        "unit": "px"
+      },
+      "$description": "Line height for text-3xl."
+    },
+    "leading-4xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$description": "Line height for text-4xl."
+    },
+    "leading-5xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$description": "Line height for text-5xl."
+    },
+    "leading-6xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 35,
+        "unit": "px"
+      },
+      "$description": "Line height for text-6xl headlines (set tight)."
+    },
+    "leading-7xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 52,
+        "unit": "px"
+      },
+      "$description": "Line height for text-7xl."
+    },
+    "leading-8xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 58,
+        "unit": "px"
+      },
+      "$description": "Line height for text-8xl."
+    },
+    "leading-tight": {
+      "$type": "number",
+      "$value": 1.02,
+      "$description": "Unitless line height for fluid hero headlines."
+    },
+    "leading-snug": {
+      "$type": "number",
+      "$value": 1.25,
+      "$description": "Unitless line height for fluid chip text."
+    },
+    "leading-normal": {
+      "$type": "number",
+      "$value": 1.5,
+      "$description": "Unitless base line height."
+    },
+    "weight-regular": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$description": "Body text."
+    },
+    "weight-medium": {
+      "$type": "fontWeight",
+      "$value": 500,
+      "$description": "Headlines, product names, buttons, navigation."
+    },
+    "weight-semibold": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$description": "Admin titles, KPI values, selected segments. Never on the storefront."
+    }
+  },
+  "stroke": {
+    "stroke-hair": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "Hairlines, control borders, table rules."
+    },
+    "stroke-regular": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.5,
+        "unit": "px"
+      },
+      "$description": "Active nav underline, trace ring, timeline markers."
+    },
+    "stroke-bold": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Chart lines, focus ring, selected swatch ring."
+    }
+  },
+  "size": {
+    "container": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1400,
+        "unit": "px"
+      },
+      "$description": "Maximum storefront content width. The header rule runs full width; everything else sits in this column with the gutter outside it."
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Storefront page gutter on desktop."
+    },
+    "gutter-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Storefront page gutter under 700px."
+    },
+    "hero-ratio": {
+      "$type": "number",
+      "$value": 2.15,
+      "$description": "Width to height of a hero slide on desktop. Below 640px the slide stacks and grows to fit."
+    },
+    "app-bar-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 58,
+        "unit": "px"
+      },
+      "$description": "Height of the demo app bar; admin and trace offsets are measured from it."
+    },
+    "nav-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 216,
+        "unit": "px"
+      },
+      "$description": "Admin side navigation."
+    },
+    "list-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 224,
+        "unit": "px"
+      },
+      "$description": "Case list beside the Cases and Copy editors; it runs down the page while the editor and the reach table stack beside it."
+    },
+    "list-width-wide": {
+      "$type": "dimension",
+      "$value": {
+        "value": 300,
+        "unit": "px"
+      },
+      "$description": "Copy library list: product, case and status on one line each."
+    },
+    "trace-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 384,
+        "unit": "px"
+      },
+      "$description": "The open decision trace."
+    },
+    "preview-pane": {
+      "$type": "dimension",
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      },
+      "$description": "The sticky preview column beside a table (Cases: who gets it, and what they see)."
+    },
+    "promo-preview": {
+      "$type": "dimension",
+      "$value": {
+        "value": 260,
+        "unit": "px"
+      },
+      "$description": "Width of a vertical banner shown on its own in a preview pane, about the width it has in the storefront grid."
+    },
+    "popover-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 340,
+        "unit": "px"
+      },
+      "$description": "Why am I seeing this? popover."
+    },
+    "tooltip-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 160,
+        "unit": "px"
+      },
+      "$description": "Minimum chart tooltip width."
+    },
+    "control-xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "Rank circles in the trace."
+    },
+    "control-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$description": "Small icon buttons, trace tabs, pager buttons."
+    },
+    "control-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 34,
+        "unit": "px"
+      },
+      "$description": "Default admin controls and the folded trace avatar."
+    },
+    "control-lg": {
+      "$type": "dimension",
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$description": "Banner CTA, numbered spots, routine step numbers."
+    },
+    "control-xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Add to bag on cards."
+    },
+    "control-2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 56,
+        "unit": "px"
+      },
+      "$description": "Large storefront CTA."
+    },
+    "icon-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Icons in admin and the trace."
+    },
+    "icon-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Header icons."
+    },
+    "dot-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 7,
+        "unit": "px"
+      },
+      "$description": "Status dots: shopper flag, trace result, Preview label."
+    },
+    "dot-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9,
+        "unit": "px"
+      },
+      "$description": "Timeline markers."
+    },
+    "swatch": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Shade swatches on cards; legend swatches."
+    },
+    "flag-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$description": "Language flag width (3:2 flags at 20 × 14 with a hairline ring)."
+    },
+    "flag-height": {
+      "$type": "dimension",
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Language flag height."
+    },
+    "thumb-sm": {
+      "$type": "dimension",
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$description": "Routine thumbnails on mobile."
+    },
+    "thumb-md": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "Routine thumbnails on desktop."
+    },
+    "field-number": {
+      "$type": "dimension",
+      "$value": {
+        "value": 96,
+        "unit": "px"
+      },
+      "$description": "Width of a number field with its unit and stepper inside (InputGroup): fits 999 and 'days'."
+    },
+    "field-range": {
+      "$type": "dimension",
+      "$value": {
+        "value": 168,
+        "unit": "px"
+      },
+      "$description": "Width of a range field with its value (Priority), so a row of rule fields stays on one line."
+    },
+    "column-min": {
+      "$type": "dimension",
+      "$value": {
+        "value": 200,
+        "unit": "px"
+      },
+      "$description": "Minimum width of a Preview table column and of the shopper column."
+    },
+    "column-preview": {
+      "$type": "dimension",
+      "$value": {
+        "value": 176,
+        "unit": "px"
+      },
+      "$description": "Minimum width of a page column in the Preview table, so five pages fit beside the shopper column at 1440px."
+    },
+    "media-min": {
+      "$type": "dimension",
+      "$value": {
+        "value": 220,
+        "unit": "px"
+      },
+      "$description": "Minimum height of the packshot area in a vertical banner."
+    },
+    "panel-min": {
+      "$type": "dimension",
+      "$value": {
+        "value": 560,
+        "unit": "px"
+      },
+      "$description": "Quiz panel minimum height and copy width."
+    },
+    "table-narrow": {
+      "$type": "dimension",
+      "$value": {
+        "value": 420,
+        "unit": "px"
+      },
+      "$description": "Daily numbers table under a chart."
+    },
+    "admin-max": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1280,
+        "unit": "px"
+      },
+      "$description": "Admin page content width."
+    },
+    "admin-max-wide": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1680,
+        "unit": "px"
+      },
+      "$description": "Admin pages built around a wide table (Preview)."
+    }
+  },
+  "transform": {
+    "lift": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "How far the Add to bag button travels as it appears."
+    },
+    "popover-offset": {
+      "$type": "dimension",
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "Gap between a trigger and its popover."
+    },
+    "caret": {
+      "$type": "dimension",
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$description": "Size of a popover's arrow."
+    }
+  },
+  "duration": {
+    "duration-fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 120,
+        "unit": "ms"
+      },
+      "$description": "Colour changes on hover."
+    },
+    "duration-base": {
+      "$type": "duration",
+      "$value": {
+        "value": 160,
+        "unit": "ms"
+      },
+      "$description": "Appear and disappear: Add to bag, chevrons."
+    },
+    "duration-slow": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Slider dot width."
+    },
+    "duration-enter": {
+      "$type": "duration",
+      "$value": {
+        "value": 180,
+        "unit": "ms"
+      },
+      "$description": "Popovers and the trace opening."
+    },
+    "duration-nudge": {
+      "$type": "duration",
+      "$value": {
+        "value": 2.4,
+        "unit": "s"
+      },
+      "$description": "One pulse of the trace chip's nudge (it runs twice, then stops)."
+    },
+    "delay-nudge": {
+      "$type": "duration",
+      "$value": {
+        "value": 600,
+        "unit": "ms"
+      },
+      "$description": "Wait before the nudge starts."
+    }
+  },
+  "easing": {
+    "ease-standard": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ],
+      "$description": "Hover colour changes."
+    },
+    "ease-out": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "$description": "Things entering: popovers, the trace."
+    },
+    "ease-in-out": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.42,
+        0,
+        0.58,
+        1
+      ],
+      "$description": "Looping nudges."
+    }
+  },
+  "z-index": {
+    "z-raised": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Above siblings: sticky table column, overlapped product."
+    },
+    "z-content": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Text over imagery on banners."
+    },
+    "z-dots": {
+      "$type": "number",
+      "$value": 3,
+      "$description": "Slider dots."
+    },
+    "z-header": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Store header and its mega menu."
+    },
+    "z-app-bar": {
+      "$type": "number",
+      "$value": 5,
+      "$description": "The app bar."
+    },
+    "z-skip": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Skip link."
+    },
+    "z-popover": {
+      "$type": "number",
+      "$value": 20,
+      "$description": "Why am I seeing this? and chart tooltips."
+    },
+    "z-trace": {
+      "$type": "number",
+      "$value": 60,
+      "$description": "The decision trace, above everything."
+    }
+  },
+  "opacity": {
+    "opacity-faint": {
+      "$type": "number",
+      "$value": 0.45,
+      "$description": "A cell or card that is present but not the point: Preview cells with no banner."
+    },
+    "opacity-disabled": {
+      "$type": "number",
+      "$value": 0.55,
+      "$description": "Switched-off cases in the trace and admin."
+    },
+    "opacity-dim": {
+      "$type": "number",
+      "$value": 0.7,
+      "$description": "The struck-through old price on a banner; rejected copy."
+    },
+    "opacity-soft": {
+      "$type": "number",
+      "$value": 0.85,
+      "$description": "Secondary text on a banner (Why am I seeing this?)."
+    }
+  },
+  "font-family": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "DM Sans Variable",
+        "DM Sans",
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "sans-serif"
+      ]
+    },
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Young Serif",
+        "Georgia",
+        "serif"
+      ]
+    }
+  },
+  "typography": {
+    "type-hero": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 50,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "lineHeight": 1.04,
+        "letterSpacing": {
+          "value": -2,
+          "unit": "px"
+        }
+      },
+      "$description": "Hero slide headline at a 1280–1400px slide (3.9% of the slide width, so it scales with the slider). One per slide."
+    },
+    "type-section": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 30,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "lineHeight": 1.2,
+        "letterSpacing": {
+          "value": -0.9,
+          "unit": "px"
+        }
+      },
+      "$description": "Section tabs and section titles (22px on mobile)."
+    },
+    "type-title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "lineHeight": 1.2143,
+        "letterSpacing": {
+          "value": -0.56,
+          "unit": "px"
+        }
+      },
+      "$description": "Panel and drawer titles."
+    },
+    "type-body-l": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 17,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.5294,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Product names on cards (17px, weight 500) and long-form intro copy."
+    },
+    "type-body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 15,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.4667,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Default text, navigation (weight 500), prices."
+    },
+    "type-body-s": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.3846,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Product category, shade names, captions."
+    },
+    "type-label": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "lineHeight": 1.3333,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Tags and small labels. Sentence case, never tracked capitals."
+    },
+    "type-wordmark": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.display}",
+        "fontSize": {
+          "value": 32,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1,
+        "letterSpacing": {
+          "value": -0.64,
+          "unit": "px"
+        }
+      },
+      "$description": "The logotype. Mavera has no drawn mark: the name set in Young Serif is the logo."
+    },
+    "type-ui-title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "lineHeight": 1.25,
+        "letterSpacing": {
+          "value": -0.24,
+          "unit": "px"
+        }
+      },
+      "$description": "Admin page titles. One per page."
+    },
+    "type-ui-metric": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "lineHeight": 1.2143,
+        "letterSpacing": {
+          "value": -0.56,
+          "unit": "px"
+        }
+      },
+      "$description": "KPI values. Tabular figures."
+    },
+    "type-ui-heading": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 15,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "lineHeight": 1.3333,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Panel and section titles inside admin pages."
+    },
+    "type-ui-body": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.4286,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Default admin text, table cells, buttons (weight 500)."
+    },
+    "type-ui-small": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 13,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.3846,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Table heads, toolbar labels, decision trace body."
+    },
+    "type-ui-caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "lineHeight": 1.3333,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Pills, sub-labels, chart ticks."
+    },
+    "type-ui-micro": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "lineHeight": 1.2727,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        }
+      },
+      "$description": "Eyebrows in the trace and slide-sized labels. Never body text."
+    }
+  }
+}

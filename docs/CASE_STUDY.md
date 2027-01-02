@@ -60,7 +60,7 @@ I worked with Claude as a hands-on engineering partner. I owned the product dire
 
 ### What this changed
 
-In total this took **three days** of focused building, on top of a concept I had already explored at work. In a traditional design, handoff, front-end and back-end cycle, reaching a working prototype with a token-enforced design system and realistic data would take several weeks across several roles.
+In total the first version took **three days** of focused building, on top of a concept I had already explored at work. In a traditional design, handoff, front-end and back-end cycle, reaching a working prototype with a token-enforced design system and realistic data would take several weeks across several roles.
 
 After 20+ years in product design and leading teams, the biggest change for me is the feedback loop. When a working prototype is cheap, you spend less time debating static mockups and writing handoff specs, and more time testing real data, edge cases and team decisions. The design system becomes the brief: the better it is written, the less anyone, human or AI, has to guess. That's the way of working I want to bring to the teams I lead.
 

@@ -49,6 +49,30 @@ describe('tokens', () => {
   })
 })
 
+describe('tokens in the shared DTCG format', () => {
+  const shared = read('design/mavera.tokens.json')
+  const file = JSON.parse(shared)
+
+  it('mavera.tokens.json is compiled from tokens.json and not edited by hand', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'dtcg-'))
+    execFileSync('node', ['scripts/build-tokens.mjs', join(dir, 'tokens.css'), join(dir, 'out.tokens.json')])
+    expect(shared).toBe(read(join(dir, 'out.tokens.json')))
+  })
+
+  it('every token is in it, or named as one the format cannot say', () => {
+    for (const [family, body] of families) for (const t of body.tokens) expect(!!file[family.replace('zIndex', 'z-index')]?.[t.name] || file.$description.includes(t.name), t.name).toBe(true)
+  })
+
+  it('every token has a type, a complete value, and aliases that resolve', () => {
+    for (const [group, list] of Object.entries(file).filter(([k]) => !k.startsWith('$')) as [string, Record<string, { $type: string; $value: unknown }>][])
+      for (const [name, token] of Object.entries(list)) {
+        expect(token.$type, name).toBeTruthy()
+        expect(JSON.stringify(token.$value), `${group}.${name}`).not.toMatch(/null|NaN/)
+        for (const [, g, n] of JSON.stringify(token.$value).matchAll(/"\{([\w-]+)\.([\w-]+)\}"/g)) expect(file[g]?.[n], `${name} → ${g}.${n}`).toBeDefined()
+      }
+  })
+})
+
 describe('stylesheet', () => {
   it('uses only custom properties that exist', () => {
     const defined = new Set([...(tokensCss + stylesheet).matchAll(/(--[a-z0-9-]+)\s*:/g)].map((m) => m[1].slice(2)))
@@ -138,6 +162,7 @@ describe('made for AI', () => {
   it('INDEX.md and the props in the guidelines are generated, not edited by hand', () => {
     const out = mkdtempSync(join(tmpdir(), 'index-'))
     execFileSync('node', ['scripts/build-index.mjs', out])
+    expect(read('public/llms.txt'), 'llms.txt: run npm run index').toBe(read(join(out, 'llms.txt')))
     for (const f of ['INDEX.md', ...readdirSync('design/components').map((g) => `components/${g}`)]) expect(read(`design/${f}`), `${f}: run npm run index`).toBe(read(join(out, f)))
   })
 

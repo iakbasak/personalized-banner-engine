@@ -24,6 +24,7 @@ export const t = {
   type: { tr: 'Ürün tipi', en: 'Product type' },
   addToBag: { tr: 'Sepete ekle', en: 'Add to bag' },
   added: { tr: 'sepete eklendi', en: 'added to your bag' },
+  clearFilters: { tr: 'Filtreleri temizle', en: 'Clear filters' },
   noMatch: { tr: 'Bu filtreye uyan ürün yok. Başka bir ürün tipi dene.', en: 'Nothing matches this filter. Try another product type.' },
   setEyebrow: { tr: 'Rutini tamamla', en: 'Shop the routine' },
   setTitle: { tr: 'Üç adımda gün boyu kalan baz', en: 'Build a base that lasts in three steps' },

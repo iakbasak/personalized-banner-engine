@@ -38,6 +38,7 @@ ProductGrid
   promo?: ReactNode // The vertical PersonalisedBanner, in the first cell.
   onAdd?: (productId: string) => void
   empty?: string // What to say when a filter leaves nothing.
+  emptyAction?: ReactNode // One quiet Button under it, such as Clear filters.
 
 Price
   p: Product

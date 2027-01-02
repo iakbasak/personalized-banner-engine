@@ -112,6 +112,7 @@ EmptyState
 - **Selectable rows** (`table--select`): the whole row is the target, `surface-subtle` on hover, `system-tint` when selected (`aria-selected`), focusable with Enter. Pair with a PreviewPane.
 - **Controls in a row:** a Switch or a small quiet Button may stand in a cell. A table whose rows are selectable holds no other controls.
 - **On a phone** (under 700px) every row stands on its own: the name on top, then each value with its column name in front (`data-label`). The sortable heads become one row above. A cell with `NoValue` drops out. Nothing scrolls sideways.
+- **On a tablet** a table wider than its panel scrolls inside the panel; the page never does.
 - **Nothing to show:** `empty` says why and what to change. See the recipe *When there is no answer yet*.
 - **Numbers and dates:** right-aligned, tabular figures. Money as `$5,934` (or `$23.0k` from $10,000); dates as `Dec 14`.
 - **ComparisonBars:** personalised (`chart-primary`, on-system label) over holdout (`chart-reference-fill`, ink label), `radius-xs`, `leading-sm` tall, scaled to the largest value in the table; a legend under the table.

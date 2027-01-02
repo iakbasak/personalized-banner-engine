@@ -8,6 +8,8 @@ For a store page that lists one category. Working example: `src/views/Storefront
 4. **First cell: the vertical PersonalisedBanner**, only when a case fits. Its product is left out of the grid.
 5. **WhyPopover on the banner,** always.
 
+A page of hand-picked products, such as *New in*, is the same page without step 4. Its `h1` names the collection, and its products are a list of ids in `src/data/`.
+
 Without consent, or without a case that fits, the page is the grid alone.
 
 **Avoid**

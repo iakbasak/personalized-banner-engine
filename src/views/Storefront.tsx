@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Button } from '../components/Button'
 import { BundleSection } from '../components/BundleSection'
 import { DecisionTrace } from '../components/DecisionTrace'
 import { FilterBar } from '../components/FilterBar'
@@ -86,7 +87,7 @@ function Home({ shopper, decision, slides, lang, onAdd, onShopAll }: PageProps &
   return (
     <>
       <div className="wrap slot">
-        <HeroSlider slides={slides} lang={lang} store={`#/store/${shopper.id}`} />
+        <HeroSlider slides={slides} lang={lang} store={`#/store/${shopper.id}`} onAdd={(id) => onAdd([id])} />
         <div className="slot__meta">
           <WhyPopover decision={decision} shopper={shopper} lang={lang} onConsent={(v) => setConsent(shopper.id, v)} />
         </div>
@@ -123,6 +124,11 @@ function Category({ shopper, decision, slides, lang, onAdd, page, kind }: PagePr
         lang={lang}
         onAdd={(id) => onAdd([id])}
         empty={t.noMatch[lang]}
+        emptyAction={
+          <Button variant="quiet" onClick={() => setFilter(noFilter)}>
+            {t.clearFilters[lang]}
+          </Button>
+        }
         promo={
           promoId && (
             <PromoCard

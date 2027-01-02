@@ -69,7 +69,7 @@ Built for a merchandiser who opens it with three questions: *Is it working? Does
 
 ## Design system
 
-Storefront and admin share one design system, **Mavera**: 241 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 30 documented components. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See it live on the [design system page](https://iakbasak.github.io/personalized-banner-engine/#/system), and read [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
+Storefront and admin share one design system, **Mavera**: 241 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 30 documented components, each a typed React file with its props written into its guideline from the code. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See it live on the [design system page](https://iakbasak.github.io/personalized-banner-engine/#/system), and read [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
 
 ![Design system page: token counts, colour swatches with usage notes, type styles and live component specimens](docs/screenshots/design-system.png)
 
@@ -82,6 +82,19 @@ Mavera is written so that an AI agent can build from it without guessing. Open t
 - *"Mavera needs a dialog."* uses [mavera-add-component](.claude/skills/mavera-add-component/SKILL.md)
 
 The agent chooses from [the component index](design/INDEX.md) and [seven recipes](design/recipes/README.md), and `npm run lint:system` stops it when it leaves the system. [How that works](DESIGN.md#made-for-people-and-for-ai).
+
+**Does it help? Measured, not assumed.** Claude Sonnet built four screens with Mavera before and after its components became React files with an index, recipes and checks; 16 runs, scored by a script in a browser:
+
+| | Before | After |
+|---|---|---|
+| Right component for each need | 48 of 48 | 48 of 48 |
+| Pages with content off-screen on a phone | 2 of 8 | **0 of 8** |
+| Pages that needed new CSS classes | 2 of 8 | **0 of 8** |
+| Lines of markup and CSS written | 1,265 | **804** |
+
+It was no cheaper or faster, and where Mavera had nothing to reuse it didn't help. [The tasks, the scorer, every number and the limits](benchmark/README.md).
+
+An agent that meets Mavera from outside can start at [`llms.txt`](public/llms.txt). Other tools can read the tokens from [`design/mavera.tokens.json`](design/mavera.tokens.json), in the format of the Design Tokens Community Group: 184 of the 241, because the format has no unit for the others, such as container units and angles.
 
 ## How it works
 
@@ -133,12 +146,13 @@ npm run dev          # http://localhost:5173
 | `npm run dev` | Dev server with hot reload |
 | `npm run check` | Lint, formatting, unit tests, token check, type-check and build |
 | `npm test` | Unit tests: engine, guardrails, copy, colour and the design system itself (Vitest) |
-| `npm run test:e2e` | Storefront and admin flows, axe accessibility scan and overflow check on desktop and a 390px phone (Playwright). Run `npx playwright install chromium` once first |
+| `npm run test:e2e` | Storefront and admin flows, axe accessibility scan (WCAG 2.2 A and AA) and overflow check on desktop and a 390px phone (Playwright). Run `npx playwright install chromium` once first |
 | `npm run build` | Compiles the tokens, checks them, type-checks and builds to `dist/` |
 | `npm run preview` | Serves the production build |
 | `npm run lint:tokens` | Fails on any raw colour, size, weight, duration or angle in the stylesheet |
 | `npm run lint:system` | Fails on hand-made copies of components, unknown variants, raw values in the React code, incomplete guidelines and broken contrast |
-| `npm run index` | Rebuilds `design/INDEX.md` from the component guidelines |
+| `npm run tokens` | Compiles `design/tokens.json` into CSS variables and into the shared DTCG format |
+| `npm run index` | Rebuilds `design/INDEX.md`, `llms.txt` and the props in the guidelines |
 | `npm run format` | Formats the code with Prettier |
 | `ANTHROPIC_API_KEY=sk-ant-... npm run copy:generate` | Optional: drafts banner copy with Claude into `drafts/copy-drafts.json` |
 
@@ -156,15 +170,20 @@ src/
   data/                 catalogue, shoppers, rules, copy library, simulated metrics
   state/                store (route, rules, copy, consent) and hooks
   blocks/               ready-made combinations of components
-  components/           button, banner, decision trace, popovers, chart, shared admin parts
+  components/           Mavera's 30 components, one guideline each in design/components/
   views/                storefront, the four admin pages and the design system page
 tests/                  design system tests: tokens, compiled CSS, token check, guidelines
 e2e/                    Playwright: storefront and admin flows, accessibility, overflow
-scripts/                token compiler, token check, copy generator
+scripts/                token compiler, token and system checks, index and props generator, copy generator
+benchmark/              how well an AI agent builds with Mavera: tasks, scorer, results
 docs/                   case study and screenshots
 ```
 
 Stack: React 19, TypeScript, Vite, Vitest and Playwright with axe, oxlint and Prettier; DM Sans and Young Serif self-hosted. The demo is static and deploys to GitHub Pages through `.github/workflows/deploy.yml`, only after `npm run check` and the end-to-end suite pass.
+
+### What the demo leaves out
+
+There is no product page, checkout, search or account. *Search*, *Account*, the shade quiz and a banner button that says *View product* on a category page go nowhere. The bag counts what you add and empties when the page reloads. Metrics are simulated.
 
 ## Taking it to production on Shopify
 
@@ -175,7 +194,7 @@ Stack: React 19, TypeScript, Vite, Vitest and Playwright with axe, oxlint and Pr
 
 ## Process
 
-The concept comes from work on a real Shopify cosmetics storefront and was rebuilt on a fictional brand so it could be public. Design and code were produced in an AI-assisted workflow with Claude: case definitions and data model, rule engine and tests, the design system and its token check, and the storefront and admin UI. See [docs/CASE_STUDY.md](docs/CASE_STUDY.md).
+The concept comes from work on a real Shopify cosmetics storefront and was rebuilt on a fictional brand so it could be public. Design and code were produced in an AI-assisted workflow with Claude: case definitions and data model, rule engine and tests, the design system and its token check, and the storefront and admin UI. See [docs/CASE_STUDY.md](docs/CASE_STUDY.md). To change something, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 

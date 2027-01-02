@@ -55,4 +55,40 @@ for (const { name } of all) {
   const at = md.indexOf('\n## ', md.indexOf('## In code') + 5) + 1
   writeFileSync(join(dir, 'components', `${name}.md`), block ? `${md.slice(0, at)}${block}\n\n${md.slice(at)}` : md)
 }
-console.log(`INDEX.md: ${all.length} components, with their props`)
+// The page an agent reads when it meets Mavera from outside: https://llmstxt.org. The demo serves it at /llms.txt.
+const repo = 'https://github.com/iakbasak/personalized-banner-engine'
+const raw = 'https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main'
+const link = (title, path, note) => `- [${title}](${raw}/${path}): ${note}`
+const llms = [
+  '# Mavera',
+  '',
+  `> A design system written for people and for AI agents: ${all.length} React components with typed props, tokens with usage notes, recipes for whole tasks, and checks that say what to use instead. It runs a personalised banner engine for a fictional cosmetics store.`,
+  '',
+  `To build with Mavera, clone ${repo}, run \`npm ci\`, and start at AGENTS.md. Work from the top layer down and stop at the first that fits: recipe, block, component, token. Run \`npm run lint:system\` after every UI edit. If nothing fits, say what is missing; don't invent it.`,
+  '',
+  '## Start here',
+  '',
+  link('AGENTS.md', 'AGENTS.md', 'which skill, recipe or guideline answers which question'),
+  link('Choose a component', 'design/INDEX.md', 'every component by need, by its other names, and by what it gets confused with'),
+  link('Recipes', 'design/recipes/README.md', 'whole tasks already solved, such as a report, a list with an editor, a category page'),
+  link('Brand book', 'design/README.md', 'voice, layout, type and colour roles'),
+  '',
+  '## Tokens',
+  '',
+  link('tokens.json', 'design/tokens.json', 'every token with its usage note, the source'),
+  link('mavera.tokens.json', 'design/mavera.tokens.json', 'the same tokens in the Design Tokens Community Group format, for other tools'),
+  link('contrast.json', 'design/contrast.json', 'which colours may carry text on which grounds'),
+  '',
+  '## Components',
+  '',
+  ...all.map((g) => link(g.name, `design/components/${g.name}.md`, g.summary.replace(/\s+/g, ' '))),
+  '',
+  '## Optional',
+  '',
+  link('DESIGN.md', 'DESIGN.md', 'how the system is built and enforced'),
+  link('AI benchmark', 'benchmark/README.md', 'how well an agent builds with Mavera, measured'),
+  '- [Live demo](https://iakbasak.github.io/personalized-banner-engine/): the components in use',
+]
+const site = process.argv[2] ? dir : join(root, 'public')
+writeFileSync(join(site, 'llms.txt'), llms.join('\n') + '\n')
+console.log(`INDEX.md and llms.txt: ${all.length} components, with their props`)

@@ -4,6 +4,16 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Measured
+
+- `benchmark/`: four tasks, 16 runs by an AI agent before and after the changes below, a scorer that judges the page in a browser, and every result, including where nothing improved.
+
+### Storefront and admin
+
+- *Add to bag* works, on phones too, and the header counts the bag. A banner button that says *Add to bag* does it, and the home banner leads to its product's category.
+- On a phone every table row stands on its own, with the column names as labels. Before, half the columns were off-screen.
+- The home page has an `h1`. *Clear filters* stands under an empty grid.
+
 ### Made for AI
 
 - `AGENTS.md`: one entry point that sends an AI agent to the right skill, recipe, guideline or token.
@@ -13,7 +23,12 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 
 ### Design system
 
-- Seven components that pages used to draw by hand are now React components with fixed variants: Button, StatusPill, SegmentedControl, SearchField, PageHeader, Panel and StatCard. `src/blocks/` starts with AttentionCallout.
+- All 30 components are React files with typed props; 16 of them used to be only CSS classes. Their props are written into the guidelines from the code, and a test checks that every example uses components and props that exist.
+- `public/llms.txt`, where an agent from outside starts, and `design/mavera.tokens.json`, the tokens in the format of the Design Tokens Community Group.
+- The accessibility scan now covers WCAG 2.2 A and AA.
+- An action row in the Editor, statuses for experiments, and a phone layout for AttentionCallout: gaps the benchmark showed.
+- `CONTRIBUTING.md` and a pull request template.
+- Before that, seven components that pages used to draw by hand became React components with fixed variants: Button, StatusPill, SegmentedControl, SearchField, PageHeader, Panel and StatCard. `src/blocks/` starts with AttentionCallout.
 - `npm run lint:system`, in `npm run check` and CI: Tokenrails (rebuilt components, unknown variants, raw values), a check for hand-made copies and incomplete guidelines, and a check that recalculates every promised contrast ratio.
 - Fixed three usage notes whose contrast ratio was wrong: `ink` (18.7:1), `brand` (6.9:1) and `info` (5.2:1). The colours did not change.
 - The view switch in the app bar now tells screen readers which view is selected.

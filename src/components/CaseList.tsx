@@ -70,13 +70,15 @@ interface EditorProps {
   title: string
   /** One sentence on what this thing is or does. */
   intro?: ReactNode
-  /** On the right of the title: the Switch or the StatusPill. */
+  /** On the right of the title: the Switch or the StatusPill. Both fit side by side when a thing is switched on and off and also has a state. */
   status?: ReactNode
+  /** Buttons for the whole item, in a row at the bottom: one main action, quiet ones after it. */
+  actions?: ReactNode
   children: ReactNode
 }
 
 /** The card on the right of a CaseList that edits the chosen item. */
-export function Editor({ title, intro, status, children }: EditorProps) {
+export function Editor({ title, intro, status, actions, children }: EditorProps) {
   return (
     <section className="editor" aria-label={`Edit ${title}`}>
       <header className="editor__head">
@@ -84,9 +86,10 @@ export function Editor({ title, intro, status, children }: EditorProps) {
           <h2>{title}</h2>
           {intro && <p className="muted">{intro}</p>}
         </div>
-        {status}
+        {status && <div className="editor__status">{status}</div>}
       </header>
       {children}
+      {actions && <div className="editor__actions">{actions}</div>}
     </section>
   )
 }

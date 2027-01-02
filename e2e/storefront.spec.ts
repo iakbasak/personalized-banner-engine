@@ -46,9 +46,11 @@ test('Add to bag works from a card and from the routine, and the header counts i
   await expect(page.getByRole('button', { name: 'Bag, 1 product', exact: true })).toBeHidden()
 })
 
-test('the home banner leads to its product’s category', async ({ page }) => {
+test('the home banner adds what it promises, and leads to its product’s category', async ({ page }) => {
   await page.goto('#/store/emma/home')
-  await page.locator('.slide__cta').first().click()
+  await page.locator('.hero').getByRole('button', { name: 'Add to bag' }).click()
+  await expect(page.getByRole('button', { name: 'Bag, 1 product', exact: true })).toBeVisible()
+  await page.locator('.slide__chip').first().click()
   await expect(page).toHaveURL(/#\/store\/emma\/lips$/)
 })
 
@@ -56,4 +58,15 @@ test('a category banner that says Add to bag adds its product', async ({ page })
   await page.goto('#/store/emma/lips')
   await page.locator('.promo').getByRole('button', { name: 'Add to bag' }).click()
   await expect(page.getByRole('button', { name: 'Bag, 1 product', exact: true })).toBeVisible()
+})
+
+test('a filter with no match says so and can be cleared', async ({ page }) => {
+  await page.goto('#/store/guest/eyes')
+  await page.locator('.filter-btn').click()
+  await page.getByRole('button', { name: 'Mascara', exact: true }).click()
+  await page.getByRole('checkbox').check()
+  const empty = page.locator('.empty-state')
+  await empty.getByRole('button', { name: 'Clear filters' }).click()
+  await expect(page.locator('.card').first()).toBeVisible()
+  await expect(empty).toBeHidden()
 })

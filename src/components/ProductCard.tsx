@@ -52,13 +52,15 @@ interface ProductGridProps {
   onAdd?: (productId: string) => void
   /** What to say when a filter leaves nothing. */
   empty?: string
+  /** One quiet Button under it, such as Clear filters. */
+  emptyAction?: ReactNode
 }
 
 /** ProductCards in the store's grid: four across on desktop, three under 1100px, two on a phone. */
-export function ProductGrid({ list, lang, promo = null, onAdd, empty }: ProductGridProps) {
+export function ProductGrid({ list, lang, promo = null, onAdd, empty, emptyAction }: ProductGridProps) {
   const nothing = !list.length && empty && (
     <div className="wrap">
-      <EmptyState>{empty}</EmptyState>
+      <EmptyState action={emptyAction}>{empty}</EmptyState>
     </div>
   )
   if (nothing && !promo) return nothing

@@ -11,7 +11,13 @@ interface EmptyStateProps {
 
 /** Says why there is nothing to show, and what to do. Recipe: design/recipes/no-answer-yet.md. */
 export function EmptyState({ title, children, action }: EmptyStateProps) {
-  if (!title) return <p className="empty-state">{children}</p>
+  if (!title)
+    return (
+      <div className="empty-state">
+        <p>{children}</p>
+        {action}
+      </div>
+    )
   return (
     <div className="empty-copy">
       <strong>{title}</strong>

@@ -46,3 +46,4 @@ StatusDot
 - **Status dot** (`status-dot`, `dot-sm`): the compact form in dense lists, `positive` for Live and `info` for Auto. Only beside a legend that names it, and labelled for screen readers.
 - Status colours mean status only; never use them to tell series or categories apart.
 - **In code** the `status` is the meaning, never the colour: `live`, `review`, `auto`, `paused`, `rejected`, `warning` (*Too early*, a waiting count), `engine` (*Shown*), `off` (*Off*, *Not now*).
+- **An experiment:** *Running* is `live`, *Ended* is `off`, the *Winner* is `engine`, *Too early* is `warning`. Name a winner only when both sides have enough views.
