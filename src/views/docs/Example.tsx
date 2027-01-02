@@ -338,7 +338,7 @@ const specimens: Record<string, Specimen> = {
       </div>
     ),
   },
-  MegaMenu: { show: () => <MegaMenu lang="en" onPick={() => {}} onClose={() => {}} />, stage: 'page' },
+  MegaMenu: { show: () => <MegaMenu productHref={() => '#/system/megamenu'} lang="en" onPick={() => {}} onClose={() => {}} />, stage: 'page' },
   NowPreview: { show: () => <Now />, stage: 'panel' },
   PageHeader: {
     show: () => (
@@ -375,7 +375,7 @@ const specimens: Record<string, Specimen> = {
   PreviewPane: { show: () => <Split />, stage: 'panel' },
   PreviewTable: { show: () => <Preview />, stage: 'page' },
   ProductCard: { show: () => <Added>{(add) => <ProductGrid list={lips.slice(0, 4)} lang="en" onAdd={add} />}</Added>, stage: 'page' },
-  QuizPanel: { show: () => <QuizPanel lang="en" />, stage: 'page' },
+  QuizPanel: { show: () => <QuizPanel lang="en" onStart={() => {}} />, stage: 'page' },
   SearchField: {
     show: () => (
       <With start="">
@@ -448,7 +448,7 @@ const specimens: Record<string, Specimen> = {
       </With>
     ),
   },
-  SiteHeader: { show: () => <SiteHeader page="lips" homeHref="#/system/siteheader" lang="en" bagCount={2} onOpen={() => {}} />, stage: 'page' },
+  SiteHeader: { show: () => <SiteHeader page="lips" store="#/store/emma" homeHref="#/system/siteheader" lang="en" bagCount={2} onOpen={() => {}} />, stage: 'page' },
   Skeleton: {
     show: () => (
       <div className="sg-search">

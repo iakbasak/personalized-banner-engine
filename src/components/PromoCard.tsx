@@ -16,6 +16,8 @@ interface PromoCardProps {
   why?: ReactNode
   /** Called when the button's words promise the bag: Add to bag, Reorder. */
   onAdd?: () => void
+  /** The product's page, for a button that says View product. */
+  href?: string
 }
 
 /**
@@ -23,7 +25,7 @@ interface PromoCardProps {
  * banner takes the first cell of the product grid, at the size of a
  * ProductCard, instead of a slider.
  */
-export function PromoCard({ slide, lang, why, onAdd }: PromoCardProps) {
+export function PromoCard({ slide, lang, why, onAdd, href }: PromoCardProps) {
   const m = slide.match!
   const p = productById.get(m.productId)!
   const anchor = m.anchorProductId ? productById.get(m.anchorProductId) : undefined
@@ -47,7 +49,7 @@ export function PromoCard({ slide, lang, why, onAdd }: PromoCardProps) {
             {slide.copy.cta}
           </button>
         ) : why ? (
-          <a className="promo__cta" href="#/store" onClick={(e) => e.preventDefault()}>
+          <a className="promo__cta" href={href}>
             {slide.copy.cta}
           </a>
         ) : (

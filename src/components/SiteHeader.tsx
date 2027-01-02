@@ -1,14 +1,16 @@
-import { useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { t } from '../data/storeText'
 import type { Lang, PageContext } from '../engine/types'
 import { PAGES, pageLabels } from '../state/pages'
 import { Icon } from './Icon'
 import { icons } from './icons'
 import { MegaMenu } from './MegaMenu'
+import { SearchPanel } from './SearchPanel'
 import { Tooltip } from './Tooltip'
 
 interface SiteHeaderProps {
-  page: PageContext
+  /** null on a page outside the menu: bag, account, quiz. */
+  page: PageContext | null
   /** Where the wordmark goes. */
   homeHref: string
   lang: Lang
@@ -16,12 +18,20 @@ interface SiteHeaderProps {
   bagCount: number
   /** Opens a category, and optionally one product type in it. */
   onOpen: (page: PageContext, kind?: string | null) => void
+  /** The shopper's store address, such as #/store/emma. */
+  store: string
 }
 
 /** The store's header, once at the top of every store page. Guideline: design/components/SiteHeader.md. */
-export function SiteHeader({ page, homeHref, lang, bagCount, onOpen }: SiteHeaderProps) {
+export function SiteHeader({ page, homeHref, lang, bagCount, onOpen, store }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const bag = `Bag, ${bagCount} ${bagCount === 1 ? 'product' : 'products'}`
+  const [searching, setSearching] = useState(false)
+  const searchButton = useRef<HTMLButtonElement>(null)
+  const endSearch = useCallback(() => {
+    setSearching(false)
+    searchButton.current?.focus()
+  }, [])
   const close = () => setMenuOpen(false)
   const open = (p: PageContext, kind: string | null = null) => {
     close()
@@ -52,31 +62,32 @@ export function SiteHeader({ page, homeHref, lang, bagCount, onOpen }: SiteHeade
             <Icon d="M6 9l6 6 6-6" size={14} />
           </button>
           {PAGES.filter((p) => p !== 'home').map(link)}
-          {menuOpen && <MegaMenu lang={lang} onPick={open} onClose={close} />}
+          {menuOpen && <MegaMenu productHref={(id) => `${store}/p/${id}`} lang={lang} onPick={open} onClose={close} />}
         </nav>
         <div className="store__icons">
           <Tooltip text="Search">
-            <button className="icon-btn" aria-label="Search">
+            <button ref={searchButton} className="icon-btn" aria-label="Search" aria-expanded={searching} onClick={() => setSearching((v) => !v)}>
               <Icon d={icons.search} />
             </button>
           </Tooltip>
           <Tooltip text="Account">
-            <button className="icon-btn" aria-label="Account">
+            <a className="icon-btn" aria-label="Account" href={`${store}/account`}>
               <Icon d={icons.user} />
-            </button>
+            </a>
           </Tooltip>
           <Tooltip text={bag}>
-            <button className="icon-btn" aria-label={bag}>
+            <a className="icon-btn" aria-label={bag} href={`${store}/bag`}>
               <Icon d={icons.bag} />
               {bagCount > 0 && (
                 <span className="icon-btn__count" aria-hidden="true">
                   {bagCount}
                 </span>
               )}
-            </button>
+            </a>
           </Tooltip>
         </div>
       </div>
+      {searching && <SearchPanel lang={lang} productHref={(id) => `${store}/p/${id}`} onClose={endSearch} />}
     </header>
   )
 }

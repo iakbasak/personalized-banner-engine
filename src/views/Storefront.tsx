@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '../components/Button'
 import { BundleSection } from '../components/BundleSection'
 import { DecisionTrace } from '../components/DecisionTrace'
@@ -13,15 +13,21 @@ import { useToast } from '../components/useToast'
 import { WhyPopover } from '../components/WhyPopover'
 import { BEST_SELLERS, productById, products } from '../data/catalog'
 import { filterProducts, noFilter, type ProductFilter } from '../data/productFilter'
+import { s } from '../data/productText'
+import { fromBag } from '../data/shades'
 import { t } from '../data/storeText'
 import type { Decision, Lang, PageContext, Shopper } from '../engine/types'
 import type { Slide } from '../components/HeroSlider'
+import { AccountPage } from './store/AccountPage'
+import { BagPage } from './store/BagPage'
+import { ProductPage } from './store/ProductPage'
+import { QuizPage } from './store/QuizPage'
 import { useStore } from '../state/useStore'
 import { pageLabels } from '../state/pages'
 import { useBanner } from '../state/useBanner'
 
 export function Storefront() {
-  const { shoppers, shopperId, page, go, lang, bag, addToBag, showTrace, setShowTrace } = useStore()
+  const { shoppers, shopperId, page, sub, go, lang, bag, addToBag, removeFromBag, setConsent, showTrace, setShowTrace } = useStore()
   const shopper = shoppers.find((s) => s.id === shopperId)!
   const { decision, copy, slides } = useBanner(shopper, page)
   // The product type picked in the Shop menu, kept until its category opens.
@@ -34,18 +40,55 @@ export function Storefront() {
   }
   const add = (ids: string[]) => {
     addToBag(ids)
-    toast(ids.length === 1 ? `${productById.get(ids[0])!.title} ${t.inBag[lang]}` : `${ids.length} ${t.manyInBag[lang]}`)
+    toast(ids.length === 1 ? `${fromBag(ids[0]).p.title} ${t.inBag[lang]}` : `${ids.length} ${t.manyInBag[lang]}`)
   }
+  const remove = (id: string) => {
+    const pieces = bag.filter((x) => x === id)
+    removeFromBag(id)
+    toast(`${fromBag(id).p.title} ${s.removed[lang]}`, () => addToBag(pieces))
+    main.current?.querySelector<HTMLElement>('h1')?.focus()
+  }
+  // A new page starts at its top, and a screen reader starts at its name
+  const main = useRef<HTMLDivElement>(null)
+  const arrived = useRef(false)
+  useEffect(() => {
+    if (!arrived.current) {
+      arrived.current = true
+      return
+    }
+    scrollTo(0, 0)
+    main.current?.querySelector<HTMLElement>('h1')?.focus({ preventScroll: true })
+  }, [sub])
+  const store = `#/store/${shopperId}`
+  const product = sub?.startsWith('p/') ? productById.get(sub.slice(2)) : undefined
   const kind = opening.page === page ? opening.kind : null
   const parts = { shopper, decision, slides, lang, onAdd: add }
 
   return (
     <div className="store-layout">
       <div className="store" lang={lang}>
-        <SiteHeader page={page} homeHref={`#/store/${shopperId}/home`} lang={lang} bagCount={bag.length} onOpen={open} />
-        <h1 className="sr-only">{page === 'home' ? 'Mavera' : pageLabels[page][lang]}</h1>
+        <SiteHeader page={sub && !product ? null : page} homeHref={`${store}/home`} store={store} lang={lang} bagCount={bag.length} onOpen={open} />
+        <div ref={main}>
+          {!sub && (
+            <h1 className="sr-only" tabIndex={-1}>
+              {page === 'home' ? 'Mavera' : pageLabels[page][lang]}
+            </h1>
+          )}
 
-        {page === 'home' ? <Home {...parts} onShopAll={() => open('lips')} /> : <Category key={`${page}:${opening.n}`} {...parts} page={page} kind={kind} />}
+          {product ? (
+            <ProductPage key={product.id} product={product} shopper={shopper} lang={lang} store={store} onAdd={add} />
+          ) : sub === 'bag' ? (
+            <BagPage bag={bag} lang={lang} store={store} onRemove={remove} onShop={() => open('lips')} />
+          ) : sub === 'account' ? (
+            <AccountPage shopper={shopper} lang={lang} store={store} onAdd={add} onConsent={(on) => setConsent(shopper.id, on)} />
+          ) : sub === 'quiz' ? (
+            <QuizPage lang={lang} store={store} onAdd={add} />
+          ) : page === 'home' ? (
+            <Home {...parts} onShopAll={() => open('lips')} onQuiz={() => go({ sub: 'quiz' })} />
+          ) : (
+            <Category key={`${page}:${opening.n}`} {...parts} page={page} kind={kind} />
+          )}
+        </div>
 
         <footer className="wrap store__footer">
           <span className="wordmark wordmark--small">Mavera</span>
@@ -53,7 +96,8 @@ export function Storefront() {
         </footer>
       </div>
 
-      <DecisionTrace shopper={shopper} decision={decision} copy={copy} open={showTrace} onOpenChange={setShowTrace} />
+      {/* It explains a banner, so it stands only where there can be one */}
+      {!sub && <DecisionTrace shopper={shopper} decision={decision} copy={copy} open={showTrace} onOpenChange={setShowTrace} />}
     </div>
   )
 }
@@ -68,7 +112,7 @@ interface PageProps {
 
 type HomeTab = 'picked' | 'best' | 'tryon'
 
-function Home({ shopper, decision, slides, lang, onAdd, onShopAll }: PageProps & { onShopAll: () => void }) {
+function Home({ shopper, decision, slides, lang, onAdd, onShopAll, onQuiz }: PageProps & { onShopAll: () => void; onQuiz: () => void }) {
   const { setConsent } = useStore()
   const [tab, setTab] = useState<HomeTab>('picked')
 
@@ -100,9 +144,9 @@ function Home({ shopper, decision, slides, lang, onAdd, onShopAll }: PageProps &
         onChange={setTab}
         more={{ label: t.shopAll[lang], onClick: onShopAll }}
       />
-      <ProductGrid list={ids.slice(0, 8).map((id) => productById.get(id)!)} lang={lang} onAdd={(id) => onAdd([id])} />
+      <ProductGrid list={ids.slice(0, 8).map((id) => productById.get(id)!)} lang={lang} onAdd={(id) => onAdd([id])} productHref={(id) => `#/store/${shopper.id}/p/${id}`} />
       <BundleSection shopper={shopper} lang={lang} onAdd={onAdd} />
-      <QuizPanel lang={lang} />
+      <QuizPanel lang={lang} onStart={onQuiz} />
     </>
   )
 }
@@ -121,6 +165,7 @@ function Category({ shopper, decision, slides, lang, onAdd, page, kind }: PagePr
         list={filterProducts(inPage, filter).filter((p) => p.id !== promoId)}
         lang={lang}
         onAdd={(id) => onAdd([id])}
+        productHref={(id) => `#/store/${shopper.id}/p/${id}`}
         empty={t.noMatch[lang]}
         emptyAction={
           <Button variant="quiet" onClick={() => setFilter(noFilter)}>
@@ -133,6 +178,7 @@ function Category({ shopper, decision, slides, lang, onAdd, page, kind }: PagePr
               slide={slides[0]}
               lang={lang}
               onAdd={() => onAdd([promoId])}
+              href={`#/store/${shopper.id}/p/${promoId}`}
               why={<WhyPopover decision={decision} shopper={shopper} lang={lang} onConsent={(v) => setConsent(shopper.id, v)} placement="above" align="start" tone="on-colour" />}
             />
           )

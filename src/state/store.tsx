@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { productById } from '../data/catalog'
 import { copyLibrary as defaultCopy } from '../data/copy'
 import { defaultRules } from '../data/rules'
 import { shoppers as defaultShoppers } from '../data/shoppers'
@@ -6,18 +7,21 @@ import type { CaseRule, CopyEntry, Lang, PageContext } from '../engine/types'
 import { PAGES } from './pages'
 import { Ctx, type AdminTab, type Route, type Store } from './useStore'
 
+const SUBPAGES = ['bag', 'account', 'quiz']
 const TABS: AdminTab[] = ['overview', 'cases', 'copy', 'preview']
 
-/** #/store/emma/lips  ·  #/admin/cases  ·  #/system/button/rules */
+/** #/store/emma/lips  ·  #/store/emma/p/lip-velvet-007  ·  #/store/emma/bag  ·  #/admin/cases  ·  #/system/button/rules */
 function parseHash(): Route {
-  const [view, a, b] = location.hash.replace(/^#\/?/, '').split('/')
-  const base: Route = { view: 'store', shopperId: 'emma', page: 'lips', tab: 'overview', doc: 'introduction', section: '' }
+  const [view, a, b, c] = location.hash.replace(/^#\/?/, '').split('/')
+  const base: Route = { view: 'store', shopperId: 'emma', page: 'lips', sub: null, tab: 'overview', doc: 'introduction', section: '' }
   if (view === 'system') return { ...base, view: 'system', doc: a || base.doc, section: b ?? '' }
   if (view === 'admin') return { ...base, view: 'admin', tab: TABS.includes(a as AdminTab) ? (a as AdminTab) : 'overview' }
+  const product = b === 'p' ? productById.get(c) : undefined
   return {
     ...base,
+    sub: product ? `p/${product.id}` : SUBPAGES.includes(b) ? b : null,
     shopperId: defaultShoppers.some((s) => s.id === a) ? a : base.shopperId,
-    page: PAGES.includes(b as PageContext) ? (b as PageContext) : base.page,
+    page: product ? product.category : SUBPAGES.includes(b) ? 'home' : PAGES.includes(b as PageContext) ? (b as PageContext) : base.page,
   }
 }
 
@@ -62,8 +66,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const go = useCallback(
     (patch: Partial<Route>) => {
-      const r = { ...route, ...patch }
-      location.hash = r.view === 'admin' ? `/admin/${r.tab}` : r.view === 'system' ? `/system/${r.doc}` : `/store/${r.shopperId}/${r.page}`
+      const r = { ...route, sub: null, ...patch }
+      location.hash = r.view === 'admin' ? `/admin/${r.tab}` : r.view === 'system' ? `/system/${r.doc}` : `/store/${r.shopperId}/${r.sub ?? r.page}`
     },
     [route],
   )
@@ -84,6 +88,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setConsent: (id, v) => setConsentMap((m) => ({ ...m, [id]: v })),
     bag,
     addToBag: (ids) => setBag((b) => [...b, ...ids]),
+    removeFromBag: (id) => setBag((b) => b.filter((x) => x !== id)),
     showTrace,
     setShowTrace,
     resetAll: () => {

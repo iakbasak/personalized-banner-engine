@@ -6,7 +6,7 @@ import type { Lang } from '../engine/types'
 import { Button } from './Button'
 
 /** One editorial invitation on the home page. Guideline: design/components/QuizPanel.md. */
-export function QuizPanel({ lang }: { lang: Lang }) {
+export function QuizPanel({ lang, onStart }: { lang: Lang; onStart: () => void }) {
   const tile = (id: string, cls: string) => {
     const pal = bannerPalette(productById.get(id)!)
     return (
@@ -23,7 +23,7 @@ export function QuizPanel({ lang }: { lang: Lang }) {
           <p className="eyebrow">{t.quizEyebrow[lang]}</p>
           <h2>{t.quizTitle[lang]}</h2>
           <p>{t.quizBody[lang]}</p>
-          <Button variant="storefront" size="large">
+          <Button variant="storefront" size="large" onClick={onStart}>
             {t.quizCta[lang]}
           </Button>
         </div>
