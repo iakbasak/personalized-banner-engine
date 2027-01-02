@@ -42,3 +42,16 @@ ChoiceChips
 - `control-sm` tall, `radius-pill`, `text-sm`, weight-medium, `space-1-5` apart, wrapping only when the row runs out.
 - An optional first *All* chip clears the selection, and is on when nothing else is.
 - Use ChoiceChips when several options can be on at once. When exactly one is on, use a SegmentedControl: the two must never look alike.
+
+## Do and don't
+
+### Do
+
+- Use it when several options can be on at once.
+- Keep each label to a word or two.
+- Offer *All* first when an empty selection means everything.
+
+### Don't
+
+- Use it when exactly one option is on. That is a SegmentedControl.
+- Show the selection by colour alone. The check mark stays.

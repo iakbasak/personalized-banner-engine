@@ -54,3 +54,17 @@ Toast
 - **Time:** 6 seconds, 10 with Undo. It waits while the pointer or the focus is on it.
 - **Screen readers** hear it without losing their place: it appears inside a `role="status"` region that is always on the page.
 - **Keyboard:** Undo is the last stop of the page. After a press, focus goes back to where it came from.
+
+## Do and don't
+
+### Do
+
+- Say what is true now: *Copy is offline*.
+- Give `undo` whenever the step can be taken back.
+- Keep the same step possible on the page, because the Toast leaves.
+
+### Don't
+
+- Use it for an error, or for anything that must be read.
+- Write *Success!*
+- Stack several. A new one replaces the last.

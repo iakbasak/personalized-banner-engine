@@ -9,6 +9,9 @@ export interface Route {
   shopperId: string
   page: PageContext
   tab: AdminTab
+  /** The design system's page, such as button, and the section a link leads to. */
+  doc: string
+  section: string
 }
 
 export interface Store extends Route {

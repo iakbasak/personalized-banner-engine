@@ -1,101 +1,32 @@
-import { PageHeader } from '../components/PageHeader'
-import { Panel } from '../components/Panel'
-import { SearchField } from '../components/SearchField'
-import { SegmentedControl } from '../components/SegmentedControl'
-import { StatCard } from '../components/StatCard'
-import { StatusPill } from '../components/StatusPill'
-import { useState } from 'react'
-import designMd from '../../DESIGN.md?raw'
-import tokens from '../../design/tokens.json'
-import { AttentionCallout } from '../blocks/AttentionCallout'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '../components/Button'
-import { ActionMenu } from '../components/ActionMenu'
-import { ConfirmDialog } from '../components/ConfirmDialog'
-import { EmptyState } from '../components/EmptyState'
-import { Skeleton } from '../components/Skeleton'
-import { Tooltip } from '../components/Tooltip'
-import { useToast } from '../components/useToast'
-import { DataTable, TwoLines } from '../components/DataTable'
-import { Fields, NumberField, Switch } from '../components/FormField'
-import { ProductGrid } from '../components/ProductCard'
-import { PromoCard } from '../components/PromoCard'
+import { SearchField } from '../components/SearchField'
 import { SideNav } from '../components/SideNav'
-import { Banner } from '../components/Banner'
-import { ChoiceChips } from '../components/ChoiceChips'
-import { Flag } from '../components/Flag'
-import { products } from '../data/catalog'
-import { shoppers } from '../data/shoppers'
-import { useBanner } from '../state/useBanner'
+import { StatCard } from '../components/StatCard'
 import { useStore } from '../state/useStore'
+import { components, counts, hrefOf, matches, pageOf, pages, REPO, typeGroups, type DocPage } from './docs/content'
+import { Example } from './docs/Example'
+import { Drawing } from './docs/Foundations'
+import { Inline, Markdown } from './docs/Markdown'
+import { useCopy } from './docs/useCopy'
 
 /**
- * A living style guide: every swatch, type style and scale is read from design/tokens.json,
- * every specimen is the app's own component, and every description comes from the component's guideline.
- * Nothing on this page is drawn by hand, so it can't disagree with the screens it documents.
+ * The design system's own site: a fixed menu, one page per foundation and component, and what is on this page.
+ * Every token, rule and example is read from the files the app uses (src/views/docs/content.ts),
+ * so it can't disagree with the screens it documents.
  */
 
-const REPO = 'https://github.com/iakbasak/personalized-banner-engine/blob/main/'
-
-type Token = { name: string; value: string | Record<string, string>; usage?: string }
-type Family = { tokens: Token[] }
-const t = tokens as unknown as Record<string, Family> & {
-  type: { groups: { name: string; styles: { name: string; fontSize: string; lineHeight?: string; fontWeight?: number; sample?: string; usage?: string }[] }[] }
-}
-const all = Object.values(t).flatMap((f) => (f as Family).tokens ?? [])
-const valueOf = (tk: Token) => (typeof tk.value === 'string' ? tk.value : Object.values(tk.value)[0])
-
-const guidelines = import.meta.glob('../../design/components/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
-const components = Object.entries(guidelines)
-  .map(([path, md]) => {
-    const name = path.split('/').pop()!.replace('.md', '')
-    const summary = md.split('\n').find((l) => l.trim() && !l.startsWith('#') && !l.startsWith('-')) ?? ''
-    const row = designMd.match(new RegExp(`^\\| ${name}(?: \\([^)]*\\))? \\| ([^|]+) \\|$`, 'm'))
-    return { name, summary, usedIn: row?.[1].trim() ?? '' }
-  })
-  .sort((a, b) => a.name.localeCompare(b.name))
-
-/** Colours grouped by role, in the order the brand book explains them. */
-const colourGroups: { title: string; test: (n: string) => boolean }[] = [
-  { title: 'Grounds and ink', test: (n) => /^(surface|ink|line)/.test(n) && !n.includes('inverse') },
-  { title: 'System', test: (n) => /^(system|focus|on-system)/.test(n) },
-  { title: 'Status', test: (n) => /^(positive|negative|warning|attention|info)/.test(n) },
-  { title: 'Dark surfaces and on colour', test: (n) => n.includes('inverse') || n.startsWith('on-') || n === 'scrim' },
-  { title: 'Brand and price', test: (n) => /^(brand|sale)/.test(n) },
-  { title: 'Charts', test: (n) => n.startsWith('chart') },
-  { title: 'Language flags', test: (n) => n.startsWith('flag') },
+const groups: { id: DocPage['group']; title: string }[] = [
+  { id: 'start', title: 'Start' },
+  { id: 'foundations', title: 'Foundations' },
+  { id: 'components', title: 'Components' },
 ]
-/** Each colour appears once, in the first group it fits. */
-const colourGroupOf = (name: string) => colourGroups.findIndex((g) => g.test(name))
-/** Light-on-dark colours are shown on surface-inverse, where they are used. */
-const onDark = (tk: Token) => /^on-(inverse|colour)|^inverse-ghost/.test(tk.name) || (tk.name.startsWith('on-') && valueOf(tk).toLowerCase() === '#ffffff')
 
-/** Guidelines use a little Markdown: *emphasis*, **strong** and `code`. */
-function Inline({ text }: { text: string }) {
-  return (
-    <>
-      {text
-        .split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/)
-        .map((part, i) =>
-          part.startsWith('**') ? (
-            <strong key={i}>{part.slice(2, -2)}</strong>
-          ) : part.startsWith('*') && part.length > 1 ? (
-            <em key={i}>{part.slice(1, -1)}</em>
-          ) : part.startsWith('`') ? (
-            <code key={i}>{part.slice(1, -1)}</code>
-          ) : (
-            part
-          ),
-        )}
-    </>
-  )
-}
-
-const sections = [
-  { id: 'colour', label: 'Colour' },
-  { id: 'type', label: 'Type' },
-  { id: 'space', label: 'Space and shape' },
-  { id: 'motion', label: 'Motion' },
-  { id: 'components', label: 'Components' },
+/** What the right-hand list links to, in the order of the page. */
+const headingsOf = (page: DocPage) => [
+  ...(page.group === 'components' ? [{ id: 'example', title: 'Example' }] : []),
+  ...page.sections.map(({ id, title }) => ({ id, title })),
+  ...(page.rules ? [{ id: 'do-and-dont', title: 'Do and don’t' }] : []),
 ]
 
 const scrollToSection = (id: string) => {
@@ -104,314 +35,265 @@ const scrollToSection = (id: string) => {
 }
 
 export function DesignSystem() {
-  const families = Object.entries(t).filter(([, f]) => (f as Family).tokens)
+  const { doc, section } = useStore()
+  const page = pageOf(doc)
+  const title = useRef<HTMLHeadingElement>(null)
+  const shown = useRef(page.slug)
+
+  // A new page starts at its top, with the focus on its title. A link to a section goes there.
+  useEffect(() => {
+    const before = document.title
+    document.title = page.group === 'start' ? page.title : `${page.title} · Mavera design system`
+    return () => {
+      document.title = before
+    }
+  }, [page])
+  useEffect(() => {
+    const isNew = shown.current !== page.slug
+    shown.current = page.slug
+    if (isNew) title.current?.focus({ preventScroll: true })
+    if (section) document.getElementById(section)?.scrollIntoView({ block: 'start' })
+    else if (isNew) scrollTo({ top: 0 })
+  }, [page.slug, section])
+
   return (
-    <div className="admin">
-      <SideNav title="Mavera" label="Design system" items={sections} onSelect={scrollToSection} />
+    <div className="docs">
+      <Menu page={page} />
+      <article className="docs__page" key={page.slug}>
+        <Head page={page} titleRef={title} />
+        {page.group === 'start' ? <Introduction /> : <Sections page={page} />}
+        {page.rules && <Rules {...page.rules} self={page.title} />}
+        <Pager page={page} />
+      </article>
+      <OnThisPage page={page} />
+    </div>
+  )
+}
 
-      <div className="admin-page admin-page--wide">
-        <PageHeader title="Mavera design system">
-          The tokens and components behind both the storefront and the admin. Everything on this page is read from the same files the app uses, so it can't drift from the screens.
-        </PageHeader>
+/** Stays in place while the page scrolls. On a phone it folds under one button. */
+function Menu({ page }: { page: DocPage }) {
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
+  const list = useRef<HTMLDivElement>(null)
+  const found = pages.filter((p) => matches(p, query))
 
-        <section className="kpis" aria-label="At a glance">
-          <StatCard value={String(all.length)} label="Tokens" note={`In ${families.length} families, each with a usage note`} />
-          <StatCard
-            value={String(t.type.groups.reduce((n, g) => n + g.styles.length, 0))}
-            label="Type styles"
-            note={`${t.type.groups.length} groups: ${t.type.groups.map((g) => g.name).join(', ')}`}
-          />
-          <StatCard value={String(components.length)} label="Components" note="Each with a guideline" />
-          <StatCard value="0" label="Raw values" note="The build fails on any colour or size that isn't a token" />
-        </section>
+  // Keeps the current page in sight in a long menu, without moving the page itself
+  useEffect(() => {
+    const box = list.current
+    const item = box?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!box || !item) return
+    const [a, b] = [box.getBoundingClientRect(), item.getBoundingClientRect()]
+    if (b.top < a.top || b.bottom > a.bottom) box.scrollTop += b.top - a.top - a.height / 2
+  }, [page.slug])
 
-        <Panel id="colour" title="Colour" hint="Names say what a colour is for, not what it looks like">
-          {colourGroups.map((g, gi) => {
-            const list = (t.color.tokens as Token[]).filter((tk) => colourGroupOf(tk.name) === gi)
-            if (!list.length) return null
-            return (
-              <div className="sg-group" key={g.title}>
-                <h3 className="sg-group__title">{g.title}</h3>
-                <ul className="sg-swatches">
-                  {list.map((tk) => (
-                    <li className="sg-swatch" key={tk.name} title={tk.usage}>
-                      <span className={`sg-swatch__chip ${onDark(tk) ? 'is-on-dark' : ''}`} style={{ '--sg-colour': `var(--${tk.name})` } as React.CSSProperties} />
-                      <code className="sg-swatch__name">{tk.name}</code>
-                      <span className="sg-swatch__value">{valueOf(tk).replace(/^\{(.+)\}$/, '→ $1')}</span>
-                      <span className="sg-swatch__usage">{tk.usage}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )
-          })}
-        </Panel>
-
-        <Panel id="type" title="Type" hint="DM Sans throughout; Young Serif for the wordmark">
-          {t.type.groups.map((g) => (
-            <div className="sg-group" key={g.name}>
-              <h3 className="sg-group__title">{g.name}</h3>
-              <ul className="sg-type">
-                {g.styles.map((s) => (
-                  <li key={s.name}>
-                    <span className={`sg-type__sample ${s.name}`}>{s.sample ?? 'Velvet Matte 007 Bold Red'}</span>
-                    <span className="sg-type__meta">
-                      <code>{s.name}</code> {s.fontSize}
-                      {s.lineHeight ? ` / ${s.lineHeight}` : ''}
-                      {s.fontWeight ? `, ${s.fontWeight}` : ''}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </Panel>
-
-        <Panel id="space" title="Space and shape" hint="A 4px base with half steps">
-          <div className="sg-group">
-            <h3 className="sg-group__title">Spacing</h3>
-            <ul className="sg-scale">
-              {t.spacing.tokens.map((tk) => (
-                <li key={tk.name}>
-                  <code>{tk.name}</code>
-                  <span className="sg-scale__bar" style={{ width: `var(--${tk.name})` }} />
-                  <span className="sg-scale__value">{valueOf(tk)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="sg-group">
-            <h3 className="sg-group__title">Radius and elevation</h3>
-            <ul className="sg-tiles">
-              {t.radius.tokens.map((tk) => (
-                <li key={tk.name}>
-                  <span className="sg-tile" style={{ borderRadius: `var(--${tk.name})` }} />
-                  <code>{tk.name}</code>
-                </li>
-              ))}
-              {['shadow-raised', 'shadow-popover', 'shadow-menu', 'shadow-trace'].map((n) => (
-                <li key={n}>
-                  <span className="sg-tile sg-tile--surface" style={{ boxShadow: `var(--${n})` }} />
-                  <code>{n}</code>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Panel>
-
-        <Panel id="motion" title="Motion" hint="Short and quiet; switched off when the system asks for reduced motion">
-          <ul className="sg-motion">
-            {[...t.duration.tokens, ...t.easing.tokens].map((tk) => (
-              <li key={tk.name}>
-                <code>{tk.name}</code>
-                <span className="sg-motion__value">{valueOf(tk)}</span>
-                <span className="sg-motion__usage">{tk.usage}</span>
-              </li>
-            ))}
-          </ul>
-        </Panel>
-
-        <Panel id="components" title="Components" hint="Live specimens are the app's own components">
-          <Specimens />
-          <ul className="sg-components">
-            {components.map((c) => (
-              <li key={c.name}>
-                <a className="sg-components__name" href={`${REPO}design/components/${c.name}.md`} target="_blank" rel="noreferrer">
-                  {c.name}
-                </a>
-                <span className="sg-components__summary">
-                  <Inline text={c.summary} />
-                </span>
-                {c.usedIn && (
-                  <span className="sg-components__used">
-                    <Inline text={c.usedIn} />
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </Panel>
+  return (
+    <div className={open ? 'docs__side is-open' : 'docs__side'}>
+      <div className="docs__toggle">
+        <Button variant="quiet" aria-expanded={open} aria-controls="docs-menu" onClick={() => setOpen(!open)}>
+          {open ? 'Close menu' : 'Menu'}
+        </Button>
+        <span className="muted">{page.title}</span>
+      </div>
+      <div className="docs__menu" id="docs-menu" ref={list}>
+        <div className="docs__search">
+          <SearchField label="Search the design system" placeholder="Search pages" value={query} onChange={setQuery} />
+          <p className="sr-only" aria-live="polite">
+            {query && `${found.length} of ${pages.length} pages`}
+          </p>
+        </div>
+        {groups.map((g) => {
+          const items = found.filter((p) => p.group === g.id)
+          if (!items.length) return null
+          return (
+            <SideNav
+              key={g.id}
+              title={g.title}
+              label={g.title}
+              items={items.map((p) => ({ id: p.slug, label: p.group === 'start' ? 'Introduction' : p.title, href: hrefOf(p.slug) }))}
+              current={page.slug}
+              onSelect={() => {
+                setOpen(false)
+                setQuery('')
+              }}
+            />
+          )
+        })}
+        {!found.length && <p className="docs__none">No page matches. Try another name for it, such as modal or badge.</p>}
       </div>
     </div>
   )
 }
 
-/** One live example per family of controls. Interactions work; nothing is saved. */
-function Specimens() {
-  const { lang } = useStore()
-  const emma = useBanner(
-    shoppers.find((s) => s.id === 'emma')!,
-    'home',
-  )
-  const olivia = useBanner(
-    shoppers.find((s) => s.id === 'olivia')!,
-    'eyes',
-  )
-  const [range, setRange] = useState('28')
-  const [pages, setPages] = useState<string[]>(['home', 'lips'])
-  const [days, setDays] = useState(14)
-  const [on, setOn] = useState(true)
-  const [query, setQuery] = useState('')
-  const [asking, setAsking] = useState(false)
-  const toast = useToast()
+function Head({ page, titleRef }: { page: DocPage; titleRef: React.RefObject<HTMLHeadingElement | null> }) {
+  const copy = useCopy()
   return (
-    <div className="sg-specimens">
-      <Specimen name="PersonalisedBanner" wide>
-        <div className="sg-banners">
-          <span className="mini">
-            <Banner match={emma.decision.match} layout={emma.decision.rule?.layout ?? null} copy={emma.copy} lang={lang} />
-          </span>
-          <div className="sg-banners__promo">
-            <PromoCard slide={olivia.slides[0]} lang={lang} />
+    <header className="docs-head">
+      <h1 ref={titleRef} tabIndex={-1}>
+        {page.title}
+      </h1>
+      <p className="docs-head__summary">
+        <Inline text={page.summary} />
+      </p>
+      {page.alsoCalled && (
+        <dl className="docs-head__facts">
+          <div>
+            <dt>Also called</dt>
+            <dd>{page.alsoCalled}</dd>
           </div>
-        </div>
-      </Specimen>
-      <Specimen name="Button">
-        <div className="sg-row">
-          <Button>Approve and go live</Button>
-          <Button variant="quiet">Reject</Button>
-          <Button disabled>Disabled</Button>
-        </div>
-      </Specimen>
-      <Specimen name="ConfirmDialog">
-        <Button variant="quiet" onClick={() => setAsking(true)}>
-          Delete draft
+          <div>
+            <dt>Belongs to</dt>
+            <dd>{page.belongsTo}</dd>
+          </div>
+          {page.usedIn && (
+            <div>
+              <dt>Used in</dt>
+              <dd>
+                <Inline text={page.usedIn} />
+              </dd>
+            </div>
+          )}
+        </dl>
+      )}
+      <div className="docs-head__tools">
+        <Button variant="quiet" size="small" onClick={() => copy(page.markdown, `${page.title} copied as Markdown`)}>
+          Copy as Markdown
         </Button>
-        {asking && (
-          <ConfirmDialog title="Delete this draft?" confirmLabel="Delete draft" cancelLabel="Keep draft" onConfirm={() => setAsking(false)} onCancel={() => setAsking(false)}>
-            This is an example. Nothing is deleted.
-          </ConfirmDialog>
-        )}
-      </Specimen>
-      <Specimen name="Toast">
-        <Button variant="quiet" onClick={() => toast('Copy is offline', () => toast('Copy is live again'))}>
-          Take offline
-        </Button>
-      </Specimen>
-      <Specimen name="Tooltip">
-        <Tooltip text="An example. It says a few words more.">
-          <Button variant="quiet">Hover or focus</Button>
-        </Tooltip>
-      </Specimen>
-      <Specimen name="ActionMenu">
-        <ActionMenu
-          label="More actions (example)"
-          actions={[
-            { label: 'Move up', onSelect: () => toast('Moved up') },
-            { label: 'Move down', onSelect: () => toast('Moved down') },
-          ]}
-          destructive={{ label: 'Delete', onSelect: () => setAsking(true) }}
-        />
-      </Specimen>
-      <Specimen name="EmptyState">
-        <EmptyState>Nothing is waiting for review. New drafts show up here.</EmptyState>
-      </Specimen>
-      <Specimen name="Skeleton">
-        <div className="sg-search">
-          <Skeleton shape="text" label="Loading (example)" />
-        </div>
-      </Specimen>
-      <Specimen name="StatusPill">
-        <div className="sg-row">
-          <StatusPill status="live">Live</StatusPill>
-          <StatusPill status="review">Needs review</StatusPill>
-          <StatusPill status="auto">Auto</StatusPill>
-          <StatusPill status="paused">Paused</StatusPill>
-          <StatusPill status="rejected">Rejected</StatusPill>
-          <StatusPill status="off">Off</StatusPill>
-        </div>
-      </Specimen>
-      <Specimen name="SegmentedControl">
-        <SegmentedControl
-          label="Date range"
-          options={[
-            { id: '7', label: 'Last 7 days' },
-            { id: '28', label: 'Last 28 days' },
-            { id: '90', label: 'Last 90 days' },
-          ]}
-          value={range}
-          onChange={setRange}
-        />
-      </Specimen>
-      <Specimen name="ChoiceChips">
-        <ChoiceChips
-          label="Show on"
-          options={[
-            { id: 'home', label: 'Home' },
-            { id: 'lips', label: 'Lips' },
-            { id: 'eyes', label: 'Eyes' },
-          ]}
-          value={pages}
-          onChange={setPages}
-        />
-      </Specimen>
-      <Specimen name="FormField">
-        <Fields>
-          <NumberField label="Latest after try-on" unit="days" max={90} value={days} onChange={setDays} />
-          <Switch label="Example case" checked={on} onChange={setOn} />
-        </Fields>
-      </Specimen>
-      <Specimen name="SearchField">
-        <div className="sg-search">
-          <SearchField label="Search (example)" placeholder="Search products or cases" value={query} onChange={setQuery} />
-        </div>
-      </Specimen>
-      <Specimen name="LanguageFlag">
-        <div className="sg-row">
-          <span className="sg-row">
-            <Flag lang="en" /> English
-          </span>
-          <span className="sg-row">
-            <Flag lang="tr" /> Turkish
-          </span>
-        </div>
-      </Specimen>
-      <Specimen name="StatCard">
-        <div className="sg-kpi">
-          <StatCard
-            label="Uplift over holdout"
-            icon="uplift"
-            value="+143%"
-            note="More clicks than the same shoppers would give the editorial banner"
-            change={{ now: 143, before: 140.8, points: true }}
-          />
-        </div>
-      </Specimen>
-      <Specimen name="AttentionCallout">
-        <div className="sg-attention">
-          <AttentionCallout label="Needs attention (example)" heading="h3" items={[{ text: '1 copy draft waiting for review.', action: 'Review copy' }]} />
-        </div>
-      </Specimen>
-      <Specimen name="ProductCard" wide>
-        <div className="sg-cards">
-          <ProductGrid list={products.filter((p) => p.category === 'lips').slice(0, 3)} lang={lang} />
-        </div>
-      </Specimen>
-      <Specimen name="DataTable" wide>
-        <DataTable
-          label="Example"
-          rows={products.slice(0, 3)}
-          rowKey={(p) => p.id}
-          columns={[
-            { key: 'product', label: 'Product', cell: (p) => <TwoLines sub={p.shade.name}>{p.title}</TwoLines> },
-            { key: 'state', label: 'Copy', cell: () => <StatusPill status="auto">Auto</StatusPill> },
-            { key: 'price', label: 'Price', numeric: true, cell: (p) => `$${p.price}` },
-          ]}
-        />
-      </Specimen>
-    </div>
+        <a href={`${REPO}${page.source}`} target="_blank" rel="noreferrer">
+          Open on GitHub
+        </a>
+      </div>
+    </header>
   )
 }
 
-function Specimen({ name, wide = false, children }: { name: string; wide?: boolean; children: React.ReactNode }) {
+function Introduction() {
   return (
-    <figure className={`sg-specimen ${wide ? 'sg-specimen--wide' : ''}`}>
-      <div className="sg-specimen__stage">{children}</div>
-      <figcaption>
-        <a href={`${REPO}design/components/${name}.md`} target="_blank" rel="noreferrer">
-          {name}
-        </a>
-      </figcaption>
-    </figure>
+    <>
+      <section className="docs-section" id="at-a-glance">
+        <h2>At a glance</h2>
+        <div className="kpis">
+          <StatCard value={String(counts.tokens)} label="Tokens" note={`In ${counts.families} families, each with a usage note`} />
+          <StatCard value={String(counts.styles)} label="Type styles" note={`${typeGroups.length} groups: ${typeGroups.map((g) => g.name).join(', ')}`} />
+          <StatCard value={String(components.length)} label="Components" note="Each with a guideline" />
+          <StatCard value="0" label="Raw values" note="The build fails on any colour or size that isn't a token" />
+        </div>
+      </section>
+      <section className="docs-section" id="all-components">
+        <h2>All components</h2>
+        <ul className="sg-components">
+          {components.map((c) => (
+            <li key={c.slug}>
+              <a className="sg-components__name" href={hrefOf(c.slug)}>
+                {c.title}
+              </a>
+              <span className="sg-components__summary">
+                <Inline text={c.summary} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
+  )
+}
+
+function Sections({ page }: { page: DocPage }) {
+  return (
+    <>
+      {page.group === 'components' && (
+        <section className="docs-section" id="example">
+          <h2>Example</h2>
+          <Example name={page.title} />
+        </section>
+      )}
+      {page.sections.map((s) => (
+        <section className="docs-section" id={s.id} key={s.id}>
+          <h2>{s.title}</h2>
+          {page.group === 'foundations' && <Drawing id={s.id} />}
+          {s.md && <Markdown md={s.md} />}
+        </section>
+      ))}
+    </>
+  )
+}
+
+/** The last word of every page. The marks say it too, never the colour alone. */
+function Rules({ do: yes, dont: no, self }: { do: string[]; dont: string[]; self: string }) {
+  const list = (title: string, mark: string, kind: string, rules: string[]) => (
+    <div className={`docs-rules__side docs-rules__side--${kind}`}>
+      <h3>{title}</h3>
+      <ul>
+        {rules.map((r) => (
+          <li key={r}>
+            <span className="docs-rules__mark" aria-hidden="true">
+              {mark}
+            </span>
+            <span>
+              <Inline text={r} link self={self} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+  return (
+    <section className="docs-section" id="do-and-dont">
+      <h2>Do and don’t</h2>
+      <div className="docs-rules">
+        {list('Do', '✓', 'do', yes)}
+        {list('Don’t', '✕', 'dont', no)}
+      </div>
+    </section>
+  )
+}
+
+function Pager({ page }: { page: DocPage }) {
+  const at = pages.indexOf(page)
+  const link = (to: DocPage | undefined, label: string) =>
+    to && (
+      <a className={`docs-pager__${label.toLowerCase()}`} href={hrefOf(to.slug)}>
+        <span>{label}</span>
+        {to.group === 'start' ? 'Introduction' : to.title}
+      </a>
+    )
+  return (
+    <nav className="docs-pager" aria-label="Previous and next page">
+      {link(pages[at - 1], 'Previous')}
+      {link(pages[at + 1], 'Next')}
+    </nav>
+  )
+}
+
+/** The headings of this page; the one being read is marked. */
+function OnThisPage({ page }: { page: DocPage }) {
+  const headings = headingsOf(page)
+  const [current, setCurrent] = useState(headings[0]?.id)
+
+  useEffect(() => {
+    const ids = headingsOf(page).map((h) => h.id)
+    const read = () => {
+      const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2
+      // The last heading that has passed the upper third of the window
+      const passed = ids.filter((id) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < innerHeight / 3)
+      setCurrent(end && scrollY > 0 ? ids[ids.length - 1] : (passed[passed.length - 1] ?? ids[0]))
+    }
+    read()
+    addEventListener('scroll', read, { passive: true })
+    return () => removeEventListener('scroll', read)
+  }, [page])
+
+  return (
+    <nav className="docs__toc" aria-labelledby="docs-toc">
+      <h2 id="docs-toc">On this page</h2>
+      <ul>
+        {headings.map((h) => (
+          <li key={h.id}>
+            <a href={hrefOf(page.slug, h.id)} aria-current={h.id === current ? 'location' : undefined} onClick={() => scrollToSection(h.id)}>
+              {h.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }

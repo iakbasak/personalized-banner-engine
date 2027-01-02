@@ -88,3 +88,17 @@ PromoCard
 
 - Name the product or the shade. No invented offers, no absolute claims, no surveillance tone ("we saw you"). Copy that fails a check cannot be approved.
 - Tone: a friend who remembers, not a shop that watches. "007 Bold Red is still waiting", "Your mascara's other half", "Running low on N120?".
+
+## Do and don't
+
+### Do
+
+- Name the product or the shade in the headline.
+- Take the colour from the product's shade.
+- Bring a WhyPopover with every personalised banner.
+
+### Don't
+
+- Promise a discount or a result that isn't in the product feed.
+- Sound like surveillance: *We saw you looking at this*.
+- Show the same product again in the grid beside it.

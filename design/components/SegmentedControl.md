@@ -46,3 +46,17 @@ SegmentedControl
 - Use for 2–6 short options where exactly one is on: a view, a range, a page to preview. When several can be on at once, use ChoiceChips instead; a segmented track reads as tabs.
 - Date range: presets only, in this order: Last 7 days, Last 28 days, This month, Last 90 days. The range and its comparison period are written out beside it.
 - **Keyboard:** Tab reaches each option, Enter or Space picks it.
+
+## Do and don't
+
+### Do
+
+- Use it for two to six short options where exactly one is on.
+- Make each option as wide as its label.
+- Write the dates out beside a date range.
+
+### Don't
+
+- Use it when several options can be on. That is ChoiceChips.
+- Use it to do something. That is a Button.
+- Stretch it to fill a column, or wrap it onto two lines.

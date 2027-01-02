@@ -54,3 +54,16 @@ Tooltip
 - **Keyboard:** shows at once on focus and goes on blur. Escape hides it and leaves the focus where it is.
 - A child that isn't a button or a link needs `tabIndex={0}`, or the keyboard can't reach it.
 - A clipped table cell keeps the browser's own tip: it only repeats the cell, and a stop on every cell would slow the keyboard down.
+
+## Do and don't
+
+### Do
+
+- Name an icon button with it.
+- Keep it to one short sentence.
+
+### Don't
+
+- Put anything essential in it. A touch screen never shows it.
+- Put a link or a Button in it.
+- Repeat the word it stands beside.

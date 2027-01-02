@@ -115,3 +115,17 @@ ComparisonBars
 - **BarTip:** hovering or focusing a pair of bars (`tabindex=0`, labelled with the case and both rates) opens a tooltip above them: `surface`, `shadow-popover`, `radius-sm`, `space-3` padding, `text-xs`. The case name (`text-sm`, weight-semibold); one row per bar with its `swatch` key, rate and the clicks and views behind it; and a footer that sums it up: *3.3× the holdout's click-through* (multiple in `positive`), or *Too early to call* under 3,000 views. Fades in over `duration-fast`; never blocks the pointer.
 - **Not enough data:** below 3,000 impressions in the range, show a `Too early` warning pill instead of a percentage nobody should act on.
 - Switched-off rows are ink-muted; a fallback row ends the table.
+
+## Do and don't
+
+### Do
+
+- Start in the order people think in, such as priority.
+- Align numbers and dates right, with tabular figures.
+- Say why a table is empty, and what to change.
+
+### Don't
+
+- Put controls in a table whose rows are selectable.
+- Show an uplift under 3,000 impressions. Write *Too early*.
+- Leave an empty cell blank. Use `NoValue`.

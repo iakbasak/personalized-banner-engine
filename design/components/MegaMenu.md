@@ -40,3 +40,15 @@ MegaMenu
 - Big links: `text-3xl`/`leading-3xl`, weight-medium. Column titles: `text-2xl`. Column links: `text-md`, underlined on hover.
 - Trending cards are small ProductCards on `surface-muted`, `radius-lg`, paged three at a time.
 - Under 1100px the trending strip hides; under 700px everything stacks and scrolls inside 70% of the viewport.
+
+## Do and don't
+
+### Do
+
+- Open it from *Shop* in the SiteHeader.
+- Close it on Escape and when the pointer leaves the header.
+
+### Don't
+
+- Use it for a short list of actions. That is an ActionMenu.
+- Use it in the admin.

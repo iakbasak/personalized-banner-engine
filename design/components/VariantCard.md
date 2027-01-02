@@ -53,3 +53,17 @@ VariantCard
 - **Checks** list each guardrail with ✓ in `positive` or ✕ in `negative` and the reason, so the result never relies on colour alone.
 - Variants are grouped by language under a heading with the LanguageFlag, the language and a count.
 - **Keyboard:** Tab reaches the summary row, Enter or Space folds and unfolds it; the fields and Buttons follow in reading order.
+
+## Do and don't
+
+### Do
+
+- Open the variants that need review, and fold the rest.
+- Say who wrote each variant.
+- Give the reason beside *Approve and go live* while it is disabled.
+
+### Don't
+
+- Change the status while someone types. Only a Button changes it.
+- Edit live copy. Start a new draft from it.
+- Let copy through with a failed check.

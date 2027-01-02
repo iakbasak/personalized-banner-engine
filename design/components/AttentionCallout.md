@@ -39,3 +39,17 @@ AttentionCallout
 - Each item: one sentence that says what is wrong and what it blocks, and one quiet small button that goes there or fixes it ("Review copy", "Open cases", "Last 28 days").
 - Most urgent first. Never more than three items; never a success message here.
 - It is a ready-made block in `src/blocks/`: it brings its own Buttons and renders nothing when the list is empty.
+
+## Do and don't
+
+### Do
+
+- Say in one sentence what is wrong and what it blocks.
+- Give each item one Button that goes there or fixes it.
+- Put the most urgent item first.
+
+### Don't
+
+- List more than three items.
+- Use it for good news or a confirmation.
+- Keep it on the page when nothing needs a person.

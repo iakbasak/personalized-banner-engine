@@ -46,11 +46,34 @@ The system has two faces that share one set of tokens: the **storefront** shoppe
 - **Status** words always come with their colour: `positive`/`positive-soft`, `negative`/`negative-soft`, `warning`/`warning-soft`/`warning-line`; `positive-on-inverse` on dark; `attention` only as a dot; `info`/`info-soft` only for **Auto**, copy the system writes itself (a blue pill, or a blue dot in the copy library next to a `positive` dot for Live). Status dots always sit beside a legend or carry the word as their label. Positive and negative also differ by an arrow (▲/▼) or a mark (✓/✕), never by hue alone.
 - **Charts:** `chart-primary` (system) for personalised, `chart-reference` dashed for the holdout, `chart-reference-fill` for holdout bars, `chart-grid` for rules. Two series on one axis, named at the line ends.
 
+#### Do
+
+- Pick a colour by what it is for: `ink-muted` for helper text, `line` for a hairline.
+- Check a new pair of text and ground in `design/contrast.json`.
+- Say a state in words or with a mark as well as in colour.
+
+#### Don't
+
+- Use `system` where a shopper can see it.
+- Pick a colour because it looks close.
+- Use status colours to tell series or categories apart.
+
 ### Type
 
 - DM Sans for everything, Young Serif for the wordmark only. Sizes, line heights, weights and tracking are tokens (`text-*`, `leading-*`, `weight-*`, `tracking-*`), mirrored by the type styles.
 - **Storefront:** weight-medium headlines set tight (`type-hero` at `tracking-hero`, `type-section` at `tracking-display`), weight-regular text. No semibold on the storefront.
 - **System UI:** `type-ui-title` for the page title, `type-ui-heading` for panels, `type-ui-body` for cells and controls, `type-ui-small` for heads and toolbars, `type-ui-caption` for pills and sub-labels, `type-ui-micro` only in the trace. `type-ui-metric` for KPI values, with tabular figures. All numbers in tables and charts use tabular figures.
+
+#### Do
+
+- Use a type style before you combine a size, a line height and a weight yourself.
+- Use tabular figures for every number in a table or a chart.
+
+#### Don't
+
+- Use semibold on the storefront.
+- Set anything but the wordmark in Young Serif.
+- Set body text in `type-ui-micro`.
 
 ### Shape, depth, space
 
@@ -61,12 +84,34 @@ The system has two faces that share one set of tokens: the **storefront** shoppe
 - **Sizes:** controls step `control-xs` 22 → `control-sm` 28 → `control-md` 34 → `control-lg` 40 → `control-xl` 44 → `control-2xl` 56. Icons `icon-sm` (admin, trace) and `icon-md` (header). Fields take the width of their value: `field-number` for a number with its unit, `field-range` for a range.
 - **Width:** storefront content is capped at `container`; admin pages at `admin-max` (`admin-max-wide` for the Preview table).
 
+#### Do
+
+- Pick a radius by the kind of thing: `radius-md` for a panel, `radius-pill` for a button.
+- Keep to the spacing scale, half steps included.
+
+#### Don't
+
+- Give a product card or a banner a shadow on the storefront.
+- Leave a corner square.
+- Let anything on a page widen it at 390px.
+
 ### Motion and states
 
 - Colour changes over `duration-fast` with `ease-standard`; things appearing (Add to bag, chevrons) over `duration-base`; popovers and the trace enter over `duration-enter` with `ease-out`. The trace chip pulses twice on load, then stops. Everything stops under `prefers-reduced-motion`.
 - **Focus:** a `stroke-bold` solid `focus-ring` outline with a `stroke-bold` offset on every interactive element (7.3:1 on surface, 6.8:1 on surface-canvas).
 - **Hover** on light surfaces: `surface-muted` fill or ink text; on dark: on-inverse text. **Selected:** `system-soft` with `system` text in the admin (a check mark too on ChoiceChips); a raised surface pill in segmented controls, which allow only one. **Disabled:** `surface-muted` with ink-muted text and the reason beside it. **Off:** `opacity-disabled`; **not the point:** `opacity-faint`.
 - **Z order:** `z-raised` < `z-content` < `z-dots` < `z-header` < `z-app-bar` < `z-skip` < `z-popover` < `z-toast` < `z-trace`.
+
+#### Do
+
+- Keep it short: colour over `duration-fast`, panels over `duration-enter`.
+- Give every interactive element the same focus ring.
+
+#### Don't
+
+- Animate under `prefers-reduced-motion`.
+- Repeat a motion for attention. The trace chip pulses twice, then stops.
+- Show a disabled control without the reason beside it.
 
 ### Personalised banner colour
 
@@ -75,6 +120,17 @@ The banner is filled with the product's shade, darkened until white text passes 
 ## Iconography
 
 Line icons on a 24px grid with round caps and joins, drawn in the current text colour: 20px (`icon-md`) at a 1.4px stroke in the store header (search, account, bag, chevron, arrow); 16px (`icon-sm`) at 1.5px in the admin navigation (overview, cases, copy, preview), the Needs attention callout and the StatCard icon tiles (pointer, rising line, eye, bag). No filled or two-tone icons, no emoji. Status marks are text glyphs: ▲ ▼ ✓ ✕. The one exception to line icons is the LanguageFlag: a 20 × 14 flag in its official colours (`flag-*` tokens), used only to mark a language: in NowPreview and on a copy set's language headings. Variants carry a text icon instead (`icon-md`, ink-muted), and SearchField leads with a search icon (`icon-sm`).
+
+### Do
+
+- Draw line icons on a 24px grid, with round caps and joins.
+- Let an icon take the text colour around it.
+- Give an icon that stands alone a name: an `aria-label` and a Tooltip.
+
+### Don't
+
+- Use filled or two-tone icons, or emoji.
+- Use a flag for anything but a language.
 
 ## Components
 
@@ -119,7 +175,7 @@ Line icons on a 24px grid with round caps and joins, drawn in the current text c
 - **Overview:** date range (Last 7 days, Last 28 days, This month, Last 90 days) with the comparison period written out; Needs attention; four StatCards (click-through against holdout, uplift, impressions, revenue); TrendChart; DataTable by case.
 - **Cases:** the CaseList runs down the left, each case with its priority as a chip. On the right, aligned on one edge: the case editor (the rule in two compact FormField rows) and under it a SplitView: *Who gets it right now* (shopper, reason, product, date; sortable, filterable, selectable) and a PreviewPane with the selected shopper's banner.
 - **Copy:** the copy library (every case × product the engine can serve, filtered by Review, Live and Auto; a review count, a `positive` dot for Live, an `info` dot for Auto, searchable, scrolling inside its column) beside the selected set: a NowPreview, then VariantCards grouped by language, and *Draft a variant with Claude* folded at the bottom. Nobody has to write copy for every set: without reviewed copy the system writes it from the template, and the set says **Auto**.
-- **Design system page** (`#/system`): the system documenting itself. SideNav with its sections, then StatCards with the live counts, and Panels for Colour (swatches grouped by role, light-on-dark colours shown on `surface-inverse`), Type, Space and shape, Motion and Components (live specimens of the app's own components, and every guideline with where it is used). Everything is read from `tokens.json`, the guidelines and DESIGN.md, so it can't fall out of date.
+- **Design system site** (`#/system`): the system documenting itself, one page per foundation and component (`#/system/button`). Three columns on `surface`: a fixed menu (a SearchField that also knows the other names of a component, and a SideNav per group), the page, and *On this page* with the section being read marked. A page has its title, *Copy as Markdown*, a live example, the guideline and, last, *Do and don't*. Under 1180px *On this page* drops out; under 820px the menu folds under one Button. Everything is read from `tokens.json`, this book, the guidelines and DESIGN.md, so it can't fall out of date.
 - **Under 820px (phones):** the admin is one column with the navigation as a scrolling row. Every grid track is `minmax(0, 1fr)` so nothing widens the page; SegmentedControls stay on one line and scroll; StatCards stack; editor cards use `space-4` padding; a VariantCard summary keeps the variant, headline and status and drops the source and icon; a master list scrolls within half the screen. Under 700px every table row stands on its own, with the column names as labels, and *Add to bag* stands under each product.
 - **Preview:** PreviewTable with Page (ChoiceChips), Banner type (SegmentedControl) and *Personalised only* filters and a live count.
 

@@ -37,7 +37,7 @@ Rules the code can enforce:        so nobody has to remember them
 
 ## 3. Build in this order
 
-1. **Guideline:** `design/components/<Name>.md`. Summary, **Also called**, **Belongs to**, *Use it when*, *Use something else*, *In code*, then how it looks and behaves, naming tokens. Copy the shape of `design/components/SegmentedControl.md`.
+1. **Guideline:** `design/components/<Name>.md`. Summary, **Also called**, **Belongs to**, *Use it when*, *Use something else*, *In code*, then how it looks and behaves, naming tokens, and last *Do and don't*, two or three short rules each. Copy the shape of `design/components/SegmentedControl.md`.
 2. **Tokens, if any:** in `design/tokens.json` with a usage note. A colour that carries text also gets a pair in `design/contrast.json`. Then `npm run tokens`.
 3. **Styles:** in `src/ds/mavera.css`, tokens only, under a comment with its name.
 4. **Code:** `src/components/<Name>.tsx`. Write `interface <Name>Props` with a comment on every prop that isn't obvious: tools show those to the next agent. Make wrong use impossible where you can:
@@ -46,13 +46,13 @@ Rules the code can enforce:        so nobody has to remember them
    - a required prop for what people forget, such as a label.
 5. **Registry:** in `design/components.json`: `usage` ending in `Guide: design/components/<Name>.md`, `import`, `files`, `props`, `example`, and `owns`, the classes only this component may use.
 6. **The other side of each pair:** add the new component to "Use something else" in the guidelines it gets confused with.
-7. **Show it:** a live specimen in `src/views/DesignSystem.tsx`, a row in `DESIGN.md` and a line in `design/README.md`. Update the component count in `DESIGN.md`, `README.md` and the tests.
+7. **Show it:** a live example in `src/views/docs/Example.tsx`, a row in `DESIGN.md` and a line in `design/README.md`. Update the component count in `DESIGN.md`, `README.md` and the tests.
 8. `npm run index`, then `npm run check`.
 
 ## 4. Prove that it holds
 
 - Draw the component by hand in a scratch file and run `npm run lint:system`: it must complain and name yours. Delete the file.
-- Look at the specimen at 1440px and 390px, and reach it with the keyboard.
+- Look at its page, `#/system/<name>`, at 1440px and 390px, and reach it with the keyboard.
 - Replace the hand-made copies already in the code, and compare those screens before and after.
 
 ## 5. Answer

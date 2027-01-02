@@ -1,13 +1,13 @@
 # SideNav
 
-The admin's left navigation: four destinations, each with a line icon.
+The left navigation of the admin and of the design system site: the pages, with the current one marked.
 
 **Also called:** sidebar, left menu
-**Belongs to:** admin
+**Belongs to:** admin and design system site
 
 ## Use it when
 
-- People move between the admin's pages.
+- People move between the admin's pages, or between the pages of the design system.
 
 ## Use something else
 
@@ -32,6 +32,8 @@ The admin's left navigation: four destinations, each with a line icon.
 />
 ```
 
+An item with an `href` is a link, so it also opens in a new tab; `onSelect` still runs. A long menu is several of these, one per group, each with its own `title`.
+
 <!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
 ```ts
 SideNav
@@ -45,6 +47,7 @@ SideNavItem
   id: string
   label: string
   icon?: string // An icon's path, drawn on a 24px grid with a 1.5px stroke.
+  href?: string // The address of the page, when it has one. The item is then a link, which also opens in a new tab.
   status?: ReactNode // A StatusPill that counts what waits there.
 ```
 <!-- /Props -->
@@ -57,3 +60,16 @@ SideNavItem
 - A StatusPill on the right counts what waits there (copy needing review).
 - A small `text-xs` ink-muted title sits above the items. Under 820px the items run in one scrolling row and the title hides.
 - **Keyboard:** Tab reaches each page, Enter opens it.
+
+## Do and don't
+
+### Do
+
+- Mark the current page.
+- Count what waits there in a StatusPill.
+- Give every item an icon, or none.
+
+### Don't
+
+- Use it to choose what to edit on a page. That is a CaseList.
+- Use it to change the view of the same data. That is a SegmentedControl.

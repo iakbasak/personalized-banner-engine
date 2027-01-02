@@ -64,3 +64,16 @@ EmptyState
 - **Without one** (`empty-state`): ink-muted text on the page's own ground, `space-12` above and below, in the place where the content would be.
 - The Button stands under the text, on the left.
 - **Keyboard:** the Button is the only stop.
+
+## Do and don't
+
+### Do
+
+- Say why there is nothing.
+- Offer one `quiet` Button, if there is a next step.
+
+### Don't
+
+- Write *No data* or *Nothing here*.
+- Blame the person: *Your search returned 0 results*.
+- Add an illustration or an icon.

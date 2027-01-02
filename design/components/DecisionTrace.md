@@ -42,3 +42,15 @@ DecisionTrace
 - **Shopper:** a timeline on a `line-inverse` rail; try-ons marked in `system-on-inverse`, orders in `positive-on-inverse`.
 - **Copy:** the headline and CTA, then two asset tiles, Image and Background, each tagged **Auto** (`positive-on-inverse`): picked by the engine, not by hand. Then the facts the copy rests on.
 - Text is `text-sm`/`leading-sm`; secondary text `on-inverse-muted`; dividers `line-inverse`.
+
+## Do and don't
+
+### Do
+
+- Keep it folded until someone asks why.
+- Show the cases that lost too, each with its reason.
+
+### Don't
+
+- Show it to a shopper. They get the WhyPopover.
+- Let it cover the store's navigation.

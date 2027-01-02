@@ -41,3 +41,16 @@ StatCard
 - Value `text-4xl`/`leading-4xl`, weight-semibold, tracking-tighter, tabular figures (`type-ui-metric`); one line of context in `text-xs`.
 - **Delta** at the bottom: the change in a small pill (`delta__chip`, `radius-pill`): ▲ on `positive-soft`/`positive`, ▼ on `negative-soft`/`negative`, *No change* on `surface-muted`/ink-2; then "vs previous period" in ink-muted. Rates change in points (pts), counts and money in percent. An arrow always comes with the colour, so it never relies on colour alone. Below 0.05 it says *No change*.
 - Lead with the rate that proves the feature works (click-through against the holdout), then volume, then money.
+
+## Do and don't
+
+### Do
+
+- Say in the note what the number is compared with.
+- Lead with the rate that proves the feature works, then volume, then money.
+
+### Don't
+
+- Show a number that has nothing to be compared with.
+- Show a change by colour alone. The arrow stays.
+- Colour the icon to say good or bad. That is for the change.

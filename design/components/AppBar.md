@@ -38,3 +38,15 @@ AppBar
 - Then the shopper picker: pills with an `inverse-ghost-strong` ring; the current shopper is a surface pill in ink, weight-semibold. A `dot-sm` `attention` dot marks a shopper with personalisation off.
 - Right: the folded DecisionTrace chip.
 - Choosing a shopper opens the category where that shopper's strongest suggestion lives; no suggestion opens Home.
+
+## Do and don't
+
+### Do
+
+- Keep it for the demo: the view, the shopper and the decision trace.
+- Open a shopper on the category where their strongest suggestion lives.
+
+### Don't
+
+- Put store or admin navigation in it.
+- Show it as part of the store. A shopper never sees it.

@@ -40,3 +40,16 @@ PreviewTable
 - **Filters** above (FilterRow): Page as ChoiceChips with *All* first, Banner type as a SegmentedControl, *Personalised only* (blanks the rest to a dash) and a live count, "10 of 35 slots personalised".
 - Selecting a cell opens that shopper on that page in the storefront.
 - **Keyboard:** every cell is a button: Tab to it, Enter opens that shopper on that page.
+
+## Do and don't
+
+### Do
+
+- Show what the shopper would really see in each cell.
+- Name the case in every cell where one fired.
+- Show a live count beside the filters.
+
+### Don't
+
+- Use it to compare numbers. That is a DataTable.
+- Mark a cell by its tint alone. The case name stays.

@@ -36,3 +36,15 @@ Flag
 - Used where a language is named: the NowPreview columns and the language headings above a copy set's variants. Not on each variant, which the heading already places.
 - Always beside the language name; the flag carries `role="img"` with the language as its label.
 - English uses the British flag and Turkish the Turkish flag. Add a language by adding its flag here first.
+
+## Do and don't
+
+### Do
+
+- Put the language's name beside it.
+- Mark the heading of a group of variants.
+
+### Don't
+
+- Use it for a country, a market or a currency.
+- Repeat it on every variant under that heading.

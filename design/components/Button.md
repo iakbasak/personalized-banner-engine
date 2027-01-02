@@ -58,3 +58,17 @@ import { Button } from '../components/Button'
 - **Shape and type:** `radius-pill`, `text-ui`/`leading-ui`, `weight-medium`, `space-4` side padding.
 - **Sizes:** `small` is `control-sm` with `text-sm`; `medium` is `control-md`; `large` is `control-2xl` with `text-lg`.
 - **Disabled:** `surface-muted` fill and `ink-muted` text; `quiet` keeps its `surface` fill.
+
+## Do and don't
+
+### Do
+
+- Use one main action per view, and `quiet` for everything beside it.
+- Say what happens, with a verb: *Approve*, *Add to bag*, *Review copy*.
+- Say why next to a disabled Button.
+
+### Don't
+
+- Use `system` on the storefront. Set `variant="storefront"` there.
+- Show `danger` on a page. It belongs in a ConfirmDialog.
+- Write *Submit* or *Learn more*, or add an arrow to a label.

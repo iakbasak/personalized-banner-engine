@@ -1,13 +1,16 @@
+import { lazy, Suspense } from 'react'
 import { AppBar } from './components/AppBar'
 import { SideNav } from './components/SideNav'
 import { StatusPill } from './components/StatusPill'
 import { useStore, type AdminTab } from './state/useStore'
-import { DesignSystem } from './views/DesignSystem'
 import { Storefront } from './views/Storefront'
 import { Cases } from './views/admin/Cases'
 import { Copy } from './views/admin/Copy'
 import { Overview } from './views/admin/Overview'
 import { Preview } from './views/admin/Preview'
+
+/** Loaded when someone opens it: the store shouldn't wait for the guidelines. */
+const DesignSystem = lazy(() => import('./views/DesignSystem').then((m) => ({ default: m.DesignSystem })))
 
 /** The admin's pages. Icons are drawn on a 24px grid with a 1.5px stroke. */
 const tabs: { id: AdminTab; label: string; icon: string }[] = [
@@ -32,7 +35,9 @@ export default function App() {
         {s.view === 'store' ? (
           <Storefront />
         ) : s.view === 'system' ? (
-          <DesignSystem />
+          <Suspense>
+            <DesignSystem />
+          </Suspense>
         ) : (
           <div className="admin">
             <SideNav
