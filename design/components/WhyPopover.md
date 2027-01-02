@@ -54,3 +54,17 @@ WhyPicture
   5. **Actions:** an underlined *Turn off personalisation* (or *Turn on…*) link, and a small primary *Got it* pill.
 - **Tone:** factual and calm. This is the only place the signal is named; banner copy itself never mentions it.
 - **States:** a case matched; personalisation off (reason only, explains the effect of turning it on); and nothing fits the page (says the banner is the same for everyone).
+
+## Do and don't
+
+### Do
+
+- Name the signal and when it happened.
+- Say what happens next: *Once you buy it, this banner goes away.*
+- Let the shopper switch personalisation off right there.
+
+### Don't
+
+- Show a personalised banner without it.
+- Explain the engine. That is the DecisionTrace.
+- Leave out which data is used.

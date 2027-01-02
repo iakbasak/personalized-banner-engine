@@ -1,5 +1,5 @@
 // Reads the component guidelines. Every guideline has the same top: a summary, "Also called", "Belongs to",
-// "Use it when" and "Use something else". The index, the check and the tests all read them through here.
+// "Use it when" and "Use something else", and the same end: "Do and don't". The index, the check and the tests all read them through here.
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,6 +24,9 @@ export function guidelines() {
         belongsTo: md.match(/^\*\*Belongs to:\*\* (.+)$/m)?.[1] ?? '',
         useWhen: [...section(md, 'Use it when').matchAll(/^- (.+)$/gm)].map((m) => m[1]),
         instead: [...section(md, 'Use something else').matchAll(/^\| (.+) \| (.+) \|$/gm)].map((m) => ({ need: m[1], use: m[2] })).filter((r) => r.need !== 'When you need'),
+        rules: section(md, "Do and don't")
+          .split("\n### Don't\n")
+          .map((list) => [...list.matchAll(/^- (.+)$/gm)].length),
       }
     })
 }

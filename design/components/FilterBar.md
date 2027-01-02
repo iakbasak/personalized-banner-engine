@@ -46,3 +46,16 @@ FilterBar
 - The open panel (`filter-panel`, `surface-muted`, `radius-md`) holds type pills and the try-on checkbox. It spans the full row.
 - Category pages have no header block above this row: no breadcrumb, title or tiles.
 - **Keyboard:** Tab reaches every control; Enter or Space opens the panel and toggles a type. The sort is a native select.
+
+## Do and don't
+
+### Do
+
+- Show the active filter as a chip that can be removed.
+- Keep the product count in sight.
+- Open the page with it: nothing stands above it on a category page.
+
+### Don't
+
+- Use it in the admin. That is the FilterRow in PageHeader.
+- Use it for the one choice a shopper makes first. That is SectionTabs.

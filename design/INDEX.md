@@ -33,7 +33,7 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | [SearchField](components/SearchField.md) | search box, filter input | admin | A list is longer than one screen and people know part of the name. | `src/components/SearchField.tsx` |
 | [SectionTabs](components/SectionTabs.md) | tabs, big tabs | storefront | Two or three curated product lists share one place on Home. A store page asks one question with two to four short answers, and the answer changes the grid below. | `src/components/SectionTabs.tsx` |
 | [SegmentedControl](components/SegmentedControl.md) | toggle group, tabs, button group, radio group | admin and app bar | Exactly one of two to six short options is on, and the change shows at once. | `src/components/SegmentedControl.tsx` |
-| [SideNav](components/SideNav.md) | sidebar, left menu | admin | People move between the admin's pages. | `src/components/SideNav.tsx` |
+| [SideNav](components/SideNav.md) | sidebar, left menu | admin and design system site | People move between the admin's pages, or between the pages of the design system. | `src/components/SideNav.tsx` |
 | [SiteHeader](components/SiteHeader.md) | navbar, top navigation, store header | storefront | Every store page, once, at the top. | `src/components/SiteHeader.tsx`, `src/components/Icon.tsx` |
 | [Skeleton](components/Skeleton.md) | loader, placeholder, loading state, shimmer, spinner | storefront and admin | Content comes from a server and its shape is known: a product grid, table rows, a few lines of text. | `src/components/Skeleton.tsx` |
 | [StatCard](components/StatCard.md) | KPI, metric tile, scorecard | admin | One number answers one of the page's main questions and has something to be compared with. | `src/components/StatCard.tsx` |

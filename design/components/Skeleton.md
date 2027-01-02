@@ -46,3 +46,17 @@ Skeleton
 - **It waits `delay-skeleton` before it shows,** so a quick answer never flashes.
 - Under `prefers-reduced-motion` it stands still.
 - **Screen readers** hear the label; the shapes are hidden from them.
+
+## Do and don't
+
+### Do
+
+- Show as many shapes as you expect, so the page doesn't jump.
+- Say in the label what is loading.
+- Show headings and filters from the start.
+
+### Don't
+
+- Draw a shape of your own.
+- Show a spinner.
+- Keep it up when loading has failed. Say so, and offer to try again.

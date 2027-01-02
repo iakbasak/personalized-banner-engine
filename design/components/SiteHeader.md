@@ -48,3 +48,16 @@ Icon
 - Icons: 20px line icons on a 24px grid in `control-md` hit areas, each with its name in a Tooltip.
 - **Bag:** how many products are in it, as a small inverse pill on the icon and in its label ("Bag, 2 products"). Nothing when it is empty.
 - Under 700px the navigation drops to its own scrolling row.
+
+## Do and don't
+
+### Do
+
+- Put it at the top of every store page, once.
+- Say in the bag's label how many products are in it.
+
+### Don't
+
+- Put an announcement bar above it.
+- Draw a logo. The name set in Young Serif is the logo.
+- Use it in the admin.

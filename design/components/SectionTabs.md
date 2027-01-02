@@ -46,3 +46,15 @@ SectionTabs
 - `space-8` between tabs; `text-2xl` under 700px.
 - *Shop all products* sits on the right in `text-md`, weight-medium.
 - **Keyboard:** Tab reaches each tab, Enter or Space shows its list.
+
+## Do and don't
+
+### Do
+
+- Offer two to four short answers.
+- Change the grid right below it.
+
+### Don't
+
+- Use it in the admin. That is a SegmentedControl.
+- Use it to go to another page.

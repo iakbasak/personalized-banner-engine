@@ -42,3 +42,16 @@ Panel
 - Head: title `text-md`, weight-semibold (`type-ui-heading`), and on the right one hint in `text-xs` ink-muted that says how to use it.
 - A table view of a chart goes in a `panel__table` disclosure at the bottom.
 - No coloured borders or left-edge accents; one panel per question.
+
+## Do and don't
+
+### Do
+
+- Answer one question per Panel.
+- Use the hint to say how to use what is inside.
+
+### Don't
+
+- Put a Panel inside a Panel.
+- Add a coloured border or a left-edge accent.
+- Use it for one number. That is a StatCard.

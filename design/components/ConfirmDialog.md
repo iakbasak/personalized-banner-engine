@@ -61,3 +61,17 @@ ConfirmDialog
 - **Under 700px** it sits near the bottom, where the thumb is, and the buttons stack at `control-xl`, full width, the action on top.
 - **Keyboard:** focus starts on the safe button and stays inside. Escape keeps everything. Afterwards focus returns to the button that opened it; if that is gone too, move it to the list it was in.
 - It is a native `<dialog>`, so the page behind can't be reached. A click on the veil does nothing: a stray click should neither delete nor hide the question.
+
+## Do and don't
+
+### Do
+
+- Ask a question that names the thing: *Delete this draft?*
+- Say what is lost and what stays.
+- Name both outcomes on the buttons: *Delete draft*, *Keep draft*.
+
+### Don't
+
+- Ask before a step that can be undone. Do it, and offer Undo in a Toast.
+- Write *Are you sure?*, *OK*, *Yes* or *Cancel*.
+- Put a form or a list in it.

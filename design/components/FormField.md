@@ -109,3 +109,17 @@ Checkbox
 - **Error:** `negative` border and, on focus, a `negative-soft` halo. Under the control ✕ and the message in `negative`, `text-sm`, wrapped inside the field's width. Screen readers hear it when it appears (`aria-live`) and with the field (`aria-describedby`, `aria-invalid`).
 - A counter on the label's right (`31/42`) shows a length limit.
 - **Keyboard:** the native keys of each control: arrows for a range, a number and a select, Space for a Switch or a Checkbox.
+
+## Do and don't
+
+### Do
+
+- Keep labels short, and put the unit inside the field.
+- Say how to fix an error: *Use 0 to 90 days.*
+- Make each field only as wide as its value needs.
+
+### Don't
+
+- Write *Invalid value*.
+- Show an error while the person is still typing.
+- Use a Switch for something that waits for a Save. It works at once.

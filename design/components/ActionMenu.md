@@ -57,3 +57,17 @@ ActionMenu
 - **List:** `menu-width`, `surface`, `radius-md`, `shadow-popover`, `space-1-5` under the button, from its right edge, or from its left one where there is no room. Items are `control-md` tall (`control-xl` under 700px), `text-ui`, `surface-muted` on hover and focus. The destructive one is `negative`.
 - **Keyboard:** Enter, Space or ↓ opens it on the first action, ↑ on the last. Arrows move and wrap, Home and End jump. Escape closes it and returns to the button; Tab leaves it.
 - It closes on a press outside. After an action the focus is on its button again.
+
+## Do and don't
+
+### Do
+
+- Name the thing in `label`: a page can have several menus.
+- Start each action with a verb, in four words at most.
+- Put what can't be undone last, as `destructive`.
+
+### Don't
+
+- Hide the main action in it.
+- Use it for one or two actions. Show those as Buttons.
+- Remove an action that can't be done now. Disable it, so the menu always looks the same.

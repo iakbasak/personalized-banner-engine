@@ -37,3 +37,15 @@ BundleSection
 - Title `text-7xl`/`leading-7xl` (`text-6xl` on mobile), tracking-display.
 - Each step: number circle (control-lg, `line` ring), thumbnail (`thumb-md` on `surface-muted`, `radius-md`), name `text-xl`, kind or *Already in your routine* (`positive`, weight-medium), price `text-lg`.
 - An owned step's price is struck through in ink-muted; the button total counts only missing steps: "Add the missing steps, $46".
+
+## Do and don't
+
+### Do
+
+- Mark the steps the shopper already owns.
+- Count only the missing steps in the total on the button.
+
+### Don't
+
+- Use it for products that stand alone.
+- Ask a shopper to pay again for a step they own.

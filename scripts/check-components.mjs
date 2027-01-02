@@ -29,6 +29,7 @@ for (const file of files) {
 }
 
 const names = new Set(guidelines().map((g) => g.name))
+const examples = read('src/views/docs/Example.tsx')
 const guides = Object.values(components).map((c) => c.usage)
 for (const g of guidelines()) {
   const at = `design/components/${g.name}.md`
@@ -36,6 +37,8 @@ for (const g of guidelines()) {
   if (!g.alsoCalled) problems.push(`${at}: add "**Also called:**", the other names people and models use for it`)
   if (!g.belongsTo) problems.push(`${at}: add "**Belongs to:**": storefront, admin or both`)
   if (!g.useWhen.length) problems.push(`${at}: add "## Use it when" with at least one situation`)
+  if (g.rules.length !== 2 || g.rules.some((n) => n < 2)) problems.push(`${at}: end with "## Do and don't", with at least two rules under "### Do" and two under "### Don't"`)
+  if (!new RegExp(`^  ${g.name}: \\{`, 'm').test(examples)) problems.push(`src/views/docs/Example.tsx: add a live example of ${g.name}`)
   if (!guides.some((u) => u.endsWith(`/${g.name}.md`))) problems.push(`${at}: register ${g.name} in design/components.json, with its file or its class`)
   if (g.instead.length < 2) problems.push(`${at}: add "## Use something else" with the two components it is most confused with`)
 }

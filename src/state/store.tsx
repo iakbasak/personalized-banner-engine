@@ -8,11 +8,11 @@ import { Ctx, type AdminTab, type Route, type Store } from './useStore'
 
 const TABS: AdminTab[] = ['overview', 'cases', 'copy', 'preview']
 
-/** #/store/emma/lips  ·  #/admin/cases  ·  #/system */
+/** #/store/emma/lips  ·  #/admin/cases  ·  #/system/button/rules */
 function parseHash(): Route {
   const [view, a, b] = location.hash.replace(/^#\/?/, '').split('/')
-  const base: Route = { view: 'store', shopperId: 'emma', page: 'lips', tab: 'overview' }
-  if (view === 'system') return { ...base, view: 'system' }
+  const base: Route = { view: 'store', shopperId: 'emma', page: 'lips', tab: 'overview', doc: 'introduction', section: '' }
+  if (view === 'system') return { ...base, view: 'system', doc: a || base.doc, section: b ?? '' }
   if (view === 'admin') return { ...base, view: 'admin', tab: TABS.includes(a as AdminTab) ? (a as AdminTab) : 'overview' }
   return {
     ...base,
@@ -63,7 +63,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const go = useCallback(
     (patch: Partial<Route>) => {
       const r = { ...route, ...patch }
-      location.hash = r.view === 'admin' ? `/admin/${r.tab}` : r.view === 'system' ? '/system' : `/store/${r.shopperId}/${r.page}`
+      location.hash = r.view === 'admin' ? `/admin/${r.tab}` : r.view === 'system' ? `/system/${r.doc}` : `/store/${r.shopperId}/${r.page}`
     },
     [route],
   )

@@ -57,3 +57,17 @@ Price
 - **Added to the bag:** the count in the SiteHeader goes up and a live region says so. The card itself does not change.
 - **Swatch:** `swatch`-sized dot in the shade colour (data, not a token), the current one ringed in ink.
 - No *Try on* badge on cards.
+
+## Do and don't
+
+### Do
+
+- Always use it through ProductGrid, which sets the columns.
+- Give every product its own name.
+- Take the price from the catalogue.
+
+### Don't
+
+- Put a badge or a StatusPill on a card.
+- Add a quick-view icon.
+- Leave out `onAdd` where a shopper can buy.

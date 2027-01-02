@@ -71,7 +71,7 @@ Built for a merchandiser who opens it with three questions: *Is it working? Does
 
 Storefront and admin share one design system, **Mavera**: 251 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 36 documented components, each a typed React file with its props written into its guideline from the code. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See it live on the [design system page](https://iakbasak.github.io/personalized-banner-engine/#/system), and read [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
 
-![Design system page: token counts, colour swatches with usage notes, type styles and live component specimens](docs/screenshots/design-system.png)
+![Design system site: a fixed menu, the Button page with its live example, and what is on this page](docs/screenshots/design-system.png)
 
 ### Use it with AI
 

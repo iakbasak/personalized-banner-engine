@@ -44,3 +44,17 @@ TrendPoint
 - **Hover and keyboard:** a `chart-grid` crosshair snaps to the nearest day; one tooltip (`surface`, `shadow-popover`, `radius-sm`) lists both values, value first. Arrow keys move day by day when the chart has focus.
 - Never a second y-axis. Under the chart, *Show daily numbers* opens the same data as a table.
 - Sits in a Panel. Date-range presets above the page change it with everything else.
+
+## Do and don't
+
+### Do
+
+- Show one rate against its reference.
+- Name both lines at their right ends.
+- Offer the same numbers as a table under it.
+
+### Don't
+
+- Add a second y-axis.
+- Add a third series. The chart is built for two.
+- Use it to compare cases. That is a DataTable.

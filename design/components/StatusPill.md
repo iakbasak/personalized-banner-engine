@@ -50,3 +50,17 @@ StatusDot
 - Status colours mean status only; never use them to tell series or categories apart.
 - **In code** the `status` is the meaning, never the colour: `live`, `review`, `auto`, `paused`, `rejected`, `warning` (*Too early*, a waiting count), `engine` (*Shown*), `off` (*Off*, *Not now*).
 - **An experiment:** *Running* is `live`, *Ended* is `off`, the *Winner* is `engine`, *Too early* is `warning`. Name a winner only when both sides have enough views.
+
+## Do and don't
+
+### Do
+
+- Say the state in one or two words.
+- Pick the `status` by its meaning.
+- Give the reason in `title` when the word raises a question.
+
+### Don't
+
+- Make it something people can press.
+- Use its colours to tell series or categories apart.
+- Put it on a product card.

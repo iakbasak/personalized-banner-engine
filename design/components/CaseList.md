@@ -94,3 +94,17 @@ ListAndEditor
 - The standard SegmentedControl, unchanged (each segment as wide as its label), filters by status with counts: All, Review, Live, Auto. Sorted Review first, then Live, then Auto, and within each, sets a demo shopper gets now first.
 - Each row: product (one line), case (one line), and its status on the right: a `pill--pending` with the number waiting for review, a `positive` status dot for **Live**, or an `info` status dot for **Auto** (`dot-sm`, labelled for screen readers). A legend under the filter explains the dots.
 - **Page layout:** the editor shows the product and case (full-width description), a NowPreview, then variants grouped by language as VariantCards. A set with no custom copy shows the template it uses and one action, **Write custom copy**. *Draft a variant with Claude* sits folded at the bottom.
+
+## Do and don't
+
+### Do
+
+- Say in the intro what the order means.
+- Show a status only on the items that differ from the rest.
+- Give a long list a search, a count and an empty state.
+
+### Don't
+
+- Use it to compare things on the same columns. That is a DataTable.
+- Use it to move between pages. That is SideNav.
+- Let a long list grow the page. It scrolls inside its column.

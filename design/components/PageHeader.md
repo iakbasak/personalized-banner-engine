@@ -57,3 +57,17 @@ Filter
 - **FilterRow** (`filter-row`): one left-aligned row above the content it scopes, `space-3` × `space-6` gaps. Search first when there is one, then the date range, then dimension filters (SegmentedControl), then checkboxes. A live count or the date span sits right in `text-sm` ink-muted, with the key number in ink, weight-semibold.
 - Filters scope every number below them, so stat cards, charts and tables always agree.
 - Pages sit on `surface-canvas`, `admin-max` wide (`admin-max-wide` for the Preview table), `space-8` × `space-10` padding.
+
+## Do and don't
+
+### Do
+
+- Use one per admin page, at the top.
+- Say in one sentence what the page answers.
+- Put the filters that scope the whole page right under it.
+
+### Don't
+
+- List what the page contains.
+- Use it on the storefront. A category page has no title band.
+- Put a filter here that changes only one Panel.
