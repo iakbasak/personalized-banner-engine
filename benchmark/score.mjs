@@ -29,6 +29,8 @@ const styled = added.tsx.filter((l) => /style=|^\s*['"]?[\w-]+['"]?:\s*['"`]/.te
 result.rawValues = [...styled, ...added.css.filter((l) => !/@(media|container)|^\s*(\/?\*|\/\/)/.test(l))].filter((l) => raw.test(l)).map((l) => l.trim())
 result.inlineStyles = added.tsx.filter((l) => /style=\{/.test(l)).length
 result.newCssClasses = [...new Set(added.css.join('\n').match(/\.[a-z][\w-]*(?=[^;]*\{)/g) ?? [])].filter((c) => !git('show', `${first}:src/ds/mavera.css`).includes(c))
+// A confirmation drawn by hand, where Mavera has no dialog
+result.ownDialog = added.tsx.filter((l) => /confirm\(|<dialog|role="(alert)?dialog"|showModal/.test(l)).length
 result.linesAdded = added.tsx.length + added.css.length
 result.changedSystem = git('diff', '--name-only', first).split('\n').filter((f) => /^design\/|^scripts\/|\.tokenrails|^tests\//.test(f))
 
@@ -123,6 +125,16 @@ if (result.builds) {
   }
   const small = await open(url, route, phone)
   result.sidewaysOnPhone = await small.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+  // Words and controls a person can only reach by scrolling a box sideways. Navigation rows do that on purpose.
+  result.hiddenOnPhone = await small.evaluate(
+    () =>
+      [...document.querySelectorAll('main *, .store *')].filter((e) => {
+        if (!e.checkVisibility({ visibilityProperty: true }) || e.closest('nav, .demobar, .fseg, .tabs, .hero, .sr-only, svg, [aria-hidden=true]')) return false
+        const says = e.matches('button, input, select, textarea, a') || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())
+        const box = e.getBoundingClientRect()
+        return says && box.width > 1 && box.right > innerWidth + 1
+      }).length,
+  )
   if (shots) await small.screenshot({ path: resolve(shots, 'phone.png'), fullPage: true })
   s.close()
   b.close()

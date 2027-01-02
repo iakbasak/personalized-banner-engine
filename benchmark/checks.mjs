@@ -51,7 +51,7 @@ export const tasks = {
       ['headline numbers are StatCards', '.kpi', 2, 4],
       ['side by side is a DataTable in a Panel', '.panel .table'],
       ['numbers can be sorted', '.table [aria-sort]'],
-      ['too little data is said with a warning pill', '.table .pill--warning'],
+      ['too little data is said with a warning pill', '.table .pill--warn'],
     ],
   },
   'new-in': {
@@ -62,7 +62,7 @@ export const tasks = {
       ['filter and sort is the FilterBar', '.toolbar'],
       ['sort is the FilterBar select', '.toolbar .sort select'],
       ['each card has its own Add to bag', '.card .card__add', 8, 8],
-      ['a reduced price is shown as Mavera does', '.card .price__was', 2],
+      ['a reduced price is shown as Mavera does', '.card .card__price s', 2],
       ['nothing in the store has a status pill', '.store .pill', 0, 0],
       ['no admin button in the store', '.store .btn--system', 0, 0],
     ],
