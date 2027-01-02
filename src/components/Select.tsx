@@ -39,6 +39,16 @@ export function Select<T extends string>({ label, options, value, onChange, vari
     if (index !== current) onChange(options[index].id)
   }
 
+  // It opens where there is more room, and never past the edge of the window
+  useLayoutEffect(() => {
+    if (!open) return
+    const gap = 12
+    const { top, bottom } = root.current!.querySelector('button')!.getBoundingClientRect()
+    const [under, over] = [innerHeight - bottom - gap, top - gap]
+    const up = list.current!.offsetHeight > under && over > under
+    list.current!.classList.toggle('is-up', up)
+    list.current!.style.maxHeight = `min(var(--panel-min), ${Math.round(up ? over : under)}px)`
+  }, [open])
   useLayoutEffect(() => {
     if (open) list.current!.children[at].scrollIntoView({ block: 'nearest' })
   }, [open, at])

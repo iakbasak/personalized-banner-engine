@@ -72,6 +72,7 @@ export const s = {
   soldOutText: { en: 'This shade is sold out. The others are here.', tr: 'Bu ton tükendi. Diğerleri burada.' },
   range: { en: 'Comes in {n} shades. Pick yours above and see it on the pack and spread out.', tr: '{n} tonu var. Yukarıdan seç, hem ambalajda hem sürülmüş haliyle gör.' },
   shades: { en: 'shades', tr: 'ton' },
+  pictures: { en: 'Pictures', tr: 'Görseller' },
   details: { en: 'Details', tr: 'Özellikler' },
   howTo: { en: 'How to use', tr: 'Nasıl kullanılır' },
   delivery: { en: 'Delivery and returns', tr: 'Teslimat ve iade' },

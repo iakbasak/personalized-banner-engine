@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Accordion } from '../../components/Accordion'
 import { Button } from '../../components/Button'
 import { Price } from '../../components/Price'
@@ -9,6 +9,7 @@ import { productById, products } from '../../data/catalog'
 import { claimsOf, headlineOf, howToUse, s } from '../../data/productText'
 import { inShade, ownShade, shadeImage, shadesOf } from '../../data/shades'
 import { kindLabel, t } from '../../data/storeText'
+import { bannerPalette } from '../../engine/color'
 import type { Lang, Product, Shopper } from '../../engine/types'
 import { pageLabels } from '../../state/pages'
 
@@ -25,6 +26,15 @@ interface ProductPageProps {
 export function ProductPage({ product: p, shopper, lang, store, onAdd }: ProductPageProps) {
   const shades = shadesOf(p)
   const [shade, setShade] = useState(ownShade(p))
+  const pal = bannerPalette(shade ? { ...p, shade } : p)
+  // On a phone the pictures are a row to swipe, so the keyboard must reach it too
+  const media = useRef<HTMLDivElement>(null)
+  const [slides, setSlides] = useState(false)
+  useEffect(() => {
+    const look = new ResizeObserver(() => setSlides(media.current!.scrollWidth > media.current!.clientWidth))
+    look.observe(media.current!)
+    return () => look.disconnect()
+  }, [])
   // Orders are the shopper's own, but only with consent does the store bring them up by itself
   const owned = shopper.consent && shade?.id === ownShade(p)?.id && shopper.orders.some((o) => o.items.includes(p.id))
   // What the catalogue pairs it with, then the rest of its category
@@ -34,7 +44,7 @@ export function ProductPage({ product: p, shopper, lang, store, onAdd }: Product
   return (
     <>
       <article className="wrap pdp">
-        <div className={shade ? 'pdp__media' : 'pdp__media pdp__media--one'}>
+        <div className="pdp__media" ref={media} tabIndex={slides ? 0 : undefined} role="group" aria-label={s.pictures[lang]}>
           <div className="pdp__tile">
             <img src={shadeImage(p, shade)} alt={shade ? `${p.title}, ${shade.name}` : p.title} />
           </div>
@@ -43,18 +53,14 @@ export function ProductPage({ product: p, shopper, lang, store, onAdd }: Product
               <div className="pdp__tile">
                 <Smear product={p} hex={shade.hex} />
               </div>
-              <ul className="pdp__all" aria-hidden="true">
-                {shades.map((x) => (
-                  <li key={x.id} className={x.id === shade.id ? 'is-on' : ''}>
-                    <span>
-                      <Smear product={p} hex={x.hex} />
-                    </span>
-                    {x.name}
-                  </li>
-                ))}
-              </ul>
+              <div className="pdp__tile">
+                <Smear product={p} hex={shade.hex} close />
+              </div>
             </>
           )}
+          <div className="pdp__tile pdp__tile--colour" style={{ '--bn-deep': pal.deep, '--bn-glow': pal.glow } as CSSProperties}>
+            <img src={shadeImage(p, shade)} alt="" />
+          </div>
         </div>
         <div className="pdp__info">
           <a className="pdp__up" href={`${store}/${p.category}`}>

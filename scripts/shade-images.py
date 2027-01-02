@@ -5,7 +5,8 @@
 1. public/products/<product>--<shade>.webp: the packshot in every other shade. Only the make-up changes colour; its
    light and its shine stay, because each pixel is split into colour times light, plus shine.
 2. src/assets/textures/<name>.webp: how the make-up looks spread out, as light and shadow over a flat shade.
-   <name>-shape.webp says where there is any, so the page can put any shade behind it.
+   <name>-shape.webp says where there is any, so the page can put any shade behind it;
+   <name>-close.webp fills the whole picture.
 """
 import json
 import sys
@@ -120,7 +121,11 @@ def light_up(height, shape, name, relief, shine, grain=0.):
     rgba[..., :3] = white[..., None] * 255
     rgba[..., 3] = (a * shape * 255).astype('uint8')
     TEXTURES.mkdir(exist_ok=True)
-    Image.fromarray(rgba).resize((800, 800), Image.LANCZOS).save(TEXTURES / f'{name}.webp', quality=82, method=4)
+    whole = shape.min() == 1
+    # A blur wraps round at the edges; where the make-up reaches them, cut that off
+    Image.fromarray(rgba[40:-40, 40:-40] if whole else rgba).resize((800, 800), Image.LANCZOS).save(TEXTURES / f'{name}.webp', quality=76, method=4)
+    if whole:
+        return
     m = np.zeros((H, W, 4), 'uint8'); m[..., 3] = (shape * 255).astype('uint8')
     Image.fromarray(m).resize((800, 800), Image.LANCZOS).save(TEXTURES / f'{name}-shape.webp', quality=70, method=4)
 
@@ -147,7 +152,34 @@ def textures():
     light_up(height, shape, 'powder', 11, 0, .05)
 
 
+
+def close_ups():
+    """The same make-up so near that it fills the picture."""
+    yy, xx = np.mgrid[0:H, 0:W].astype('float32')
+    ones = np.ones((H, W))
+
+    def pulls(angle, bend, seed, fine):
+        a = np.radians(angle)
+        u, v = xx * np.cos(a) + yy * np.sin(a), -xx * np.sin(a) + yy * np.cos(a)
+        v = v + bend * np.sin(u / 420 + seed) + 24 * noise((H, W), (420, 420), seed)
+        r = np.random.default_rng(seed)
+        line = lambda gap, s: np.interp(v, np.arange(-1800, 1800, gap), r.normal(size=len(np.arange(-1800, 1800, gap)))) * s
+        return line(210, 1.) + line(74, .55) + line(24, .22 * fine) + line(8, .09 * fine) + .5 * noise((H, W), (330, 240), seed + 1), v
+
+    one, v1 = pulls(32, 70, 61, 1)
+    two, _ = pulls(58, 50, 65, 1)
+    # A second pull laid over the first, with a soft ridge where it ends
+    edge = v1 - 130 + 40 * noise((H, W), (300, 300), 66)
+    top = step(-6, 10, edge)
+    light_up(one * (1 - top) + (two + 1.4) * top + 1.1 * np.exp(-((edge - 22) / 20) ** 2), ones, 'cream-close', 34, .5)
+    wet, v2 = pulls(28, 120, 71, .12)
+    light_up(blur(wet, 7) * 1.5 + 1.2 * np.exp(-((v2 - 120) / 60) ** 2), ones, 'liquid-close', 58, 1.)
+    crumbs = .9 * noise((H, W), (230, 230), 81) + .55 * noise((H, W), (70, 70), 82) + .42 * noise((H, W), (26, 26), 83) + .3 * noise((H, W), (10, 10), 84) + .1 * noise((H, W), (4, 4), 85)
+    light_up(crumbs, ones, 'powder-close', 8, 0, .03)
+
+
 if 'textures' not in sys.argv:
     recolour()
 if 'packshots' not in sys.argv:
     textures()
+    close_ups()

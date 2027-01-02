@@ -1282,6 +1282,11 @@ img {
   height: var(--icon-md);
   border-radius: var(--radius-pill);
 }
+.select__list.is-up {
+  top: auto;
+  bottom: 100%;
+  margin: 0 0 var(--space-1-5);
+}
 .select--field,
 .select--field .select__toggle {
   display: flex;
@@ -4878,17 +4883,12 @@ h1[tabindex='-1']:focus {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
 }
-.pdp__media--one {
-  grid-template-columns: minmax(0, 1fr);
-}
 .pdp__tile {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 5;
   border-radius: var(--radius-lg);
   background: var(--surface-muted);
-}
-.pdp__media--one .pdp__tile {
-  aspect-ratio: 3 / 2;
+  overflow: hidden;
 }
 .pdp__tile img {
   position: absolute;
@@ -4901,29 +4901,14 @@ h1[tabindex='-1']:focus {
   position: absolute;
   inset: 8%;
 }
-.pdp__all {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: var(--space-2);
-  padding: var(--space-5);
-  border-radius: var(--radius-lg);
-  background: var(--surface-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-ui);
-  text-align: center;
-  color: var(--ink-muted);
+.pdp__tile .smear--close {
+  inset: 0;
 }
-.pdp__all span {
-  display: block;
+.pdp__tile--colour {
+  background: radial-gradient(120% 90% at 70% 20%, var(--bn-glow), var(--bn-deep));
 }
-.pdp__all .smear {
-  aspect-ratio: 1;
-  margin-bottom: var(--space-2);
-}
-.pdp__all .is-on {
-  color: var(--ink);
-  font-weight: var(--weight-medium);
+.pdp__tile--colour img {
+  rotate: var(--tilt-md);
 }
 /* Make-up spread out: one picture of light and shadow over any shade */
 .smear {
@@ -4994,7 +4979,10 @@ h1[tabindex='-1']:focus {
 .shades__note {
   font-size: var(--text-md);
 }
+/* Stays in view, under the app bar, while the pictures scroll past */
 .pdp__info {
+  position: sticky;
+  top: calc(var(--control-2xl) + var(--space-6));
   padding-top: var(--space-2);
 }
 .pdp__up {
@@ -5327,9 +5315,6 @@ h1[tabindex='-1']:focus {
     font-size: var(--text-6xl);
     line-height: var(--leading-6xl);
   }
-  .pdp__all {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
   .search-panel__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -5338,15 +5323,28 @@ h1[tabindex='-1']:focus {
   .pdp {
     grid-template-columns: minmax(0, 1fr);
   }
-  /* The picker right under it shows every shade too, and Add to bag must stay near */
-  .pdp__all {
-    display: none;
+  .pdp__info {
+    position: static;
   }
   .shades__grid {
     gap: var(--space-1);
   }
+  /* Pictures in a row to swipe, the next one showing at the edge, so that Add to bag stays near */
   .pdp__media {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
     gap: var(--space-2);
+    margin-inline: calc(-1 * var(--page-gutter));
+    padding-inline: var(--page-gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-gutter);
+    scrollbar-width: none;
+  }
+  .pdp__tile {
+    aspect-ratio: 1;
+    scroll-snap-align: start;
   }
   .pdp__more {
     margin-top: var(--space-16);

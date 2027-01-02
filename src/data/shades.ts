@@ -1,8 +1,11 @@
 import cream from '../assets/textures/cream.webp'
+import creamClose from '../assets/textures/cream-close.webp'
 import creamShape from '../assets/textures/cream-shape.webp'
 import liquid from '../assets/textures/liquid.webp'
+import liquidClose from '../assets/textures/liquid-close.webp'
 import liquidShape from '../assets/textures/liquid-shape.webp'
 import powder from '../assets/textures/powder.webp'
+import powderClose from '../assets/textures/powder-close.webp'
 import powderShape from '../assets/textures/powder-shape.webp'
 import type { Lang, Product } from '../engine/types'
 import { productById, productImage } from './catalog'
@@ -36,10 +39,10 @@ export function fromBag(key: string): { p: Product; shade?: Shade; name: string 
 /** The packshot in a shade. scripts/shade-images.py draws them. */
 export const shadeImage = (p: Product, shade?: Shade) => (shade && shade.id !== ownShade(p)?.id ? productImage(p.id).replace(/\.png$/, `--${shade.id}.webp`) : productImage(p.id))
 
-const textures = { cream: [cream, creamShape], liquid: [liquid, liquidShape], powder: [powder, powderShape] }
+const textures = { cream: [cream, creamShape, creamClose], liquid: [liquid, liquidShape, liquidClose], powder: [powder, powderShape, powderClose] }
 const textureOf: Record<string, keyof typeof textures> = { lipstick: 'cream', lipliner: 'cream', blush: 'powder' }
 /** How the make-up looks spread out: light and shadow, and the shape they fall on. Any shade can lie behind them. */
 export const textureFor = (p: Product) => {
-  const [light, shape] = textures[textureOf[p.kind] ?? 'liquid']
-  return { light, shape }
+  const [light, shape, close] = textures[textureOf[p.kind] ?? 'liquid']
+  return { light, shape, close }
 }
