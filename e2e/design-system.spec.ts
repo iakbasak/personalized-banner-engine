@@ -12,8 +12,8 @@ test('the introduction counts the real tokens and components', async ({ page }) 
 
   // Numbers come from design/tokens.json and design/components, not from copy
   await expect(page.locator('.kpi').filter({ hasText: 'Tokens' })).toContainText('251')
-  await expect(page.locator('.kpi').filter({ hasText: 'Components' })).toContainText('36')
-  await expect(page.locator('.sg-components li')).toHaveCount(36)
+  await expect(page.locator('.kpi').filter({ hasText: 'Components' })).toContainText('42')
+  await expect(page.locator('.sg-components li')).toHaveCount(42)
 })
 
 test('the colour page shows every colour once, with its usage note', async ({ page }) => {
@@ -64,7 +64,7 @@ test('every page opens without an error', async ({ page, isMobile }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('#/system')
-  await expect(page.locator('.docs__menu a')).toHaveCount(43)
+  await expect(page.locator('.docs__menu a')).toHaveCount(49)
   const links = await page.locator('.docs__menu a').evaluateAll((all) => all.map((a) => a.getAttribute('href')!))
   for (const href of links) {
     await page.goto(href)

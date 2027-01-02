@@ -1,4 +1,4 @@
-import type { CSSProperties, Ref } from 'react'
+import type { Ref } from 'react'
 import { Icon } from './Icon'
 
 interface QuizQuestionProps {
@@ -16,13 +16,15 @@ interface QuizQuestionProps {
   back?: { label: string; onClick: () => void }
 }
 
-/** One question on a page of its own. */
+/** One question on a page of its own. Guideline: design/components/QuizQuestion.md. */
 export function QuizQuestion({ step, progress, title, titleRef, options, value, onAnswer, back }: QuizQuestionProps) {
   return (
     <section className="wrap">
       <div className="ask">
         <p className="eyebrow">{step}</p>
-        <div className="ask__bar" style={{ '--done': progress } as CSSProperties} aria-hidden="true" />
+        <div className="ask__bar" aria-hidden="true">
+          <i style={{ width: `${progress * 100}%` }} />
+        </div>
         <h1 className="ask__title" ref={titleRef} tabIndex={-1}>
           {title}
         </h1>

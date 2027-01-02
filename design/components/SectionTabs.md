@@ -16,6 +16,7 @@ Large text tabs that switch the product grid under a home section.
 |---|---|
 | Switching a view or a range in the admin | SegmentedControl |
 | Filtering a category | FilterBar |
+| Long text of one product, opened title by title | Accordion |
 | Going to another page | SiteHeader |
 
 ## In code

@@ -16,7 +16,7 @@ interface SearchPanelProps {
   onClose: () => void
 }
 
-/** Search for the store: a field under the header, and the products that fit as people type. */
+/** Search for the store: a field under the header, and the products that fit as people type. Guideline: design/components/SearchPanel.md. */
 export function SearchPanel({ lang, productHref, onClose }: SearchPanelProps) {
   const [query, setQuery] = useState('')
   const input = useRef<HTMLInputElement>(null)
@@ -37,7 +37,7 @@ export function SearchPanel({ lang, productHref, onClose }: SearchPanelProps) {
         <div className="search-panel__bar">
           <Icon d={icons.search} />
           <input ref={input} className="search-panel__input" aria-label={s.search[lang]} placeholder={s.search[lang]} value={query} onChange={(e) => setQuery(e.target.value)} />
-          <button className="icon-btn" aria-label={s.close[lang]} onClick={onClose}>
+          <button className="search-panel__close" aria-label={s.close[lang]} onClick={onClose}>
             <Icon d="M6 6l12 12M18 6L6 18" />
           </button>
         </div>

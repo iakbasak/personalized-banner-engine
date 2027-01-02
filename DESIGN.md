@@ -7,7 +7,7 @@ Mavera is the design system behind both faces of this project: the storefront a 
 | | |
 |---|---|
 | **251** tokens in 14 families, each with a usage note | **15** type styles in four groups |
-| **36** components, each with a guideline | **1** stylesheet, shared by the app and the design system |
+| **42** components, each with a guideline | **1** stylesheet, shared by the app and the design system |
 | **0** raw values allowed, checked on every build | **4.5:1** minimum contrast for every text pair |
 
 ## Contents
@@ -242,13 +242,19 @@ Every component has a guideline in [`design/components/`](design/components): wh
 |---|---|
 | SiteHeader | Every store page: wordmark, navigation, search, account, bag |
 | MegaMenu | *Shop* in the header |
+| SearchPanel | *Search* in the header |
 | PersonalisedBanner | The home hero slide and the vertical banner that opens each category grid |
 | WhyPopover | *Why am I seeing this?* under every personalised banner |
 | SectionTabs | *Picked for you / Best sellers / Try on at home* on the home page |
 | FilterBar | Category pages: filter, product count, sort |
 | ProductCard | Every product grid |
 | BundleSection | *Shop the routine* on the home page |
-| QuizPanel | The shade finder on the home page |
+| QuizPanel | The invitation to the shade quiz on the home page |
+| QuizQuestion | The shade quiz |
+| ShadePicker (with Smear) | The product page |
+| Accordion | The product page: details, how to use, delivery |
+| LineItem | The bag, and the orders on the account page |
+| Select | *Sort by* on category pages, the shade by name on the product page; in the admin, every SelectField |
 | Button | Every action, storefront and admin |
 | Toast | After *Add to bag*; in the admin, after every change of a copy variant, with Undo |
 | Tooltip | The header's icon buttons, the shopper picker, *Too early*, table heads, the decision trace |

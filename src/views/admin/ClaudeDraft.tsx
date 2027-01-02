@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Button } from '../../components/Button'
+import { Select } from '../../components/Select'
 import { Skeleton } from '../../components/Skeleton'
 import { useToast } from '../../components/useToast'
 import { productById } from '../../data/catalog'
@@ -55,10 +56,15 @@ export function ClaudeDraft({ caseId, productId, anchor, onDraft, nextId }: { ca
       </p>
       <div className="draft__row">
         <input type="password" placeholder="sk-ant-…" value={apiKey} onChange={(e) => setApiKey(e.target.value)} aria-label="Anthropic API key" autoComplete="off" />
-        <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language">
-          <option value="en">English</option>
-          <option value="tr">Turkish</option>
-        </select>
+        <Select
+          label="Language"
+          options={[
+            { id: 'en', label: 'English' },
+            { id: 'tr', label: 'Turkish' },
+          ]}
+          value={lang}
+          onChange={setLang}
+        />
         <Button disabled={!apiKey || state.busy} onClick={draft}>
           {state.busy ? 'Drafting…' : 'Draft variant'}
         </Button>

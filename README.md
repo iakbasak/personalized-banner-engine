@@ -37,6 +37,10 @@ A **rule engine** decides the moment, the **product feed** supplies the packshot
 | ![Category page with the vertical banner and the open decision trace](docs/screenshots/storefront-category.png) | ![Why am I seeing this? popover](docs/screenshots/why-popover.png) |
 | **Category page:** the first cell of the grid is a vertical banner for that shopper, and its product is left out of the grid beside it. No slider, no header block. | **Why am I seeing this?:** the signal with its timing, what happens next, what data is used, and a switch to turn personalisation off. |
 
+![Product page: pictures in the chosen shade, and a picker with eight shades of which two are sold out](docs/screenshots/product-page.png)
+
+**Product page:** choosing a shade changes the pictures. Two of the eight shades are sold out: they can be seen but not bought. The details stay in view while the pictures scroll.
+
 The home page has the hero slider (the winning case, a runner-up and editorial slides), *Picked for you / Best sellers / Try on at home*, a *Shop the routine* bundle that leaves out the steps you already own, and a shade quiz. The layout follows the Shopify *Sleek* theme's structure and scale, rebuilt from scratch on Mavera's own tokens.
 
 ## The cases
@@ -69,7 +73,7 @@ Built for a merchandiser who opens it with three questions: *Is it working? Does
 
 ## Design system
 
-Storefront and admin share one design system, **Mavera**: 251 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 36 documented components, each a typed React file with its props written into its guideline from the code. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See it live on the [design system page](https://iakbasak.github.io/personalized-banner-engine/#/system), and read [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
+Storefront and admin share one design system, **Mavera**: 251 tokens (colour, type, spacing, radius, stroke, size, fluid hero measures, shadow, motion, z-index, opacity) and 42 documented components, each a typed React file with its props written into its guideline from the code. The build compiles `design/tokens.json` into CSS variables and then **fails if the stylesheet contains a single raw colour, size, weight, duration or angle**. See it live on the [design system page](https://iakbasak.github.io/personalized-banner-engine/#/system), and read [DESIGN.md](DESIGN.md), the brand book in [design/README.md](design/README.md) and the component guidelines in [design/components](design/components).
 
 ![Design system site: a fixed menu, the Button page with its live example, and what is on this page](docs/screenshots/design-system.png)
 
@@ -81,7 +85,7 @@ Mavera is written so that an AI agent can build from it without guessing. Open t
 - *"Review the Cases page against Mavera."* uses [mavera-review-screen](.claude/skills/mavera-review-screen/SKILL.md)
 - *"Mavera needs a date picker."* uses [mavera-add-component](.claude/skills/mavera-add-component/SKILL.md)
 
-The agent chooses from [the component index](design/INDEX.md) and [seven recipes](design/recipes/README.md), and `npm run lint:system` stops it when it leaves the system. [How that works](DESIGN.md#made-for-people-and-for-ai).
+The agent chooses from [the component index](design/INDEX.md) and [eight recipes](design/recipes/README.md), and `npm run lint:system` stops it when it leaves the system. [How that works](DESIGN.md#made-for-people-and-for-ai).
 
 **Does it help? Measured, not assumed.** Claude Sonnet built four screens with Mavera before and after its components became React files with an index, recipes and checks; 16 runs, scored by a script in a browser:
 
@@ -170,7 +174,7 @@ src/
   data/                 catalogue, shoppers, rules, copy library, simulated metrics
   state/                store (route, rules, copy, consent) and hooks
   blocks/               ready-made combinations of components
-  components/           Mavera's 36 components, one guideline each in design/components/
+  components/           Mavera's 42 components, one guideline each in design/components/
   views/                storefront, the four admin pages and the design system page
 tests/                  design system tests: tokens, compiled CSS, token check, guidelines
 e2e/                    Playwright: storefront and admin flows, accessibility, overflow
@@ -183,7 +187,7 @@ Stack: React 19, TypeScript, Vite, Vitest and Playwright with axe, oxlint and Pr
 
 ### What the demo leaves out
 
-There is no product page, checkout, search or account. *Search*, *Account*, the shade quiz and a banner button that says *View product* on a category page go nowhere. The bag counts what you add and empties when the page reloads. Metrics are simulated.
+There is no checkout: the bag is where it ends, and it empties when the page reloads. The account page shows sample orders. Directions, delivery times and shade names are written for the demo. Packshots in other shades and the pictures of spread-out make-up are drawn by [`scripts/shade-images.py`](scripts/shade-images.py), not photographed. Metrics are simulated.
 
 ## Taking it to production on Shopify
 

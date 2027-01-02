@@ -5,7 +5,7 @@ interface AccordionProps {
   sections: { id: string; title: string; content: ReactNode }[]
 }
 
-/** Sections a shopper opens one by one, each with its title always in view. */
+/** Sections a shopper opens one by one, each with its title always in view. Guideline: design/components/Accordion.md. */
 export function Accordion({ sections }: AccordionProps) {
   return (
     <div className="accordion">

@@ -15,11 +15,11 @@ interface SelectProps<T extends string> {
   options: SelectOption<T>[]
   value: T
   onChange: (value: T) => void
-  /** `inline` reads as part of a line, with its label before it. `field` is a full-width pill, its label for screen readers only. */
-  variant?: 'inline' | 'field'
+  /** `inline` reads as part of a line, with its label before it. `field` is a full-width pill, its label for screen readers only. `form` has its label above, for SelectField. */
+  variant?: 'inline' | 'field' | 'form'
 }
 
-/** One choice from a list that opens, in Mavera's own look on every system. */
+/** One choice from a list that opens, in Mavera's own look on every system. Guideline: design/components/Select.md. */
 export function Select<T extends string>({ label, options, value, onChange, variant = 'inline' }: SelectProps<T>) {
   const [open, setOpen] = useState(false)
   const [at, setAt] = useState(0)
@@ -47,6 +47,8 @@ export function Select<T extends string>({ label, options, value, onChange, vari
     const [under, over] = [innerHeight - bottom - gap, top - gap]
     const up = list.current!.offsetHeight > under && over > under
     list.current!.classList.toggle('is-up', up)
+    // It hangs from the right edge of its control, and from the left one where there is no room
+    if (list.current!.getBoundingClientRect().left < 0) list.current!.style.inset = up ? 'auto auto 100% 0' : '100% auto auto 0'
     list.current!.style.maxHeight = `min(var(--panel-min), ${Math.round(up ? over : under)}px)`
   }, [open])
   useLayoutEffect(() => {
@@ -89,9 +91,10 @@ export function Select<T extends string>({ label, options, value, onChange, vari
   }
 
   const swatch = (o: SelectOption<T>) => o.swatch && <i className="select__swatch" style={{ background: o.swatch }} />
+  const labelLook = variant === 'field' ? 'sr-only' : 'select__label'
   return (
     <div className={`select select--${variant}`} ref={root}>
-      <span id={`${id}-label`} className={variant === 'field' ? 'sr-only' : 'select__label'}>
+      <span id={`${id}-label`} className={labelLook}>
         {label}
       </span>
       <div className="select__anchor">

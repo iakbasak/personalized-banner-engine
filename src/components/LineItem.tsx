@@ -13,7 +13,7 @@ interface LineItemProps {
   action?: ReactNode
 }
 
-/** One product in a list of things the shopper has: the bag, an order. */
+/** One product in a list of things the shopper has: the bag, an order. Guideline: design/components/LineItem.md. */
 export function LineItem({ product: p, image, href, note, price, action }: LineItemProps) {
   return (
     <li className="line-item">

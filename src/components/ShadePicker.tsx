@@ -12,7 +12,7 @@ interface ShadePickerProps {
   lang: Lang
 }
 
-/** The shades of one product: every colour at once, and the same choice by name under it. */
+/** The shades of one product: every colour at once, and the same choice by name under it. Guideline: design/components/ShadePicker.md. */
 export function ShadePicker({ shades, value, onChange, lang }: ShadePickerProps) {
   const name = useId()
   return (

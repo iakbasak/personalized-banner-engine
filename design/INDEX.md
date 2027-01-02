@@ -7,6 +7,7 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 
 | Component | Also called | Belongs to | Use it when | Code |
 |---|---|---|---|---|
+| [Accordion](components/Accordion.md) | collapse, expandable sections, disclosure, FAQ list | storefront | One product has two or more kinds of text that different people look for: details, how to use it, delivery. | `src/components/Accordion.tsx` |
 | [ActionMenu](components/ActionMenu.md) | dropdown menu, overflow menu, kebab menu, more menu, context menu | admin | One thing has three or more actions that people need now and then: move, copy, reset. | `src/components/ActionMenu.tsx` |
 | [AppBar](components/AppBar.md) | top bar, demo bar | the frame around both faces | You change what the demo frame shows: the view, the shopper or the decision trace chip. | `src/components/AppBar.tsx` |
 | [AttentionCallout](components/AttentionCallout.md) | alert list, to-do banner, warning box | admin | At least one thing is blocked or misleading until a person acts. Each item has one clear next step. | `src/blocks/AttentionCallout.tsx` |
@@ -21,6 +22,7 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | [FilterBar](components/FilterBar.md) | filter row, sort bar, toolbar | storefront | A shopper narrows or sorts a category grid. | `src/components/FilterBar.tsx` |
 | [FormField](components/FormField.md) | input, text field, select, switch, number field | admin | A person changes a value: text, a number with a unit, one of many, on or off. | `src/components/FormField.tsx` |
 | [LanguageFlag](components/LanguageFlag.md) | flag, language marker | admin | A language is named and people scan for it. | `src/components/Flag.tsx` |
+| [LineItem](components/LineItem.md) | cart item, basket row, order line, list item | storefront | A list shows products the shopper put in the bag or has bought. | `src/components/LineItem.tsx` |
 | [MegaMenu](components/MegaMenu.md) | dropdown, shop menu, flyout | storefront | The shopper opens Shop in the header. | `src/components/MegaMenu.tsx` |
 | [NowPreview](components/NowPreview.md) | live preview, current state | admin | Before editing, people need to see what shoppers get right now, in each language. | `src/components/NowPreview.tsx` |
 | [PageHeader](components/PageHeader.md) | title bar, page title, hero of an admin page | admin | Every admin page, once, at the top. | `src/components/PageHeader.tsx`, `src/components/FilterRow.tsx` |
@@ -30,9 +32,13 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | [PreviewTable](components/PreviewTable.md) | matrix, overview grid | admin | A rule changed and its effect on every shopper and page must be checked in one look. | `src/components/PreviewTable.tsx` |
 | [ProductCard](components/ProductCard.md) | product tile, item card | storefront | A product appears in a grid and can be bought. | `src/components/ProductCard.tsx`, `src/components/Price.tsx` |
 | [QuizPanel](components/QuizPanel.md) | editorial band, call-to-action section | storefront | One editorial invitation breaks up the home page. One per page. | `src/components/QuizPanel.tsx` |
+| [QuizQuestion](components/QuizQuestion.md) | quiz step, wizard step, product finder, questionnaire | storefront | A shopper doesn't know what to choose, and a few easy questions can narrow it down: the shade quiz. | `src/components/QuizQuestion.tsx` |
 | [SearchField](components/SearchField.md) | search box, filter input | admin | A list is longer than one screen and people know part of the name. | `src/components/SearchField.tsx` |
+| [SearchPanel](components/SearchPanel.md) | search overlay, product search, search bar, autocomplete | storefront | A shopper presses *Search* in the SiteHeader. | `src/components/SearchPanel.tsx` |
 | [SectionTabs](components/SectionTabs.md) | tabs, big tabs | storefront | Two or three curated product lists share one place on Home. A store page asks one question with two to four short answers, and the answer changes the grid below. | `src/components/SectionTabs.tsx` |
 | [SegmentedControl](components/SegmentedControl.md) | toggle group, tabs, button group, radio group | admin and app bar | Exactly one of two to six short options is on, and the change shows at once. | `src/components/SegmentedControl.tsx` |
+| [Select](components/Select.md) | dropdown, combobox, listbox, sort menu, picker | both | A person picks exactly one of three or more named values, and only the chosen one needs to stay in sight: how to sort, which layout, which shade by name. | `src/components/Select.tsx` |
+| [ShadePicker](components/ShadePicker.md) | swatch picker, colour picker, variant selector, colour swatches | storefront | A shopper picks the shade of one product, on its page. | `src/components/ShadePicker.tsx`, `src/components/Smear.tsx` |
 | [SideNav](components/SideNav.md) | sidebar, left menu | admin and design system site | People move between the admin's pages, or between the pages of the design system. | `src/components/SideNav.tsx` |
 | [SiteHeader](components/SiteHeader.md) | navbar, top navigation, store header | storefront | Every store page, once, at the top. | `src/components/SiteHeader.tsx`, `src/components/Icon.tsx` |
 | [Skeleton](components/Skeleton.md) | loader, placeholder, loading state, shimmer, spinner | storefront and admin | Content comes from a server and its shape is known: a product grid, table rows, a few lines of text. | `src/components/Skeleton.tsx` |
@@ -48,8 +54,11 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 
 | You reached for | But you need | Use |
 |---|---|---|
+| Accordion | Three lists of products in one place | SectionTabs |
+| Accordion | Something everyone must read before they buy | plain text, in sight |
+| Accordion | One copy variant that folds | VariantCard |
 | ActionMenu | The main action, or only one or two actions | Button, in plain sight |
-| ActionMenu | Picking a value | SelectField, part of FormField |
+| ActionMenu | Picking a value | Select, or SelectField in a form |
 | ActionMenu | Switching between views | SegmentedControl |
 | ActionMenu | Moving between pages | SideNav in admin, MegaMenu in the store |
 | ActionMenu | On or off | Switch, part of FormField |
@@ -97,14 +106,19 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | FilterBar | Switching between three curated lists on Home | SectionTabs |
 | FormField | Filtering a list while typing | SearchField |
 | FormField | Any number of a few options | ChoiceChips |
+| FormField | One of many outside a form, such as how to sort | Select |
 | FormField | On or off in a form, or narrowing a list ("Personalised only") | Checkbox, in this same file |
 | FormField | Two to six options that change the view, not a value | SegmentedControl |
 | FormField | An error that isn't about one field | a line with `role="alert"` beside what failed |
 | FormField | Showing a value nobody can change here | plain text, or the read-only field for live copy |
 | LanguageFlag | A country, a market or a currency | words |
 | LanguageFlag | Switching language | SegmentedControl |
+| LineItem | Products to choose from | ProductCard, in a ProductGrid |
+| LineItem | The steps of a routine | BundleSection |
+| LineItem | Rows of data in admin | DataTable |
 | MegaMenu | A short list of actions | ActionMenu, in admin |
 | MegaMenu | Moving between admin pages | SideNav |
+| MegaMenu | Finding a product by name | SearchPanel |
 | NowPreview | What one chosen shopper sees | PreviewPane |
 | NowPreview | All shoppers at once | PreviewTable |
 | NowPreview | A draft's fields and checks | VariantCard |
@@ -124,20 +138,39 @@ Find the need, open the guideline, then build. If none fits, say what is missing
 | PreviewTable | One shopper | PreviewPane |
 | ProductCard | The product the engine picked | PersonalisedBanner |
 | ProductCard | A step in a routine | BundleSection |
+| ProductCard | A product in the bag or an order | LineItem |
+| ProductCard | Choosing a shade | ShadePicker, on the product's page |
 | ProductCard | A chart, a table or a number | Panel or StatCard |
 | QuizPanel | A suggestion for this shopper | PersonalisedBanner |
 | QuizPanel | Products to buy now | ProductCard in a grid |
+| QuizPanel | The questions themselves | QuizQuestion |
+| QuizQuestion | To invite people to the quiz | QuizPanel |
+| QuizQuestion | One choice among shades they can see | ShadePicker |
+| QuizQuestion | Values in an admin form | FormField |
+| SearchField | Product search in the store | SearchPanel |
 | SearchField | Entering a value that is saved | FormField |
 | SearchField | Under about ten rows | nothing: the list is short enough to scan |
 | SearchField | Narrowing by a few known states | SegmentedControl |
+| SearchPanel | To narrow a list in admin while typing | SearchField |
+| SearchPanel | To narrow a category by type or price | FilterBar |
+| SearchPanel | To show where things are | MegaMenu |
 | SectionTabs | Switching a view or a range in the admin | SegmentedControl |
 | SectionTabs | Filtering a category | FilterBar |
+| SectionTabs | Long text of one product, opened title by title | Accordion |
 | SectionTabs | Going to another page | SiteHeader |
 | SegmentedControl | Any number of options | ChoiceChips |
 | SegmentedControl | More than six options, or long labels | the select in FormField |
 | SegmentedControl | One setting that is on or off | the switch in FormField |
 | SegmentedControl | Doing something | Button |
 | SegmentedControl | Product lists on Home | SectionTabs |
+| Select | A value in an admin form | SelectField, part of FormField: it brings this one with it |
+| Select | Two to six options that change the view | SegmentedControl |
+| Select | Any number of a few options | ChoiceChips |
+| Select | Actions, not values | ActionMenu |
+| Select | A shade by its colour | ShadePicker |
+| ShadePicker | To show that a product has shades, without choosing | the dots on a ProductCard |
+| ShadePicker | One of many things that have no colour | Select |
+| ShadePicker | Help with which shade to take | QuizQuestion |
 | SideNav | Choosing what to edit on a page | CaseList |
 | SideNav | Changing the view of the same data | SegmentedControl |
 | SideNav | Store categories | SiteHeader |

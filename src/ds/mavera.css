@@ -1287,6 +1287,29 @@ img {
   bottom: 100%;
   margin: 0 0 var(--space-1-5);
 }
+.select--form {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1-5);
+}
+.select--form .select__label {
+  font-size: var(--text-ui);
+  font-weight: var(--weight-medium);
+  color: var(--ink-2);
+}
+.select--form .select__toggle {
+  gap: var(--space-3);
+  padding: 0 var(--space-2-5);
+  border: var(--stroke-hair) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+}
+.select--form .select__list {
+  right: auto;
+  left: 0;
+}
 .select--field,
 .select--field .select__toggle {
   display: flex;
@@ -3394,10 +3417,8 @@ img {
   gap: var(--space-2-5);
 }
 .field input:not([type='range']):not([type='checkbox']):not(.input-group__input),
-.field select,
 .field textarea,
 .draft input,
-.draft select,
 .search-field input {
   width: 100%;
   min-height: var(--control-md);
@@ -3410,10 +3431,8 @@ img {
     box-shadow var(--duration-fast) var(--ease-standard);
 }
 .field input:not(.input-group__input):focus,
-.field select:focus,
 .field textarea:focus,
 .draft input:focus,
-.draft select:focus,
 .search-field input:focus {
   outline: none;
   border-color: var(--system);
@@ -3846,8 +3865,8 @@ img {
 }
 .draft__row {
   display: grid;
-  grid-template-columns: 1fr var(--thumb-md) auto;
-  gap: var(--space-2);
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-4);
   margin-top: var(--space-3);
 }
 .draft details {
@@ -4331,12 +4350,14 @@ img {
 /* Parts that stick to the window or to a neighbour stand still here */
 .docs-stage .demobar,
 .docs-stage .mega,
+.docs-stage .search-panel,
 .docs-stage .trace,
 .docs-stage .case-list,
 .docs-stage .preview-pane {
   position: static;
 }
-.docs-stage .store__header .mega {
+.docs-stage .store__header .mega,
+.docs-stage .store__header .search-panel {
   position: absolute;
 }
 .docs-stage .admin__nav {
@@ -5133,6 +5154,12 @@ h1[tabindex='-1']:focus {
 .search-panel__input:focus-visible {
   outline: none;
 }
+.search-panel__close {
+  display: grid;
+  place-items: center;
+  width: var(--control-md);
+  height: var(--control-md);
+}
 .search-panel__count {
   margin-top: var(--space-5);
   font-size: var(--text-ui);
@@ -5264,7 +5291,13 @@ h1[tabindex='-1']:focus {
   width: var(--field-range);
   height: var(--space-1);
   border-radius: var(--radius-pill);
-  background: linear-gradient(var(--ink) 0 0) 0 0 / calc(100% * var(--done)) 100% no-repeat var(--surface);
+  background: var(--surface);
+  overflow: hidden;
+}
+.ask__bar i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
 }
 .ask__title {
   font-size: var(--text-8xl);

@@ -1,4 +1,5 @@
 import { useId, useState, type ReactNode } from 'react'
+import { Select } from './Select'
 
 /**
  * Labelled controls that change a value, one component per kind of value.
@@ -152,16 +153,9 @@ interface SelectFieldProps<T extends string> {
 /** Exactly one of many, or of a few with long labels. For a few short ones that change the view: SegmentedControl. */
 export function SelectField<T extends string>({ label, options, value, onChange }: SelectFieldProps<T>) {
   return (
-    <label className="field">
-      <span>{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value as T)}>
-        {options.map((o) => (
-          <option key={o.id} value={o.id}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="field">
+      <Select variant="form" label={label} options={options} value={value} onChange={onChange} />
+    </div>
   )
 }
 

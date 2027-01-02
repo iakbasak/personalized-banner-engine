@@ -1,5 +1,13 @@
 import { useState, type ReactNode } from 'react'
 import { AttentionCallout } from '../../blocks/AttentionCallout'
+import { Accordion } from '../../components/Accordion'
+import { LineItem } from '../../components/LineItem'
+import { QuizQuestion } from '../../components/QuizQuestion'
+import { SearchPanel } from '../../components/SearchPanel'
+import { Select } from '../../components/Select'
+import { ShadePicker } from '../../components/ShadePicker'
+import { Smear } from '../../components/Smear'
+import { ownShade, shadeImage, shadesOf } from '../../data/shades'
 import { ActionMenu } from '../../components/ActionMenu'
 import { AppBar } from '../../components/AppBar'
 import { Banner } from '../../components/Banner'
@@ -209,7 +217,50 @@ function Added({ children }: { children: (add: () => void) => ReactNode }) {
   return children(() => toast('An example. Nothing is added to the bag'))
 }
 
+function Shades() {
+  const product = productById.get('lip-velvet-012')!
+  const [shade, setShade] = useState(ownShade(product)!)
+  return (
+    <div className="sg-search">
+      <ShadePicker shades={shadesOf(product)} value={shade} onChange={setShade} lang="en" />
+      <Smear product={product} hex={shade.hex} />
+    </div>
+  )
+}
+
+function Line() {
+  const product = productById.get('lip-velvet-012')!
+  const toast = useToast()
+  return (
+    <ul>
+      <LineItem
+        product={product}
+        image={shadeImage(product)}
+        href="#/system/lineitem"
+        note={product.shade.name}
+        price="$26"
+        action={
+          <Button variant="quiet" aria-label={`Remove: ${product.title} (example)`} onClick={() => toast('An example. Nothing is removed')}>
+            Remove
+          </Button>
+        }
+      />
+    </ul>
+  )
+}
+
 const specimens: Record<string, Specimen> = {
+  Accordion: {
+    show: () => (
+      <Accordion
+        sections={[
+          { id: 'details', title: 'Details', content: <p>Velvet matte finish</p> },
+          { id: 'delivery', title: 'Delivery and returns', content: <p>Arrives in 2 to 4 working days.</p> },
+        ]}
+      />
+    ),
+    stage: 'panel',
+  },
   ActionMenu: { show: () => <Menu /> },
   AppBar: { show: () => <AppBar />, stage: 'panel', picture: true, note: 'A picture. The real one is at the top of this page.' },
   AttentionCallout: {
@@ -338,6 +389,7 @@ const specimens: Record<string, Specimen> = {
       </div>
     ),
   },
+  LineItem: { show: () => <Line />, stage: 'panel' },
   MegaMenu: { show: () => <MegaMenu productHref={() => '#/system/megamenu'} lang="en" onPick={() => {}} onClose={() => {}} />, stage: 'page' },
   NowPreview: { show: () => <Now />, stage: 'panel' },
   PageHeader: {
@@ -376,6 +428,27 @@ const specimens: Record<string, Specimen> = {
   PreviewTable: { show: () => <Preview />, stage: 'page' },
   ProductCard: { show: () => <Added>{(add) => <ProductGrid list={lips.slice(0, 4)} lang="en" onAdd={add} />}</Added>, stage: 'page' },
   QuizPanel: { show: () => <QuizPanel lang="en" onStart={() => {}} />, stage: 'page' },
+  QuizQuestion: {
+    show: () => (
+      <With start="warm">
+        {(value, set) => (
+          <QuizQuestion
+            step="Question 2 of 4"
+            progress={0.25}
+            title="Which jewellery looks best on you?"
+            options={[
+              { id: 'warm', label: 'Gold' },
+              { id: 'cool', label: 'Silver' },
+              { id: 'any', label: 'Both' },
+            ]}
+            value={value}
+            onAnswer={set}
+          />
+        )}
+      </With>
+    ),
+    stage: 'page',
+  },
   SearchField: {
     show: () => (
       <With start="">
@@ -392,6 +465,12 @@ const specimens: Record<string, Specimen> = {
         }}
       </With>
     ),
+  },
+  SearchPanel: {
+    show: () => <SearchPanel lang="en" productHref={(id) => `#/store/emma/p/${id}`} onClose={() => {}} />,
+    stage: 'page',
+    picture: true,
+    note: 'A picture. Press Search in the store’s header to try it.',
   },
   SectionTabs: {
     show: () => (
@@ -429,6 +508,27 @@ const specimens: Record<string, Specimen> = {
       </With>
     ),
   },
+  Select: {
+    show: () => (
+      <With start="featured">
+        {(value, set) => (
+          <div className="sg-rows">
+            <Select
+              label="Sort by:"
+              options={[
+                { id: 'featured', label: 'Featured' },
+                { id: 'up', label: 'Price, low to high' },
+                { id: 'down', label: 'Price, high to low' },
+              ]}
+              value={value}
+              onChange={set}
+            />
+          </div>
+        )}
+      </With>
+    ),
+  },
+  ShadePicker: { show: () => <Shades /> },
   SideNav: {
     show: () => (
       <With start="cases">

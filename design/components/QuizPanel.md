@@ -15,17 +15,19 @@ An editorial band on `surface-blush` with product tiles floating around a centre
 |---|---|
 | A suggestion for this shopper | PersonalisedBanner |
 | Products to buy now | ProductCard in a grid |
+| The questions themselves | QuizQuestion |
 
 ## In code
 
 ```tsx
-<QuizPanel lang="en" />
+<QuizPanel lang="en" onStart={openQuiz} />
 ```
 
 <!-- Props: written by `npm run index` from the TypeScript. Edit the code, not this. -->
 ```ts
 QuizPanel
   lang: Lang
+  onStart: () => void
 ```
 <!-- /Props -->
 

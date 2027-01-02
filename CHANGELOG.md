@@ -15,9 +15,16 @@ All notable changes to this project. The format follows [Keep a Changelog](https
 - In Cases, a case can be moved up or down, with Undo, and reset on its own.
 - In Copy, a rejected draft can be deleted, and every change of status can be undone. _Reset demo_ asks first.
 
+### Product page
+
+- Every product has a page: pictures in the chosen shade, a picker with eight shades of which two are sold out, details, and products that go well with it. Cards, the Shop menu and banners lead to it.
+- _Search_, _Account_, the bag and the shade quiz work; before, they went nowhere.
+- **Select**, **ShadePicker**, **Accordion**, **SearchPanel**, **QuizQuestion** and **LineItem**, and a recipe for a product page. No new tokens.
+- _Sort by_ and every select in the admin open in Mavera's own list, not the browser's.
+
 ### Design system site
 
-- `#/system` is now a site instead of one long page: a fixed menu with a search, a page for each foundation and each of the 36 components, _On this page_, and links to the previous and next page.
+- `#/system` is now a site instead of one long page: a fixed menu with a search, a page for each foundation and each of the components, _On this page_, and links to the previous and next page.
 - Every component has a live example; before, 17 had one. Props are shown as a table.
 - Every guideline and foundation ends with _Do and don't_, and `npm run lint:system` asks for it. _Copy as Markdown_ copies a page for an AI agent.
 - SideNav items can be links.

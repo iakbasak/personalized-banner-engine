@@ -14,7 +14,7 @@ The less-used actions on one thing, behind one ⋯ button.
 | When you need | Use |
 |---|---|
 | The main action, or only one or two actions | Button, in plain sight |
-| Picking a value | SelectField, part of FormField |
+| Picking a value | Select, or SelectField in a form |
 | Switching between views | SegmentedControl |
 | Moving between pages | SideNav in admin, MegaMenu in the store |
 | On or off | Switch, part of FormField |

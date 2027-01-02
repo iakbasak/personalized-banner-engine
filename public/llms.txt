@@ -1,6 +1,6 @@
 # Mavera
 
-> A design system written for people and for AI agents: 36 React components with typed props, tokens with usage notes, recipes for whole tasks, and checks that say what to use instead. It runs a personalised banner engine for a fictional cosmetics store.
+> A design system written for people and for AI agents: 42 React components with typed props, tokens with usage notes, recipes for whole tasks, and checks that say what to use instead. It runs a personalised banner engine for a fictional cosmetics store.
 
 To build with Mavera, clone https://github.com/iakbasak/personalized-banner-engine, run `npm ci`, and start at AGENTS.md. Work from the top layer down and stop at the first that fits: recipe, block, component, token. Run `npm run lint:system` after every UI edit. If nothing fits, say what is missing; don't invent it.
 
@@ -19,6 +19,7 @@ To build with Mavera, clone https://github.com/iakbasak/personalized-banner-engi
 
 ## Components
 
+- [Accordion](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/Accordion.md): Sections a shopper opens one by one, with every title always in view.
 - [ActionMenu](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/ActionMenu.md): The less-used actions on one thing, behind one ⋯ button.
 - [AppBar](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/AppBar.md): The dark frame around the demo, never part of the store: what you are looking at, as whom, and why.
 - [AttentionCallout](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/AttentionCallout.md): A short list of things that need a person, shown only when there is at least one.
@@ -33,6 +34,7 @@ To build with Mavera, clone https://github.com/iakbasak/personalized-banner-engi
 - [FilterBar](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/FilterBar.md): The row above a category grid: filter, the active filter as a chip, product count and sort.
 - [FormField](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/FormField.md): Labelled controls for editing rules and copy, laid out so a whole rule fits in two compact rows.
 - [LanguageFlag](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/LanguageFlag.md): The flag of a copy variant's language, so a list of variants can be scanned by language at a glance.
+- [LineItem](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/LineItem.md): One product in a list of things the shopper already has: the bag, an order.
 - [MegaMenu](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/MegaMenu.md): The panel under *Shop*: three big links, two category columns and a strip of trending products.
 - [NowPreview](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/NowPreview.md): The answer to "what does a shopper see for this banner right now?", at the top of a copy set: the banner itself, not a description of it.
 - [PageHeader](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/PageHeader.md): Top of every admin page: the title, one sentence on what the page is for, then the filters that scope everything below.
@@ -42,9 +44,13 @@ To build with Mavera, clone https://github.com/iakbasak/personalized-banner-engi
 - [PreviewTable](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/PreviewTable.md): Every shopper on every page at once, so a rule change can be checked in one look.
 - [ProductCard](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/ProductCard.md): The product tile in every grid: packshot on `surface-muted`, then category, name, price and shade.
 - [QuizPanel](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/QuizPanel.md): An editorial band on `surface-blush` with product tiles floating around a centred call to action.
+- [QuizQuestion](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/QuizQuestion.md): One question on a page of its own, with two to four short answers.
 - [SearchField](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SearchField.md): Filters a long list as you type. Used above the copy library, where 58 sets would otherwise run 4,000px down the page.
+- [SearchPanel](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SearchPanel.md): The store's search: a large field under the header, and the products that fit as people type.
 - [SectionTabs](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SectionTabs.md): Large text tabs that switch the product grid under a home section.
 - [SegmentedControl](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SegmentedControl.md): A row of mutually exclusive options in one track, for switching a view or a range.
+- [Select](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/Select.md): One choice from a list that opens, in Mavera's own look instead of the browser's.
+- [ShadePicker](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/ShadePicker.md): Every shade of one product as a row of colours, with the same choice by name under it.
 - [SideNav](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SideNav.md): The left navigation of the admin and of the design system site: the pages, with the current one marked.
 - [SiteHeader](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/SiteHeader.md): Store header: the Young Serif wordmark on the left, centred category navigation and line icons on the right.
 - [Skeleton](https://raw.githubusercontent.com/iakbasak/personalized-banner-engine/main/design/components/Skeleton.md): Quiet shapes that hold the place of content while it loads.

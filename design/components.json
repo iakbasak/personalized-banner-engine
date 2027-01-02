@@ -86,7 +86,7 @@
     "import": "src/components/SiteHeader",
     "files": ["src/components/SiteHeader.tsx"],
     "owns": ["store__header", "store__nav", "icon-btn"],
-    "example": "<SiteHeader page=\"lips\" homeHref=\"#/store\" lang=\"en\" bagCount={bag.length} onOpen={open} />"
+    "example": "<SiteHeader page=\"lips\" homeHref=\"#/store\" store=\"#/store/emma\" lang=\"en\" bagCount={bag.length} onOpen={open} />"
   },
   "FilterBar": {
     "usage": "Filter, active filter, count and sort over a store grid. For an admin page: FilterRow. Guide: design/components/FilterBar.md",
@@ -203,7 +203,7 @@
     "import": "src/components/QuizPanel",
     "files": ["src/components/QuizPanel.tsx"],
     "owns": ["quiz"],
-    "example": "<QuizPanel lang=\"en\" />"
+    "example": "<QuizPanel lang=\"en\" onStart={openQuiz} />"
   },
   "NowPreview": {
     "usage": "What shoppers get right now for a copy set, per language. Guide: design/components/NowPreview.md",
@@ -235,7 +235,7 @@
     "import": "src/components/MegaMenu",
     "files": ["src/components/MegaMenu.tsx"],
     "owns": ["mega"],
-    "example": "<MegaMenu lang=\"en\" onPick={open} onClose={close} />"
+    "example": "<MegaMenu lang=\"en\" onPick={open} productHref={hrefOf} onClose={close} />"
   },
   "ProductGrid": {
     "usage": "ProductCards in the store grid: four, three or two across. Guide: design/components/ProductCard.md",
@@ -418,5 +418,57 @@
     "files": ["src/components/ActionMenu.tsx"],
     "owns": ["menu", "menu__list", "menu__item"],
     "example": "<ActionMenu label=\"More actions for Running low\" actions={[{ label: 'Move up', onSelect: up }, { label: 'Move down', onSelect: down }]} destructive={{ label: 'Reset this case', onSelect: ask }} />"
+  },
+  "Select": {
+    "usage": "Exactly one of three or more named values, from a list that opens: sort, shade by name. In an admin form: SelectField. Not for actions: ActionMenu. Guide: design/components/Select.md",
+    "import": "src/components/Select",
+    "files": ["src/components/Select.tsx"],
+    "props": {
+      "variant": ["inline", "field", "form"]
+    },
+    "owns": ["select", "select__list", "select__option"],
+    "example": "<Select label=\"Sort by:\" options={options} value={sort} onChange={setSort} />"
+  },
+  "ShadePicker": {
+    "usage": "The shade of one product, by colour and by name, on its page. Guide: design/components/ShadePicker.md",
+    "import": "src/components/ShadePicker",
+    "files": ["src/components/ShadePicker.tsx"],
+    "owns": ["shades"],
+    "example": "<ShadePicker shades={shadesOf(product)} value={shade} onChange={setShade} lang=\"en\" />"
+  },
+  "Smear": {
+    "usage": "The make-up of one product spread out in one shade, as a picture. Guide: design/components/ShadePicker.md",
+    "import": "src/components/Smear",
+    "files": ["src/components/Smear.tsx"],
+    "owns": ["smear"],
+    "example": "<Smear product={product} hex={shade.hex} />"
+  },
+  "Accordion": {
+    "usage": "Two or more texts about one product, opened one by one. Product lists side by side: SectionTabs. Guide: design/components/Accordion.md",
+    "import": "src/components/Accordion",
+    "files": ["src/components/Accordion.tsx"],
+    "owns": ["accordion"],
+    "example": "<Accordion sections={[{ id: 'details', title: 'Details', content: <p>Velvet matte finish</p> }]} />"
+  },
+  "SearchPanel": {
+    "usage": "Product search under the store header. SiteHeader opens it. In admin: SearchField. Guide: design/components/SearchPanel.md",
+    "import": "src/components/SearchPanel",
+    "files": ["src/components/SearchPanel.tsx"],
+    "owns": ["search-panel", "search-hit"],
+    "example": "<SearchPanel lang=\"en\" productHref={hrefOf} onClose={close} />"
+  },
+  "QuizQuestion": {
+    "usage": "One question of a quiz on a page of its own, answered with one press. To invite people to it: QuizPanel. Guide: design/components/QuizQuestion.md",
+    "import": "src/components/QuizQuestion",
+    "files": ["src/components/QuizQuestion.tsx"],
+    "owns": ["ask"],
+    "example": "<QuizQuestion step=\"Question 1 of 4\" progress={0} title=\"What are you choosing for?\" options={options} onAnswer={answer} />"
+  },
+  "LineItem": {
+    "usage": "One product in the bag or in an order. To sell one: ProductCard. Guide: design/components/LineItem.md",
+    "import": "src/components/LineItem",
+    "files": ["src/components/LineItem.tsx"],
+    "owns": ["line-item"],
+    "example": "<LineItem product={product} image={image} href={href} note=\"003 Poppy\" price=\"$26\" action={<Button variant=\"quiet\">Remove</Button>} />"
   }
 }

@@ -8,7 +8,7 @@ interface SmearProps {
   close?: boolean
 }
 
-/** The make-up spread out in one shade. A picture: the shade's name must stand near it in text. */
+/** The make-up spread out in one shade. A picture: the shade's name must stand near it in text. Guideline: design/components/ShadePicker.md. */
 export function Smear({ product, hex, close = false }: SmearProps) {
   const t = textureFor(product)
   if (close) return <span className="smear smear--close" aria-hidden="true" style={{ background: `url(${t.close}) center / cover no-repeat, ${hex}` }} />
