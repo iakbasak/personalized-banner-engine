@@ -17,6 +17,18 @@ The banner the engine chooses for one shopper on one page: a hero slide on Home,
 | An editorial band the engine doesn't choose | QuizPanel |
 | A message about the site, such as delivery | there is no announcement bar in Mavera, on purpose |
 
+## In code
+
+```tsx
+<HeroSlider slides={slides} lang="en" store="#/store/emma" />
+<PromoCard slide={slide} lang="en" why={<WhyPopover … />} />
+<Banner match={match} layout="hero" copy={copy} lang="en" />
+```
+
+HeroSlider on Home, PromoCard first in a category grid (`promo` on ProductGrid). In the admin, a Banner without `store` and a PromoCard without `why` are pictures: nothing in them can be pressed.
+
+On Home the links open the product's category. A PromoCard whose words promise the bag (*Add to bag*, *Reorder*) adds its product through `onAdd`.
+
 ## Hero slide (Home)
 
 - **Slider:** a native horizontal scroller with one snap point per slide, moved by swipe, dots or arrow keys; no autoplay. Slide 1 is the winning case, a runner-up case that also fits the page is slide 2, editorial slides fill the rest up to three. Dots are `space-2` round, the active one stretches to `control-md` over `duration-slow`.

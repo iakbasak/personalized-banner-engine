@@ -17,6 +17,14 @@ One headline, body and button variant of a copy set: a one-line summary that ope
 | Editing a rule | FormField |
 | Choosing which set to open | CaseList |
 
+## In code
+
+```tsx
+<VariantCard variant={v} product={product} open={isOpen} onToggle={toggle} onChange={(patch) => save(v.id, patch)} onDraftFrom={() => copyAsDraft(v)} />
+```
+
+The card brings its checks and its Buttons. Only a Button press changes the status.
+
 ## How it looks and behaves
 
 - **Summary row** (`variant__summary`, `control-2xl` tall, the whole row toggles, `aria-expanded`): a text icon (`icon-md`, ink-muted; lines of copy, the same for every variant, since the language is in the group heading), *Variant A* (weight-semibold), the headline clipped to one line, who wrote it (*Written by Claude*, *Edited by a person*, *From the template*), a StatusPill and a chevron that turns `turn-flip` when open.

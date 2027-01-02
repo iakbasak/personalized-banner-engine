@@ -17,6 +17,12 @@ The answer to "what does a shopper see for this banner right now?", at the top o
 | All shoppers at once | PreviewTable |
 | A draft's fields and checks | VariantCard |
 
+## In code
+
+```tsx
+<NowPreview caseId={entry.caseId} product={product} anchor={anchor} layout={rule.layout} copy={copy} />
+```
+
 ## How it looks and behaves
 
 - A `surface-muted` panel (`radius-md`, `space-4` padding) holding one column per language, side by side (`space-4` gap; stacked under 820px).

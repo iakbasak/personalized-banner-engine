@@ -16,6 +16,12 @@ Every shopper on every page at once, so a rule change can be checked in one look
 | Comparing numbers | DataTable |
 | One shopper | PreviewPane |
 
+## In code
+
+```tsx
+<PreviewTable shoppers={shoppers} pages={pages} onlyPersonal={only} onOpen={(shopperId, page) => go({ view: 'store', shopperId, page })} />
+```
+
 ## How it looks and behaves
 
 - Lined table in a `surface` card (`radius-md`, `shadow-raised`): `line` rules between every row and column. Head on `surface-subtle`; each page head names its banner type (Home slider, Category banner).

@@ -1,16 +1,16 @@
+import { useMemo, useState } from 'react'
+import { ChoiceChips } from '../../components/ChoiceChips'
+import { EmptyState } from '../../components/EmptyState'
+import { Filter, FilterRow } from '../../components/FilterRow'
+import { Checkbox } from '../../components/FormField'
 import { PageHeader } from '../../components/PageHeader'
+import { PreviewTable } from '../../components/PreviewTable'
 import { SegmentedControl } from '../../components/SegmentedControl'
-import { StatusPill } from '../../components/StatusPill'
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Banner } from '../../components/Banner'
 import { products } from '../../data/catalog'
 import { evaluate } from '../../engine/evaluate'
-import type { PageContext, Shopper } from '../../engine/types'
-import { useStore } from '../../state/useStore'
+import type { PageContext } from '../../engine/types'
 import { PAGES, pageLabels } from '../../state/pages'
-import { useBanner } from '../../state/useBanner'
-import { ProductGrid, PromoCard } from '../Storefront'
-import { ChoiceChips } from '../../components/ChoiceChips'
+import { useStore } from '../../state/useStore'
 
 type BannerType = 'all' | 'slider' | 'vertical'
 const typeOf = (p: PageContext): Exclude<BannerType, 'all'> => (p === 'home' ? 'slider' : 'vertical')
@@ -21,7 +21,7 @@ const typeOf = (p: PageContext): Exclude<BannerType, 'all'> => (p === 'home' ? '
  * the cases that fired stand out.
  */
 export function Preview() {
-  const { shoppers, rules } = useStore()
+  const { shoppers, rules, go } = useStore()
   const [pages, setPages] = useState<PageContext[]>([])
   const [type, setType] = useState<BannerType>('all')
   const [onlyPersonal, setOnlyPersonal] = useState(false)
@@ -38,13 +38,17 @@ export function Preview() {
     <div className="admin-page admin-page--wide">
       <PageHeader title="Preview">What each shopper sees on each page, with the rules as they are set now. Select a cell to open it in the storefront.</PageHeader>
 
-      <div className="filter-row" role="group" aria-label="Filters">
-        <div className="filter-row__group">
-          <span className="filter-row__label">Page</span>
+      <FilterRow
+        count={
+          <>
+            <strong>{counts.personal}</strong> of {counts.total} slots personalised
+          </>
+        }
+      >
+        <Filter label="Page">
           <ChoiceChips label="Pages" allLabel="All" options={PAGES.map((p) => ({ id: p, label: pageLabels[p].en }))} value={pages} onChange={setPages} />
-        </div>
-        <div className="filter-row__group">
-          <span className="filter-row__label">Banner</span>
+        </Filter>
+        <Filter label="Banner">
           <SegmentedControl
             label="Banner"
             options={[
@@ -55,133 +59,15 @@ export function Preview() {
             value={type}
             onChange={setType}
           />
-        </div>
-        <label className="check">
-          <input type="checkbox" checked={onlyPersonal} onChange={(e) => setOnlyPersonal(e.target.checked)} />
-          Personalised only
-        </label>
-        <span className="filter-row__count">
-          <strong>{counts.personal}</strong> of {counts.total} slots personalised
-        </span>
-      </div>
+        </Filter>
+        <Checkbox label="Personalised only" checked={onlyPersonal} onChange={setOnlyPersonal} />
+      </FilterRow>
 
       {cols.length === 0 ? (
-        <p className="empty-state">No page matches these filters. The home slider only runs on Home; category banners only on Lips, Eyes, Face and Prep &amp; set.</p>
+        <EmptyState>No page matches these filters. The home slider only runs on Home; category banners only on Lips, Eyes, Face and Prep &amp; set.</EmptyState>
       ) : (
-        <div className="ptable-wrap">
-          <table className="ptable" style={{ ['--cols' as string]: cols.length }}>
-            <thead>
-              <tr>
-                <th scope="col" className="ptable__corner">
-                  Shopper
-                </th>
-                {cols.map((p) => (
-                  <th key={p} scope="col">
-                    {pageLabels[p].en}
-                    <span className="ptable__type">{typeOf(p) === 'slider' ? 'Home slider' : 'Category banner'}</span>
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {shoppers.map((s) => (
-                <tr key={s.id}>
-                  <th scope="row" className="ptable__who">
-                    <strong>{s.name}</strong>
-                    <small>{s.summary}</small>
-                    {!s.consent && <StatusPill status="warning">Personalisation off</StatusPill>}
-                  </th>
-                  {cols.map((p) => (
-                    <Cell key={p} shopper={s} page={p} onlyPersonal={onlyPersonal} />
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <PreviewTable shoppers={shoppers} pages={cols} onlyPersonal={onlyPersonal} onOpen={(shopperId, page) => go({ view: 'store', shopperId, page })} />
       )}
     </div>
-  )
-}
-
-function Cell({ shopper, page, onlyPersonal }: { shopper: Shopper; page: PageContext; onlyPersonal: boolean }) {
-  const { lang, go } = useStore()
-  const { decision, copy } = useBanner(shopper, page)
-  const personal = !!decision.match
-  const label = decision.rule?.name ?? (page === 'home' ? 'Editorial slider' : 'No banner')
-  return (
-    <td className={`ptable__cell ${personal ? 'is-personal' : 'is-fallback'}`}>
-      <button className="ptable__btn" onClick={() => go({ view: 'store', shopperId: shopper.id, page })}>
-        <span className="sr-only">
-          Open {shopper.name} on {pageLabels[page].en}:{onlyPersonal && !personal ? ` ${label}` : ' '}
-        </span>
-        {onlyPersonal && !personal ? (
-          <span className="ptable__blank" aria-hidden="true">
-            –
-          </span>
-        ) : page === 'home' ? (
-          <span className="mini" aria-hidden="true">
-            <Banner match={decision.match} layout={decision.rule?.layout ?? null} copy={copy} lang={lang} interactive={false} />
-          </span>
-        ) : (
-          <CategoryRow shopper={shopper} page={page} />
-        )}
-        {!(onlyPersonal && !personal) && (
-          <span className="ptable__label">
-            {personal ? <span className="ptable__dot" aria-hidden="true" /> : null}
-            {label}
-          </span>
-        )}
-      </button>
-    </td>
-  )
-}
-
-/** Width of the start of a category row: the vertical banner plus one product. */
-const ROW_W = 692
-
-/**
- * The first row of a category page, as the shopper would see it: the vertical
- * banner in the first cell when a case matched, otherwise products only.
- * Rendered at full size and scaled down to the column.
- */
-function CategoryRow({ shopper, page }: { shopper: Shopper; page: PageContext }) {
-  const { lang } = useStore()
-  const { decision, slides } = useBanner(shopper, page)
-  const box = useRef<HTMLSpanElement>(null)
-  const [scale, setScale] = useState(0.3)
-  useLayoutEffect(() => {
-    const el = box.current
-    if (!el) return
-    const ro = new ResizeObserver(([e]) => setScale(e.contentRect.width / ROW_W))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-  const promoId = decision.match?.productId
-  const list = products.filter((p) => p.category === page && p.id !== promoId).slice(0, promoId ? 1 : 2)
-  return (
-    <span className={`mini-cat ${promoId ? '' : 'is-empty'}`} ref={box} style={{ height: 470 * scale }} aria-hidden="true">
-      <span className="mini-cat__inner" style={{ width: ROW_W, scale: String(scale) }}>
-        <ProductGrid
-          list={list}
-          lang={lang}
-          interactive={false}
-          promo={
-            decision.match ? (
-              <PromoCard
-                slide={slides[0]}
-                lang={lang}
-                interactive={false}
-                why={
-                  <span className="why-pop why-pop--on-colour">
-                    <span className="why-pop__trigger">Why am I seeing this?</span>
-                  </span>
-                }
-              />
-            ) : null
-          }
-        />
-      </span>
-    </span>
   )
 }

@@ -124,7 +124,7 @@ describe('made for AI', () => {
       for (const name of ['Button', 'StatusPill', 'Panel']) expect(result.out).toContain(`hand-made ${name}`)
 
       const good = `${dir}/Good.tsx`
-      writeFileSync(good, '<p className="filter-panel pillar">a panel with a pill</p>\n')
+      writeFileSync(good, '<p className="side-panel pillar">a panel with a pill</p>\n')
       expect(run('scripts/check-components.mjs', good).ok).toBe(true)
     } finally {
       rmSync(dir, { recursive: true })
@@ -149,6 +149,29 @@ describe('made for AI', () => {
     for (const [name, c] of Object.entries(registry)) {
       for (const f of c.files ?? []) expect(existsSync(f), `${name}: ${f}`).toBe(true)
       if (c.class) expect(code, `${name}: ${c.class}`).toMatch(new RegExp(`["\`' ]${c.class}["\`' ]`))
+    }
+  })
+
+  it('every component is a React file, and every example uses components and props that exist', () => {
+    const text = (f: string) => read(f).replace(/\/\*[\s\S]*?\*\//g, '')
+    for (const name of readdirSync('design/components')) {
+      const guide = read(`design/components/${name}`)
+      const own = Object.values(registry).filter((c) => (c as { usage: string }).usage.endsWith(`/${name}`))
+      if (name !== 'PreviewPane.md') expect(own.length && own.every((c) => c.files?.length), `${name} has no React file`).toBeTruthy()
+      const examples = [...guide.matchAll(/```tsx\n([\s\S]*?)```/g)].map((m) => m[1])
+      expect(examples.length, `${name} has no example under "In code"`).toBeGreaterThan(0)
+      checkExample(name, examples.join('\n'))
+    }
+    for (const [name, c] of Object.entries(registry)) checkExample(name, (c as { example?: string }).example ?? '')
+
+    /** Each <Component prop=…>: the component is registered, and its file declares the prop. */
+    function checkExample(where: string, tsx: string) {
+      for (const [, name, rest] of tsx.matchAll(/<([A-Z]\w+)((?:[^<>{}]|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*)/g)) {
+        expect(registry[name]?.files, `${where}: <${name}> is not in components.json`).toBeDefined()
+        if (read(registry[name].files![0]).includes('ComponentProps')) continue // Takes every prop of the HTML element
+        const props = rest.replace(/\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}|"[^"]*"/g, '=').matchAll(/([a-zA-Z]+)==/g)
+        for (const [, prop] of props) expect(text(registry[name].files![0]), `${where}: <${name}> has no prop ${prop}`).toMatch(new RegExp(`\\b${prop}\\b`))
+      }
     }
   })
 

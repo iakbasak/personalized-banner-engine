@@ -261,11 +261,11 @@ Every component has a guideline in [`design/components/`](design/components): wh
 | StatCard (with Delta) | Overview: click-through, uplift, impressions, revenue |
 | Panel | Every admin chart and table |
 | TrendChart | Overview: click-through per day against the holdout |
-| DataTable (with ComparisonBars and BarTip) | Overview *By case*; Cases *Who gets it right now* |
+| DataTable (with ComparisonBars and BarTip) | Overview *By case* and the daily numbers; Cases *Who gets it right now* |
 | StatusPill (with status dots) | Every admin status: Live, Needs review, Auto, Paused, Off |
 | PreviewTable | Preview: every shopper on every page |
 | CaseList | The master list in Cases and Copy |
-| FormField (with InputGroup) | The rule editor in Cases |
+| FormField (Fields, TextField, NumberField, RangeField, SelectField, FieldGroup, Switch, Checkbox) | The rule editor in Cases; the copy fields in VariantCard; *Personalised only* in Preview |
 | ChoiceChips | *Show on* in Cases; the page filter in Preview |
 | PreviewPane (with SplitView) | Cases: the selected shopper's banner beside the table |
 | NowPreview | Copy: the live banner in English and Turkish |
@@ -294,9 +294,10 @@ Components define the states they can be in, and every one is designed, not left
 - **Admin under 820px:**
   - One column, with the navigation as a scrolling row.
   - Every grid track is `minmax(0, 1fr)`, so nothing widens the page.
-  - Tables scroll sideways inside their card, and SegmentedControls stay on one line and scroll.
+  - SegmentedControls stay on one line and scroll.
   - StatCards stack; editor cards use `space-4` padding.
   - A master list scrolls within half the screen.
+- **On a phone (under 700px):** every table row stands on its own, with the column names as labels, so no number hides off-screen. *Add to bag* stands under each product instead of waiting for a hover.
 
 ## Admin UX principles
 

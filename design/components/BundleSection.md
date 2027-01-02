@@ -16,6 +16,12 @@ A three-step routine sold together, with the steps the shopper already owns mark
 | Products that stand alone | ProductCard in a grid |
 | One suggested product | PersonalisedBanner |
 
+## In code
+
+```tsx
+<BundleSection shopper={shopper} lang="en" onAdd={(productIds) => addToBag(...productIds)} />
+```
+
 ## How it looks and behaves
 
 - Two columns: a routine image on a product-derived gradient (`--bn-deep`/`--bn-glow` from the shade, as on banners) with numbered `bundle__spot` markers, and the numbered list.

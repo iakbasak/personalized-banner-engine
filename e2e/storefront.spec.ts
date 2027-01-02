@@ -33,3 +33,27 @@ test('a shopper without consent gets the editorial banner', async ({ page }) => 
   await page.goto('#/store/ava/home')
   await expect(page.locator('.hero')).toContainText('Velvet Matte collection')
 })
+
+test('Add to bag works from a card and from the routine, and the header counts it', async ({ page }) => {
+  await page.goto('#/store/emma/home')
+  await expect(page.getByRole('button', { name: 'Bag, 0 products' })).toBeVisible()
+  const add = page.locator('.card__add').first()
+  await add.focus()
+  await add.press('Enter')
+  await expect(page.getByRole('button', { name: 'Bag, 1 product', exact: true })).toBeVisible()
+  await expect(page.getByRole('status')).toContainText('added to your bag')
+  await page.locator('.bundle button').click()
+  await expect(page.getByRole('button', { name: 'Bag, 1 product', exact: true })).toBeHidden()
+})
+
+test('the home banner leads to its product’s category', async ({ page }) => {
+  await page.goto('#/store/emma/home')
+  await page.locator('.slide__cta').first().click()
+  await expect(page).toHaveURL(/#\/store\/emma\/lips$/)
+})
+
+test('a category banner that says Add to bag adds its product', async ({ page }) => {
+  await page.goto('#/store/emma/lips')
+  await page.locator('.promo').getByRole('button', { name: 'Add to bag' }).click()
+  await expect(page.getByRole('button', { name: 'Bag, 1 product', exact: true })).toBeVisible()
+})

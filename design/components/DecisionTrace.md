@@ -16,6 +16,12 @@ The engine explaining itself: which case won for this shopper on this page, and 
 | Explaining a banner to a shopper | WhyPopover |
 | Who a case reaches | DataTable in Cases |
 
+## In code
+
+```tsx
+<DecisionTrace shopper={shopper} decision={decision} copy={copy} open={open} onOpenChange={setOpen} />
+```
+
 ## How it looks and behaves
 
 - **Folded** (default): a pill chip in the app bar, `surface-inverse` with `shadow-trace-chip` (a `system-on-inverse` ring and glow): avatar, "Emma: Tried on, didn't buy" with a `positive-on-inverse` dot, and *See why*. It pulses twice on load (`shadow-nudge`, `duration-nudge`, after `delay-nudge`) and then stays still. With no room in the bar it docks bottom-left.

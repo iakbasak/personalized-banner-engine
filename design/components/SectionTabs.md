@@ -8,6 +8,7 @@ Large text tabs that switch the product grid under a home section.
 ## Use it when
 
 - Two or three curated product lists share one place on Home.
+- A store page asks one question with two to four short answers, and the answer changes the grid below.
 
 ## Use something else
 
@@ -16,6 +17,18 @@ Large text tabs that switch the product grid under a home section.
 | Switching a view or a range in the admin | SegmentedControl |
 | Filtering a category | FilterBar |
 | Going to another page | SiteHeader |
+
+## In code
+
+```tsx
+<SectionTabs
+  tabs={[{ id: 'best', label: 'Best sellers' }, { id: 'new', label: 'New in' }]}
+  value={list}
+  onChange={setList}
+  more={{ label: 'Shop all products', onClick: openAll }}
+/>
+<ProductGrid list={lists[list]} lang="en" onAdd={addToBag} />
+```
 
 ## How it looks and behaves
 

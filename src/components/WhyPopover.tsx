@@ -83,3 +83,12 @@ export function WhyPopover({
     </span>
   )
 }
+
+/** The link without its popover, for a banner shown as a picture in the admin. */
+export function WhyPicture({ lang }: { lang: Lang }) {
+  return (
+    <span className="why-pop why-pop--on-colour">
+      <span className="why-pop__trigger">{t.why[lang]}</span>
+    </span>
+  )
+}

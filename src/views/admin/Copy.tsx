@@ -1,33 +1,24 @@
-import { StatusPill, type Status } from '../../components/StatusPill'
-import { SearchField } from '../../components/SearchField'
-import { SegmentedControl } from '../../components/SegmentedControl'
 import { useMemo, useState } from 'react'
 import { Button } from '../../components/Button'
-import { Banner } from '../../components/Banner'
+import { CaseList, Editor, ListAndEditor } from '../../components/CaseList'
+import { EmptyState } from '../../components/EmptyState'
 import { Flag } from '../../components/Flag'
-import { LANGS, langName } from '../../data/languages'
+import { NowPreview } from '../../components/NowPreview'
+import { SearchField } from '../../components/SearchField'
+import { SegmentedControl } from '../../components/SegmentedControl'
+import { StatusDot, StatusPill } from '../../components/StatusPill'
+import { VariantCard } from '../../components/VariantCard'
 import { productById, products } from '../../data/catalog'
-import { resolveCopy, templateCopy } from '../../engine/copy'
+import { LANGS, langName } from '../../data/languages'
+import { templateCopy } from '../../engine/copy'
 import { evaluate } from '../../engine/evaluate'
-import { checkCopy, LIMITS, passes } from '../../engine/guardrails'
-import { buildUserPrompt, MODEL, parseCopy, SYSTEM_PROMPT } from '../../engine/prompt'
-import type { CaseType, CopyVariant, Lang, Product } from '../../engine/types'
-import { useStore } from '../../state/useStore'
+import type { CaseType, CopyVariant, Lang } from '../../engine/types'
 import { PAGES } from '../../state/pages'
-
-const statusLabel: Record<CopyVariant['status'], string> = { approved: 'Live', pending: 'Needs review', paused: 'Paused', rejected: 'Rejected' }
-const sourceLabel = { claude: 'Written by Claude', human: 'Edited by a person', template: 'From the template' }
+import { useStore } from '../../state/useStore'
+import { ClaudeDraft } from './ClaudeDraft'
 
 type SetStatus = 'review' | 'live' | 'auto'
 const setStatusLabel: Record<SetStatus, string> = { review: 'Needs review', live: 'Live', auto: 'Auto' }
-const pillOf: Record<CopyVariant['status'], Status> = { approved: 'live', pending: 'review', paused: 'paused', rejected: 'rejected' }
-
-/** A copy variant: lines of text. */
-const TextIcon = () => (
-  <svg className="variant__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-    <path d="M4 6h16M4 12h16M4 18h10" />
-  </svg>
-)
 
 /** Which products each case can ever recommend, from the catalogue's own data. */
 function candidates(): { caseId: CaseType; productId: string }[] {
@@ -107,102 +98,78 @@ export function Copy() {
     writeVariants([...variants, ...LANGS.map((lang) => ({ id: nextId(lang), lang, ...templateCopy(current.caseId, product, anchor, lang), status: 'pending' as const, source: 'human' as const }))])
 
   return (
-    <div className="admin-page admin-page--wide admin-split admin-split--wide">
-      <nav className="case-list case-list--scroll" aria-label="Copy sets">
-        <h1>Copy</h1>
-        <p className="muted">Every banner the engine can show. Without reviewed copy, the system writes it from a safe template.</p>
-        <SearchField label="Search copy sets" placeholder="Search products or cases" value={query} onChange={setQuery} />
-        <div className="case-list__filter">
-          <SegmentedControl
-            label="Show"
-            options={(['all', 'review', 'live', 'auto'] as const).map((f) => ({
-              id: f,
-              label: f === 'all' ? 'All' : f === 'review' ? 'Review' : setStatusLabel[f],
-              count: f === 'all' ? sets.length : count(f),
-            }))}
-            value={filter}
-            onChange={setFilter}
-          />
-          <p className="case-list__legend">
-            <span>
-              <i className="status-dot status-dot--live" aria-hidden="true" /> Live
-            </span>
-            <span>
-              <i className="status-dot status-dot--auto" aria-hidden="true" /> Auto
-            </span>
-          </p>
-        </div>
-        <p className="case-list__count" aria-live="polite">
-          {visible.length === sets.length ? `${sets.length} copy sets` : `${visible.length} of ${sets.length} copy sets`}
-        </p>
-        <ul>
-          {visible.length === 0 && <li className="case-list__empty">No copy sets match. Try another product or case name.</li>}
-          {visible.map((s) => {
-            const p = productById.get(s.productId)!
-            return (
-              <li key={s.key}>
-                <button className={s.key === current.key ? 'is-active' : ''} aria-current={s.key === current.key} onClick={() => setKey(s.key)}>
-                  <span className="case-list__name">
-                    <span className="cell-clip">{p.title}</span>
-                    <small className="cell-clip">{caseName(s.caseId)}</small>
+    <ListAndEditor
+      wide
+      list={
+        <CaseList
+          title="Copy"
+          intro="Every banner the engine can show. Without reviewed copy, the system writes it from a safe template."
+          label="Copy sets"
+          selected={current.key}
+          onSelect={setKey}
+          count={visible.length === sets.length ? `${sets.length} copy sets` : `${visible.length} of ${sets.length} copy sets`}
+          empty="No copy sets match. Try another product or case name."
+          filters={
+            <>
+              <SearchField label="Search copy sets" placeholder="Search products or cases" value={query} onChange={setQuery} />
+              <div className="case-list__filter">
+                <SegmentedControl
+                  label="Show"
+                  options={(['all', 'review', 'live', 'auto'] as const).map((f) => ({
+                    id: f,
+                    label: f === 'all' ? 'All' : f === 'review' ? 'Review' : setStatusLabel[f],
+                    count: f === 'all' ? sets.length : count(f),
+                  }))}
+                  value={filter}
+                  onChange={setFilter}
+                />
+                <p className="case-list__legend">
+                  <span>
+                    <StatusDot status="live" /> Live
                   </span>
-                  {s.status === 'review' ? (
-                    <StatusPill status="review" label={`${s.pending} waiting for review`}>
-                      {s.pending}
-                    </StatusPill>
-                  ) : (
-                    <i className={`status-dot status-dot--${s.status}`} role="img" aria-label={setStatusLabel[s.status]} />
-                  )}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
-
-      <section className="editor" aria-label="Copy set">
-        <header className="editor__head">
-          <div>
-            <h2>
-              {product.title}, {product.shade.name}
-            </h2>
-            <p className="muted">
-              {rule.name}. Claims the copy may use: {product.claims.join(', ')}.
-            </p>
-          </div>
-          <StatusPill status={current.status}>{setStatusLabel[current.status]}</StatusPill>
-        </header>
-
+                  <span>
+                    <StatusDot status="auto" /> Auto
+                  </span>
+                </p>
+              </div>
+            </>
+          }
+          items={visible.map((s) => ({
+            id: s.key,
+            name: productById.get(s.productId)!.title,
+            sub: caseName(s.caseId),
+            status:
+              s.status === 'review' ? (
+                <StatusPill status="review" label={`${s.pending} waiting for review`}>
+                  {s.pending}
+                </StatusPill>
+              ) : (
+                <StatusDot status={s.status} label={setStatusLabel[s.status]} />
+              ),
+          }))}
+        />
+      }
+    >
+      <Editor
+        title={`${product.title}, ${product.shade.name}`}
+        intro={`${rule.name}. Claims the copy may use: ${product.claims.join(', ')}.`}
+        status={<StatusPill status={current.status}>{setStatusLabel[current.status]}</StatusPill>}
+      >
         <h3 className="editor__sub">What shoppers see now</h3>
-        <div className="now-preview">
-          {LANGS.map((lang) => {
-            const live = variants.filter((v) => v.lang === lang && v.status === 'approved')
-            const match = { caseId: current.caseId, productId: current.productId, anchorProductId: anchor?.id, facts: {} }
-            return (
-              <figure className="now-preview__item" key={lang}>
-                <figcaption className="now-preview__head">
-                  <Flag lang={lang} />
-                  {langName(lang)}
-                  <StatusPill status={live.length ? 'live' : 'auto'}>{live.length ? 'Live' : 'Auto'}</StatusPill>
-                  <span className="now-preview__src">{live.length ? `Variant ${live.map((v) => v.id.toUpperCase()).join(' and ')}${live.length > 1 ? ', split' : ''}` : 'From the template'}</span>
-                </figcaption>
-                <span className="mini">
-                  <Banner match={match} layout={rule.layout} copy={resolveCopy(match, product, anchor, lang, copy)} lang={lang} interactive={false} />
-                </span>
-              </figure>
-            )
-          })}
-        </div>
+        <NowPreview caseId={current.caseId} product={product} anchor={anchor} layout={rule.layout} copy={copy} />
         <p className="editor__note">Edits never change live copy; they become a draft that goes live only when approved.</p>
 
         {variants.length === 0 ? (
-          <div className="empty-copy">
-            <strong>No custom copy yet</strong>
-            <p className="muted">This banner uses the template above, which only ever states the product, the shade and a catalogue claim. Write your own when it's worth a better line.</p>
-            <Button variant="quiet" onClick={writeCustom}>
-              Write custom copy
-            </Button>
-          </div>
+          <EmptyState
+            title="No custom copy yet"
+            action={
+              <Button variant="quiet" onClick={writeCustom}>
+                Write custom copy
+              </Button>
+            }
+          >
+            This banner uses the template above, which only ever states the product, the shade and a catalogue claim. Write your own when it's worth a better line.
+          </EmptyState>
         ) : (
           LANGS.map((lang) => {
             const list = variants.map((v, i) => ({ v, i })).filter(({ v }) => v.lang === lang)
@@ -234,199 +201,8 @@ export function Copy() {
           })
         )}
 
-        <ClaudeDraft caseId={current.caseId} productId={current.productId} onDraft={add} nextId={nextId} />
-      </section>
-    </div>
-  )
-}
-
-function VariantCard({
-  variant: v,
-  product,
-  open,
-  onToggle,
-  onChange,
-  onDraftFrom,
-}: {
-  variant: CopyVariant
-  product: Product
-  open: boolean
-  onToggle: () => void
-  onChange: (p: Partial<CopyVariant>) => void
-  onDraftFrom: () => void
-}) {
-  const checks = checkCopy(v, product)
-  const ok = passes(checks)
-  const editable = v.status === 'pending'
-  const edit = (field: 'headline' | 'body' | 'cta') => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange({ [field]: e.target.value, source: 'human' })
-  const id = `v-${v.lang}-${v.id}`
-
-  return (
-    <article className={`variant is-${v.status} ${open ? 'is-open' : ''}`}>
-      <button className="variant__summary" aria-expanded={open} aria-controls={id} onClick={onToggle}>
-        <TextIcon />
-        <span className="variant__title">
-          <strong>Variant {v.id.toUpperCase()}</strong>
-          <span className="variant__preview">{v.headline}</span>
-        </span>
-        <span className="variant__source">{sourceLabel[v.source]}</span>
-        <StatusPill status={pillOf[v.status]}>{statusLabel[v.status]}</StatusPill>
-        <svg className="variant__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" />
-        </svg>
-      </button>
-
-      {open && (
-        <div className="variant__body" id={id}>
-          <label className="field">
-            <span>
-              Headline{' '}
-              <small className="muted">
-                {v.headline.length}/{LIMITS.headline}
-              </small>
-            </span>
-            <input value={v.headline} readOnly={!editable} onChange={edit('headline')} />
-          </label>
-          <label className="field">
-            <span>
-              Body{' '}
-              <small className="muted">
-                {v.body.length}/{LIMITS.body}
-              </small>
-            </span>
-            <textarea rows={2} value={v.body} readOnly={!editable} onChange={edit('body')} />
-          </label>
-          <label className="field">
-            <span>
-              Button{' '}
-              <small className="muted">
-                {v.cta.length}/{LIMITS.cta}
-              </small>
-            </span>
-            <input value={v.cta} readOnly={!editable} onChange={edit('cta')} />
-          </label>
-
-          <ul className="checks-list">
-            {checks
-              .filter((c) => !c.ok || !c.rule.startsWith('length'))
-              .map((c) => (
-                <li key={c.rule} className={c.ok ? 'is-ok' : 'is-fail'}>
-                  <span aria-hidden="true">{c.ok ? '✓' : '✕'}</span> {c.message}
-                </li>
-              ))}
-          </ul>
-
-          <div className="variant__actions">
-            {v.status === 'pending' && (
-              <>
-                <Button disabled={!ok} onClick={() => onChange({ status: 'approved' })}>
-                  Approve and go live
-                </Button>
-                <Button variant="quiet" onClick={() => onChange({ status: 'rejected' })}>
-                  Reject
-                </Button>
-                {!ok && <span className="muted">Fix the failed checks to approve.</span>}
-              </>
-            )}
-            {v.status === 'approved' && (
-              <>
-                <Button variant="quiet" onClick={onDraftFrom}>
-                  Edit as a new draft
-                </Button>
-                <Button variant="quiet" onClick={() => onChange({ status: 'paused' })}>
-                  Take offline
-                </Button>
-                <span className="muted">Live copy is read-only. Changes go through review.</span>
-              </>
-            )}
-            {v.status === 'paused' && (
-              <>
-                <Button disabled={!ok} onClick={() => onChange({ status: 'approved' })}>
-                  Go live again
-                </Button>
-                <Button variant="quiet" onClick={onDraftFrom}>
-                  Edit as a new draft
-                </Button>
-              </>
-            )}
-            {v.status === 'rejected' && (
-              <Button variant="quiet" onClick={() => onChange({ status: 'pending' })}>
-                Move back to review
-              </Button>
-            )}
-          </div>
-        </div>
-      )}
-    </article>
-  )
-}
-
-/**
- * Live generation from the browser. The key is held in memory only and sent
- * straight to Anthropic's API; it's never stored or sent anywhere else.
- */
-function ClaudeDraft({ caseId, productId, onDraft, nextId }: { caseId: CaseType; productId: string; onDraft: (v: CopyVariant) => void; nextId: (l: Lang) => string }) {
-  const [apiKey, setApiKey] = useState('')
-  const [lang, setLang] = useState<Lang>('en')
-  const [state, setState] = useState<{ busy: boolean; error?: string }>({ busy: false })
-  const product = productById.get(productId)!
-  const anchor = anchorFor(caseId, productId)
-
-  async function draft() {
-    setState({ busy: true })
-    try {
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true',
-        },
-        body: JSON.stringify({
-          model: MODEL,
-          max_tokens: 400,
-          system: SYSTEM_PROMPT,
-          messages: [{ role: 'user', content: buildUserPrompt({ caseId, productId, facts: {} }, product, anchor, lang) }],
-        }),
-      })
-      const data = await res.json()
-      if (!res.ok) throw new Error(data?.error?.message ?? `Request failed (${res.status})`)
-      const out = parseCopy(data.content?.[0]?.text ?? '')
-      onDraft({ id: nextId(lang), lang, ...out, status: 'pending', source: 'claude' })
-      setState({ busy: false })
-    } catch (e) {
-      setState({ busy: false, error: e instanceof Error ? e.message : String(e) })
-    }
-  }
-
-  return (
-    <details className="draft">
-      <summary>Draft a variant with Claude</summary>
-      <p className="muted">
-        Uses the same prompt as the build script: product claims and the situation, nothing about the shopper. New drafts arrive as “Needs review”. Paste an Anthropic API key to try it; it stays in
-        this tab’s memory.
-      </p>
-      <div className="draft__row">
-        <input type="password" placeholder="sk-ant-…" value={apiKey} onChange={(e) => setApiKey(e.target.value)} aria-label="Anthropic API key" autoComplete="off" />
-        <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language">
-          <option value="en">English</option>
-          <option value="tr">Turkish</option>
-        </select>
-        <Button disabled={!apiKey || state.busy} onClick={draft}>
-          {state.busy ? 'Drafting…' : 'Draft variant'}
-        </Button>
-      </div>
-      {state.error && (
-        <p className="error" role="alert">
-          {state.error}
-        </p>
-      )}
-      <details>
-        <summary>See the prompt</summary>
-        <pre>{SYSTEM_PROMPT}</pre>
-        <pre>{buildUserPrompt({ caseId, productId, facts: {} }, product, anchor, lang)}</pre>
-      </details>
-    </details>
+        <ClaudeDraft caseId={current.caseId} productId={current.productId} anchor={anchor} onDraft={add} nextId={nextId} />
+      </Editor>
+    </ListAndEditor>
   )
 }

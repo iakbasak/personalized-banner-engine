@@ -15,8 +15,27 @@ Labelled controls for editing rules and copy, laid out so a whole rule fits in t
 |---|---|
 | Filtering a list while typing | SearchField |
 | Any number of a few options | ChoiceChips |
+| On or off in a form, or narrowing a list ("Personalised only") | Checkbox, in this same file |
 | Two to six options that change the view, not a value | SegmentedControl |
 | Showing a value nobody can change here | plain text, or the read-only field for live copy |
+
+## In code
+
+```tsx
+<Fields>
+  <TextField label="Headline" value={headline} onChange={setHeadline} limit={42} />
+  <NumberField label="Don’t repeat for" unit="days" value={days} onChange={setDays} />
+  <RangeField label="Priority" value={priority} onChange={setPriority} />
+  <SelectField label="Banner layout" options={layouts} value={layout} onChange={setLayout} />
+  <FieldGroup label="Show on">
+    <ChoiceChips label="Show on" options={pages} value={shown} onChange={setShown} />
+  </FieldGroup>
+</Fields>
+<Switch label={rule.name} checked={rule.enabled} onChange={setEnabled} />
+<Checkbox label="Personalised only" checked={only} onChange={setOnly} />
+```
+
+All of them come from `src/components/FormField`.
 
 ## How it looks and behaves
 
@@ -26,5 +45,5 @@ Labelled controls for editing rules and copy, laid out so a whole rule fits in t
 - **Text and select:** `control-md` tall, `radius-sm`, `line-strong` border on `surface`, as wide as their content. **Focus** on any of them: `system` border plus a `system-soft` halo.
 - **Range** (`field--range`, `field-range` wide): `system` accent with its value in a tabular `output`.
 - **Choosing pages or other sets:** ChoiceChips, one row of checkable chips. Never a SegmentedControl, which reads as tabs and allows only one.
-- **Switch** (`switch`): a pill track, `line-strong` off and `system` on, the knob sliding over `duration-base`; the label says the state ("On").
+- **Switch** (`switch`): a pill track, `line-strong` off and `system` on, the knob sliding over `duration-base`; the word beside it says the state ("On"). It works at once, with no Save. It may stand in a table cell or an editor head; `label` names the thing it turns on, for screen readers.
 - A counter on the label's right (`31/42`) shows a length limit.

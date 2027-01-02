@@ -17,6 +17,21 @@ The admin's left navigation: four destinations, each with a line icon.
 | Changing the view of the same data | SegmentedControl |
 | Store categories | SiteHeader |
 
+## In code
+
+```tsx
+<SideNav
+  title="Admin"
+  label="Admin"
+  current={tab}
+  onSelect={open}
+  items={[
+    { id: 'cases', label: 'Cases', icon: casesIcon },
+    { id: 'copy', label: 'Copy', icon: copyIcon, status: waiting > 0 && <StatusPill status="review">{waiting}</StatusPill> },
+  ]}
+/>
+```
+
 ## How it looks and behaves
 
 - `nav-width`, `surface`, a `line` hairline on the right; items are `control-md` tall, `radius-sm`, `text-ui`, weight-medium, `ink-2`.

@@ -376,11 +376,31 @@ img {
   gap: var(--space-4);
 }
 .icon-btn {
+  position: relative;
   display: grid;
   place-items: center;
   width: var(--control-md);
   height: var(--control-md);
   color: var(--ink);
+}
+
+/* How many products are in the bag */
+.icon-btn__count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  min-width: var(--icon-sm);
+  height: var(--icon-sm);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--surface-inverse);
+  color: var(--on-inverse);
+  font-size: var(--text-2xs);
+  line-height: 1;
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
 }
 
 /* MegaMenu */
@@ -2026,6 +2046,10 @@ img {
   align-items: center;
   gap: var(--space-2);
 }
+/* In the row the search is one filter among others, so it brings no space of its own */
+.filter-row .search-field {
+  margin-bottom: 0;
+}
 .filter-row__label {
   font-size: var(--text-sm);
   color: var(--ink-muted);
@@ -2539,7 +2563,13 @@ img {
   font-size: var(--text-sm);
   margin-top: var(--space-1);
 }
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
 .legend__swatch {
+  flex: none;
   width: var(--swatch);
   height: var(--swatch);
   border-radius: var(--radius-xs);
@@ -3775,10 +3805,6 @@ img {
   .case-list {
     position: static;
   }
-  .table {
-    display: block;
-    overflow-x: auto;
-  }
   .draft__row {
     grid-template-columns: 1fr;
   }
@@ -3800,6 +3826,75 @@ img {
   }
 }
 @media (max-width: 700px) {
+  /* DataTable: every row stands on its own, with the column names as labels */
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table colgroup,
+  .table thead th[role='columnheader']:not([aria-sort]) {
+    display: none;
+  }
+  .table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    padding-bottom: var(--space-2);
+  }
+  .table thead,
+  .table thead th {
+    display: block;
+  }
+  .table thead th {
+    padding: 0;
+    border: 0;
+  }
+  .table tbody tr {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-2-5);
+    border-top: var(--stroke-hair) solid var(--line);
+  }
+  .table tbody tr > * {
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+  .table tbody th {
+    white-space: normal;
+  }
+  .table td,
+  .table td.num {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-3);
+    align-items: baseline;
+    text-align: left;
+    white-space: normal;
+  }
+  .table td::before {
+    content: attr(data-label);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .table .cell-clip {
+    white-space: normal;
+  }
+  /* A value that isn't there needs no line of its own */
+  .table td:has(.table__value > .table__muted:only-child) {
+    display: none;
+  }
+  .table thead:not(:has([aria-sort])) {
+    display: none;
+  }
+  .bars,
+  .bars__tip {
+    min-width: 0;
+  }
+  .bars__tip {
+    right: 0;
+    width: auto;
+  }
   .store {
     --page-gutter: var(--gutter-sm);
   }
@@ -3880,8 +3975,25 @@ img {
   .card__cat {
     font-size: var(--text-sm);
   }
+  /* No hover on a phone: the button stands under the text, always there */
+  .card__media {
+    display: contents;
+  }
+  .card__media img {
+    position: static;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 12%;
+  }
   .card__add {
-    display: none;
+    position: static;
+    order: 1;
+    height: var(--control-lg);
+    margin: auto var(--space-3) var(--space-3);
+    font-size: var(--text-ui);
+    box-shadow: inset 0 0 0 var(--stroke-hair) var(--line-strong);
+    opacity: 1;
+    translate: none;
   }
   .promo-cell {
     grid-column: span 2;

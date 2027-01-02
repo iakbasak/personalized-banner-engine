@@ -17,6 +17,29 @@ The master list beside an editor: cases in Cases, copy sets in Copy. Ordered, wi
 | Seeing what a row looks like, not editing it | DataTable with a PreviewPane |
 | Moving between pages | SideNav |
 
+## In code
+
+```tsx
+<ListAndEditor
+  list={
+    <CaseList
+      title="Cases"
+      intro="Checked from top to bottom. The first case that fits the page wins."
+      label="Cases by priority"
+      selected={id}
+      onSelect={setId}
+      items={rules.map((r) => ({ id: r.id, name: r.name, lead: r.priority, status: !r.enabled && <StatusPill status="off">Off</StatusPill> }))}
+    />
+  }
+>
+  <Editor title={rule.name} intro={rule.description} status={<Switch label={rule.name} checked={rule.enabled} onChange={setEnabled} />}>
+    <Fields>…</Fields>
+  </Editor>
+</ListAndEditor>
+```
+
+A long list takes `filters` (a SearchField, a SegmentedControl), `count` ("9 of 58 copy sets") and `empty`, and then scrolls inside its column. `wide` on ListAndEditor makes room for two-line items.
+
 ## How it looks and behaves
 
 - Items are `control-lg` tall, `radius-sm`, `text-ui`; an optional second line in `text-xs` ink-muted, and a StatusPill on the right.

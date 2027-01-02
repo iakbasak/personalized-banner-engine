@@ -38,7 +38,10 @@ Work down and stop at the first that fits: recipe, block (`src/blocks/`), compon
 |---|---|---|
 | Exactly one of a few | SegmentedControl | ChoiceChips |
 | Any number of a few | ChoiceChips | SegmentedControl |
-| One setting on or off | the switch in FormField | SegmentedControl |
+| One setting on or off, at once | Switch (FormField) | SegmentedControl, Checkbox |
+| One filter on or off | Checkbox (FormField) | Switch |
+| One choice a shopper makes on a store page | SectionTabs | SegmentedControl, which is admin only |
+| Filters over an admin page | FilterRow (PageHeader) | FilterBar, which is storefront only |
 | A state | StatusPill, never pressable | Button, ChoiceChips |
 | Something a person must act on | AttentionCallout | StatusPill, Panel |
 | One number | StatCard | Panel, TrendChart |
@@ -50,6 +53,7 @@ If nothing fits, don't improvise a look. Build the rest, mark the gap, and propo
 
 ## 4. Build
 
+- Every component is a React file with typed props: copy the *In code* example from its guideline and change the data. Don't write its HTML or its classes yourself.
 - Use only variants and props that exist. Never pass a look (`className`, `style`) to a component.
 - Every value is a token chosen by its usage note, not by being close.
 - Real words from the first draft: sentence case, verbs on buttons, no lorem ipsum. Invent no claims, discounts or results.

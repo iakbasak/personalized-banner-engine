@@ -4,7 +4,7 @@ For a store page that lists one category. Working example: `src/views/Storefront
 
 1. **SiteHeader**, then straight to the content: no title band, no breadcrumb. The `h1` is visually hidden.
 2. **FilterBar:** filter, active filter, count, sort.
-3. **Product grid:** four columns on desktop, two on mobile.
+3. **Product grid** (`ProductGrid`): four columns on desktop, two on mobile.
 4. **First cell: the vertical PersonalisedBanner**, only when a case fits. Its product is left out of the grid.
 5. **WhyPopover on the banner,** always.
 

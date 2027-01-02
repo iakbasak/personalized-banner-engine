@@ -17,7 +17,7 @@ export interface Slide {
  * Swipe, trackpad, dots and the arrow keys all move it. No autoplay: the
  * personalised slide stays put until the shopper moves on.
  */
-export function HeroSlider({ slides, lang }: { slides: Slide[]; lang: Lang }) {
+export function HeroSlider({ slides, lang, store }: { slides: Slide[]; lang: Lang; /** See Banner. */ store: string }) {
   const track = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
 
@@ -60,7 +60,7 @@ export function HeroSlider({ slides, lang }: { slides: Slide[]; lang: Lang }) {
       <div className="hero__track" ref={track} tabIndex={0}>
         {slides.map((s, i) => (
           <div className="hero__slide" key={s.key} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`} inert={i !== active}>
-            <Banner match={s.match} layout={s.layout} copy={s.copy} lang={lang} editorial={s.editorial} interactive={i === active} />
+            <Banner match={s.match} layout={s.layout} copy={s.copy} lang={lang} editorial={s.editorial} store={store} />
           </div>
         ))}
       </div>

@@ -40,14 +40,14 @@ interface Props {
   lang: Lang
   /** Which editorial slide to draw when there is no match. */
   editorial?: Editorial
-  /** Mini banners in the admin don't take focus. */
-  interactive?: boolean
+  /** The shopper's store address, such as #/store/emma: the links open the product's category. Without it the banner is a picture of itself. */
+  store?: string
 }
 
-export function Banner({ match, layout, copy, lang, editorial = 'collection', interactive = true }: Props) {
+export function Banner({ match, layout, copy, lang, editorial = 'collection', store }: Props) {
   const product = match ? productById.get(match.productId) : undefined
   const anchor = match?.anchorProductId ? productById.get(match.anchorProductId) : undefined
-  const tab = interactive ? 0 : -1
+  const href = store && `${store}/${product?.category ?? (editorial === 'routine' ? 'face' : 'lips')}`
 
   let pal = { deep: '#7d0d21', glow: '#c4213d' }
   let tag = t.newIn[lang]
@@ -93,7 +93,7 @@ export function Banner({ match, layout, copy, lang, editorial = 'collection', in
       <div className="slide__copy">
         <span className="slide__tag">{tag}</span>
         <h2 className="slide__headline">{headline}</h2>
-        <a className="slide__cta" href={interactive ? '#/store' : undefined} tabIndex={tab} onClick={(e) => e.preventDefault()}>
+        <a className="slide__cta" href={href}>
           {cta}
         </a>
       </div>
@@ -104,7 +104,7 @@ export function Banner({ match, layout, copy, lang, editorial = 'collection', in
         ))}
       </div>
 
-      <a className="slide__chip" href={interactive ? '#/store' : undefined} tabIndex={tab} onClick={(e) => e.preventDefault()}>
+      <a className="slide__chip" href={href}>
         <span className="slide__thumb">
           <img src={productImage(thumb)} alt="" />
         </span>

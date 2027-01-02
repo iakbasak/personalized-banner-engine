@@ -17,6 +17,14 @@ The dark frame around the demo, never part of the store: what you are looking at
 | Admin navigation | SideNav |
 | A page's title and filters | PageHeader |
 
+## In code
+
+```tsx
+<AppBar />
+```
+
+It takes nothing: it reads the view, the shopper and the trace from the store.
+
 ## How it looks and behaves
 
 - `surface-inverse`, `app-bar-height` tall, `text-sm`. Sticky above everything at `z-app-bar` (static under 820px).
